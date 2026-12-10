@@ -1,5 +1,9 @@
 name: Deploy to GitHub Pages
 
+# Uses only GitHub-owned actions. withastro/action@v3 began pulling
+# pnpm/action-setup and oven-sh/setup-bun, which the repo's action allowlist
+# blocks, so every deploy from 2026-11-15 failed in setup. Same steps, done directly.
+
 on:
   push:
     branches: [main, master]
@@ -21,16 +25,25 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
       - name: Install dependencies
         run: npm ci
 
       - name: Copy lint
         run: npm run lint:copy
 
-      - name: Build and upload to Pages
-        uses: withastro/action@v3
+      - name: Build
+        run: npm run build
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          node-version: 22
+          path: ./dist
 
   deploy:
     needs: build
