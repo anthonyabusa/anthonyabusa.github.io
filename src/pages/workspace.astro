@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Workspace showcase: the setup and the habits behind the work, in the spirit
+// of a /uses page but organized around how work moves, not a gear list.
+// Kept at role level on purpose: no hostnames, network details or ports.
+// DRAFT COPY: every line below needs Anthony's sign-off before this ships.
+
+const machines = [
+  { role: 'The always-on desk', what: 'A MacBook Pro that never sleeps. It hosts the agents, the task board, the scheduled jobs and a mid-size local language model.' },
+  { role: 'The deep thinker', what: 'A Mac Studio that runs the largest local model, for slow, careful work: long research, design reviews, a second opinion on code.' },
+  { role: 'The travel kit', what: 'A lighter laptop for working away from the desk. It hands heavy jobs back to the desk machines.' },
+  { role: 'The utility box', what: 'A small Linux machine for the chores: test runs, transcription, and a backup path when something else is down.' },
+];
+
+const flow = [
+  { step: '01', title: 'Capture', body: 'Ideas, meeting notes and requests land in one inbox, whether they start as a voice memo, an email or a card in Notion.' },
+  { step: '02', title: 'Shape', body: 'Each one becomes a task with a reason, a definition of done and a single owner. If I cannot say why it matters, it does not get built.' },
+  { step: '03', title: 'Delegate', body: 'Agents take the work that is clear and checkable. Cheap local models handle the bulk; the strongest model handles the judgment.' },
+  { step: '04', title: 'Verify', body: 'Nothing counts as done until something other than its author has checked it against the definition of done.' },
+  { step: '05', title: 'Remember', body: 'Decisions, corrections and lessons get written down where the next session will read them, so the same mistake is not paid for twice.' },
+];
+
+const tools = [
+  { group: 'Thinking and writing', items: ['Notion', 'Plain Markdown in git', 'A paper notebook'] },
+  { group: 'Building', items: ['Claude Code', 'Python', 'Astro', 'TypeScript', 'SQLite'] },
+  { group: 'Making', items: ['Bambu Lab X1C', 'OpenSCAD', 'D3 for data stories'] },
+  { group: 'Running the day job', items: ['ClickUp', 'Microsoft Teams', 'Google Workspace'] },
+];
+---
+
+<BaseLayout
+  title="Workspace"
+  description="The machines, tools and habits behind Anthony Busa's work, and how a request becomes finished work."
+>
+  <section class="mx-auto max-w-4xl px-6 pt-32 pb-24">
+    <p class="text-xs uppercase tracking-[0.14em] text-accent-lighter">Workspace</p>
+    <h1 class="mt-3 text-3xl md:text-4xl font-bold tracking-tight text-ink">How the work gets done</h1>
+    <p class="mt-4 max-w-2xl text-ink-muted font-[family-name:var(--font-prose)] text-lg leading-relaxed">
+      Most of my work runs through a small fleet of machines and a set of agents I built to help run it.
+      The tools matter less than the habits around them, so this page leads with the habits.
+    </p>
+
+    <h2 class="mt-16 text-sm uppercase tracking-[0.12em] text-ink-muted">From request to finished</h2>
+    <ol class="mt-6 grid gap-4 md:grid-cols-5">
+      {flow.map((f) => (
+        <li class="reveal rounded-xl border border-border bg-surface p-5">
+          <span class="text-xs text-accent-lighter">{f.step}</span>
+          <h3 class="mt-2 text-base font-semibold text-ink">{f.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">{f.body}</p>
+        </li>
+      ))}
+    </ol>
+
+    <h2 class="mt-16 text-sm uppercase tracking-[0.12em] text-ink-muted">The machines</h2>
+    <div class="mt-6 grid gap-4 md:grid-cols-2">
+      {machines.map((m) => (
+        <div class="reveal rounded-xl border border-border bg-surface p-6">
+          <h3 class="text-base font-semibold text-ink">{m.role}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">{m.what}</p>
+        </div>
+      ))}
+    </div>
+
+    <h2 class="mt-16 text-sm uppercase tracking-[0.12em] text-ink-muted">Tools</h2>
+    <dl class="mt-6 divide-y divide-border border-y border-border">
+      {tools.map((t) => (
+        <div class="grid md:grid-cols-[220px_1fr] gap-2 md:gap-8 py-4">
+          <dt class="text-sm text-ink">{t.group}</dt>
+          <dd class="text-sm text-ink-muted">{t.items.join(' · ')}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <p class="mt-16 text-sm text-ink-muted">
+      The system behind this is written up in <a class="text-ink underline underline-offset-4 hover:text-accent-light" href="/blog">Writing</a>,
+      and what it is pointed at right now is on the <a class="text-ink underline underline-offset-4 hover:text-accent-light" href="/now">now</a> page.
+    </p>
+  </section>
+</BaseLayout>
