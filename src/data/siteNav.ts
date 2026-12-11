@@ -24,7 +24,8 @@ export const moreNav: NavLink[] = [
   { href: '/apps', label: 'Apps' },
   // Consulting landing: only surfaced once its flag is flipped on.
   ...(flags.workWithMe ? [{ href: '/work-with-me', label: 'Work With Me' }] : []),
-  { href: '/links', label: 'Links' },
+  // Bio-link page: footer index and mobile More group only, never the header.
+  { href: '/hi', label: 'Links' },
   { href: '/privacy', label: 'Privacy' },
 ];
 

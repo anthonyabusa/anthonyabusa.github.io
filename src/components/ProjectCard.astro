@@ -13,12 +13,14 @@ interface Props {
   /* 'live' renders the operating-system chip (#383 site-wide live-status
      pattern; same dot+mono grammar as the /contact availability pulse). */
   liveStatus?: string;
+  /* Overrides the default /projects/<slug> target (experience case studies). */
+  href?: string;
 }
 
-const { title, description, url, slug, tags, year, endYear = 'Present', status, liveStatus } = Astro.props;
+const { title, description, url, slug, tags, year, endYear = 'Present', status, liveStatus, href: hrefOverride } = Astro.props;
 const isLive = liveStatus === 'live';
-const href = slug ? `/projects/${slug}` : url;
-const isExternal = !slug && Boolean(url);
+const href = hrefOverride ?? (slug ? `/projects/${slug}` : url);
+const isExternal = !hrefOverride && !slug && Boolean(url);
 ---
 
 {href ? (

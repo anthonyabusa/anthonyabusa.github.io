@@ -50,6 +50,8 @@ export default defineConfig({
   site: 'https://anthonyabusa.com',
   redirects: {
     '/blog/three-days-of-sunlight': '/blog/three-days-of-sun',
+    // The old bio-link hub. Social bios still point here, so it forwards to /hi.
+    '/links': '/hi',
   },
   integrations: [sitemap()],
   vite: {

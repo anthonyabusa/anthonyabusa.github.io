@@ -4,15 +4,35 @@ import ProjectCard from '../components/ProjectCard.astro';
 import rawProjects from '../data/projects.json';
 import { focusAreas } from '../data/focusAreas';
 
-const projects = rawProjects.filter((project) => project.placement !== 'experience').sort((a, b) => {
-  if (a.featured !== b.featured) return a.featured ? -1 : 1;
-  return (Number(b.year) || 0) - (Number(a.year) || 0);
+// Current work leads (Anthony 2026-12-11): Navore, Metis, Agent Workbench, then
+// the other builds; earlier career roles sit in their own section below.
+const leadOrder = ['navore-market-aggtech-startup', 'personal-ai-operations-system', 'agent-workbench'];
+const earlierOrder = ['johnson-matthey-global-sustainability', 'healthrise-ehr-revenue-operations'];
+const rank = (slug?: string) => {
+  const i = leadOrder.indexOf(slug ?? '');
+  return i === -1 ? leadOrder.length : i;
+};
+const withHref = (project: (typeof rawProjects)[number]) => ({
+  ...project,
+  href: project.placement === 'experience' ? `/experience/${project.slug}` : undefined,
 });
+const projects = rawProjects
+  .filter((project) => project.placement !== 'experience' || leadOrder.includes(project.slug ?? ''))
+  .sort((a, b) => {
+    if (rank(a.slug) !== rank(b.slug)) return rank(a.slug) - rank(b.slug);
+    if (a.featured !== b.featured) return a.featured ? -1 : 1;
+    return (Number(b.year) || 0) - (Number(a.year) || 0);
+  })
+  .map(withHref);
+const earlier = earlierOrder
+  .map((slug) => rawProjects.find((project) => project.slug === slug))
+  .filter((project) => project !== undefined)
+  .map(withHref);
 
 // Discovery is driven by the canonical focus areas (same taxonomy as About and /work/*),
 // not a hand-picked array. A chip shows only when a visible project actually carries that
 // focus area, so every filter resolves to real cards instead of an empty grid (#382).
-const present = new Set(projects.flatMap((project) => project.focusAreas ?? []));
+const present = new Set([...projects, ...earlier].flatMap((project) => project.focusAreas ?? []));
 const filters = focusAreas.filter((area) => present.has(area.slug));
 ---
 
@@ -36,6 +56,18 @@ const filters = focusAreas.filter((area) => present.has(area.slug));
         </div>
       ))}
     </div>
+
+    <section class="mt-20" aria-labelledby="earlier-work">
+      <p class="text-accent font-mono text-xs tracking-widest uppercase mb-3">Before</p>
+      <h2 id="earlier-work" class="text-2xl text-ink mb-8">Earlier work</h2>
+      <div class="reveal-group grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+        {earlier.map((project) => (
+          <div data-project-tags={(project.focusAreas ?? []).join(' ')}>
+            <ProjectCard {...project} liveUrl={project.liveUrl || undefined} />
+          </div>
+        ))}
+      </div>
+    </section>
   </div>
 </BaseLayout>
 

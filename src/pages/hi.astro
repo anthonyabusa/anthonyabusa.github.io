@@ -1,0 +1,355 @@
+---
+// /hi: the casual bio-link entry page that social bios point at (task 19395).
+// Built from the locked link-tree entry spec, restyled in the Harbor palette.
+// Stands alone: no site nav or footer. One heavy gate card leads into the
+// full portfolio. Everything renders from src/data/links.ts.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { bio, contactLink, icons, linkBands, socials } from '../data/links';
+import type { IconName } from '../data/links';
+
+const svg = (name: IconName) => icons[name];
+const isWeb = (href: string) => href.startsWith('http');
+---
+
+<BaseLayout
+  title="Hi"
+  description="Anthony Busa's link page: the full portfolio, current work, writing, and where to connect."
+  bare
+>
+  <div class="hi">
+    <header class="hero rise">
+      <img
+        src="/anthony-abusa-headshot.jpg"
+        alt="Anthony Busa, portrait"
+        width="800"
+        height="800"
+        loading="eager"
+      />
+      <div class="fade" aria-hidden="true"></div>
+    </header>
+
+    <section class="id">
+      <h1 class="rise rise-1">Anthony <span class="mark">Busa</span></h1>
+      <p class="bio rise rise-2">{bio}</p>
+
+      <nav class="quick rise rise-3" aria-label="Social links">
+        {socials.map((s) => (
+          <a
+            href={s.href}
+            target={isWeb(s.href) ? '_blank' : undefined}
+            rel={isWeb(s.href) ? 'noopener noreferrer' : undefined}
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" set:html={svg(s.icon)} />
+            <span>{s.label}</span>
+          </a>
+        ))}
+      </nav>
+    </section>
+
+    {linkBands.map((band, i) => (
+      <section class={`band rise rise-${Math.min(i + 3, 5)}`} aria-label={band.label}>
+        <p class="label band-label">{band.label}</p>
+        <div class="stack">
+          {band.links.map((link) => (
+            <a
+              href={link.href}
+              class:list={['card', link.gate && 'card--gate']}
+              target={link.external ? '_blank' : undefined}
+              rel={link.external ? 'noopener noreferrer' : undefined}
+            >
+              <span class="card-icon">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" set:html={svg(link.icon)} />
+              </span>
+              <span class="card-text">
+                <span class="card-title">{link.label}</span>
+                {link.sublabel && <span class="card-sub">{link.sublabel}</span>}
+              </span>
+              <svg class="card-go" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                {link.external ? <path d="M7 17 17 7M9 7h8v8" /> : <path d="M5 12h14M13 6l6 6-6 6" />}
+              </svg>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <section class="band rise rise-5" aria-label="Contact">
+      <div class="stack">
+        <a href={contactLink.href} class="card">
+          <span class="card-icon">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" set:html={svg(contactLink.icon)} />
+          </span>
+          <span class="card-text">
+            <span class="card-title">{contactLink.label}</span>
+            <span class="card-sub">{contactLink.sublabel}</span>
+          </span>
+          <svg class="card-go" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </a>
+      </div>
+    </section>
+
+    <p class="sign rise rise-5">
+      <a href="/">anthonyabusa.com</a> <span aria-hidden="true">·</span> San Diego
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  /* Mobile-first single column; on desktop the same column sits centered. */
+  .hi {
+    max-width: 430px;
+    margin: 0 auto;
+    padding: 0 20px 48px;
+  }
+
+  /* Hero: the site headshot, bleeding to the column edge and fading into the
+     ground so the name can sit over the lower edge. */
+  .hero {
+    position: relative;
+    margin: 0 -20px;
+  }
+  .hero img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    filter: contrast(1.03) saturate(0.92);
+  }
+  .fade {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 55%;
+    background: linear-gradient(180deg, transparent, var(--color-background) 88%);
+  }
+
+  .id {
+    position: relative;
+    z-index: 1;
+    margin-top: -64px;
+    text-align: center;
+  }
+  .id h1 {
+    font-size: 46px;
+    line-height: 1;
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+  /* The one warm mark on the page: a sand stroke under the surname. */
+  .mark {
+    position: relative;
+    white-space: nowrap;
+    font-style: italic;
+    color: var(--color-sand);
+  }
+  .mark::after {
+    content: '';
+    position: absolute;
+    left: 2%;
+    right: 2%;
+    bottom: -8px;
+    height: 2px;
+    background: var(--color-sand);
+    transform-origin: left;
+    animation: draw 0.6s 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .bio {
+    margin: 26px auto 0;
+    max-width: 22em;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--color-ink-soft);
+    text-wrap: pretty;
+  }
+
+  .quick {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 22px;
+  }
+  .quick a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 64px;
+    min-height: 56px;
+    padding: 6px 4px;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--color-ink-muted);
+    text-decoration: none;
+    transition: color 0.15s ease-out, transform 0.15s ease-out;
+  }
+  .quick a:hover,
+  .quick a:focus-visible {
+    color: var(--color-teal-hi);
+    transform: translateY(-2px);
+  }
+
+  .band {
+    margin-top: 30px;
+  }
+  .band-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .band-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--color-border);
+  }
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 68px;
+    padding: 12px 16px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    color: var(--color-ink);
+    text-decoration: none;
+    transition: transform 0.15s ease-out, border-color 0.15s ease-out, background-color 0.15s ease-out;
+  }
+  .card:hover,
+  .card:focus-visible {
+    transform: translateY(-2px);
+    border-color: var(--color-teal);
+    background: var(--color-surface2);
+  }
+  .card-icon {
+    flex: 0 0 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    color: var(--color-teal);
+  }
+  .card-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .card-title {
+    font-size: 19px;
+    line-height: 1.25;
+  }
+  .card-sub {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--color-ink-muted);
+    overflow-wrap: anywhere;
+  }
+  .card-go {
+    flex: 0 0 auto;
+    color: var(--color-ink-muted);
+    transition: transform 0.15s ease-out, color 0.15s ease-out;
+  }
+  .card:hover .card-go,
+  .card:focus-visible .card-go {
+    color: var(--color-teal-hi);
+    transform: translateX(3px);
+  }
+
+  /* The gate: the single heaviest card, sand on the dark ground. */
+  .card--gate {
+    min-height: 88px;
+    padding: 18px 16px;
+    background: var(--color-sand);
+    border-color: var(--color-sand);
+    color: var(--color-background);
+  }
+  .card--gate:hover,
+  .card--gate:focus-visible {
+    background: var(--color-teal-hi);
+    border-color: var(--color-teal-hi);
+  }
+  .card--gate .card-title {
+    font-size: 24px;
+  }
+  .card--gate .card-icon,
+  .card--gate .card-sub,
+  .card--gate .card-go,
+  .card--gate:hover .card-go,
+  .card--gate:focus-visible .card-go {
+    color: var(--color-background);
+  }
+  .card--gate .card-icon {
+    border-color: var(--color-background);
+  }
+
+  .sign {
+    margin-top: 34px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--color-ink-muted);
+  }
+  .sign a {
+    display: inline-block;
+    padding: 14px 4px;
+    color: var(--color-teal);
+    text-decoration: none;
+  }
+  .sign a:hover {
+    color: var(--color-sand);
+  }
+
+  .hi a:focus-visible {
+    outline: 2px solid var(--color-teal-hi);
+    outline-offset: 3px;
+  }
+
+  /* Entrance: CSS-only so nothing is hidden when JS is absent. */
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes draw {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
+  .rise {
+    animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .rise-1 { animation-delay: 0.05s; }
+  .rise-2 { animation-delay: 0.12s; }
+  .rise-3 { animation-delay: 0.19s; }
+  .rise-4 { animation-delay: 0.26s; }
+  .rise-5 { animation-delay: 0.33s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rise,
+    .mark::after {
+      animation: none;
+    }
+    .card,
+    .card-go,
+    .quick a {
+      transition: none;
+    }
+    .card:hover,
+    .card:focus-visible,
+    .quick a:hover,
+    .quick a:focus-visible,
+    .card:hover .card-go {
+      transform: none;
+    }
+  }
+</style>

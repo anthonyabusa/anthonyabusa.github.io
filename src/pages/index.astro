@@ -3,30 +3,26 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 import { getCollection } from 'astro:content';
 import projects from '../data/projects.json';
+import AssumptionNote from '../components/AssumptionNote.astro';
 import { nowSections } from '../data/now';
 
-// Hybrid home (task 19395): headline, portrait with the honor as a badge,
-// proof strip, index-style work list, then writing beside a Now panel.
-// Every line of copy here was already on the site; nothing is newly claimed.
+// Hybrid home (task 19395): headline, portrait, a current-first proof strip
+// (Navore and Metis lead, earlier career sits in a smaller Before row),
+// index-style work list, then writing beside a Now panel.
+// Copy is reused from elsewhere on the site; the two Metis numbers are computed
+// from the private Metis repo and each carries its computation in a comment.
 
-// Work index: the current venture first, then the featured builds.
-const navore = projects.find((p) => p.slug === 'navore-market-aggtech-startup');
-const featuredBuilds = projects
-  .filter((p) => p.featured && p.placement !== 'experience')
-  .sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0))
-  .slice(0, 3);
-const work = [
-  ...(navore ? [{ ...navore, href: `/experience/${navore.slug}` }] : []),
-  ...featuredBuilds.map((p) => ({ ...p, href: p.slug ? `/projects/${p.slug}` : p.url })),
-];
+// Work index, current work first: the venture, then Metis, then Agent Workbench.
+const workOrder = ['navore-market-aggtech-startup', 'personal-ai-operations-system', 'agent-workbench'];
+const work = workOrder
+  .map((slug) => projects.find((p) => p.slug === slug))
+  .filter((p) => p !== undefined)
+  .map((p) => ({ ...p, href: p.placement === 'experience' ? `/experience/${p.slug}` : `/projects/${p.slug}` }));
 
-// Proof strip: each cell links to the page that substantiates it.
-const proof = [
-  { value: '12 programs', label: 'enterprise transformation', href: '/experience/johnson-matthey-global-sustainability#result-programs' },
-  { value: '+37%', label: 'process efficiency', href: '/experience/johnson-matthey-global-sustainability#result-efficiency' },
-  { value: 'USDA-backed', label: 'local food marketplace', href: '/experience/navore-market-aggtech-startup' },
-  { value: 'Metis', label: 'a personal AI operating system', href: '/projects/personal-ai-operations-system' },
-];
+const navoreHref = '/experience/navore-market-aggtech-startup';
+const metisHref = '/projects/personal-ai-operations-system';
+const jmHref = '/experience/johnson-matthey-global-sustainability';
+const healthriseHref = '/experience/healthrise-ehr-revenue-operations';
 
 const posts = await getCollection('blog', ({ data }) => !data.draft);
 const recentPosts = posts
@@ -48,8 +44,8 @@ const recentPosts = posts
           I'm Anthony Busa, Director of Strategy and Operations at Navore Market and builder of Metis, a personal AI operating system. I work where strategy, product, and automation meet.
         </p>
         <p class="meta">
-          now: <a href="/experience/navore-market-aggtech-startup"><b>Navore Market</b></a>
-          · before: <a href="/experience/johnson-matthey-global-sustainability"><b>Johnson Matthey</b></a>, <a href="/experience/healthrise-ehr-revenue-operations"><b>HealthRise</b></a><br />
+          now: <a href={navoreHref}><b>Navore Market</b></a> · <a href={metisHref}><b>Metis</b></a><br />
+          <span class="meta-before">before: <a href={jmHref}>Johnson Matthey</a>, <a href={healthriseHref}>HealthRise</a></span><br />
           trained: <b>Carnegie Mellon MBA</b> · <b>Villanova Chemical Engineering</b>
         </p>
         <div class="flex flex-wrap gap-3 mt-8">
@@ -59,18 +55,48 @@ const recentPosts = posts
       </div>
       <figure class="photo hero-in hero-in--late">
         <img src="/anthony-abusa-headshot.jpg" alt="Anthony Busa, portrait" width="800" height="800" loading="eager" />
-        <figcaption class="badge">Forbes 30 Under 30 Scholar</figcaption>
       </figure>
     </section>
 
-    <!-- Proof strip -->
-    <div class="strip" aria-label="Selected proof points">
-      {proof.map((p) => (
-        <a href={p.href}>
-          <b>{p.value}</b>
-          <span>{p.label}</span>
-        </a>
-      ))}
+    <!-- Proof strip: current work. Each cell links to the page that substantiates it. -->
+    <div class="strip" aria-label="Current work, selected proof points">
+      <a href={navoreHref}>
+        <b>USDA-backed</b>
+        <span>Navore Market, a local food marketplace</span>
+      </a>
+      <a href={navoreHref}>
+        <b>January 2026</b>
+        <span>Navore's La Jolla neighborhood hub launched</span>
+      </a>
+      <!-- 1,527 = tasks with state "done" in the private Metis repo's task store
+           (docs/process/state/tasks.json), counted 2026-12-11 with:
+           python3 -c "import json; print(sum(t['state']=='done' for t in json.load(open('docs/process/state/tasks.json'))['tasks']))"
+           The separate archive file holds 329 more done tasks, not counted here. -->
+      <a href={metisHref}>
+        <b>1,527</b>
+        <span>governed tasks completed in Metis</span>
+      </a>
+      <!-- 4 = machines in the Metis fleet as of 2026-12-11, by role: an always-on
+           agent host, a heavy-inference desktop, an on-demand laptop, and a Linux
+           CI runner. Counted from the fleet roster, not derived from a file. -->
+      <a href={metisHref}>
+        <b>4 machines</b>
+        <span>coordinated as one Metis agent fleet</span>
+      </a>
+    </div>
+
+    <!-- Before: earlier career, secondary to the strip above. -->
+    <p class="before" aria-label="Earlier career">
+      <span class="before-label">Before</span>
+      <a href={`${jmHref}#result-programs`}>Johnson Matthey: 12 programs</a>
+      <a href={`${jmHref}#result-efficiency`}>+37% process efficiency</a>
+      <a href={healthriseHref}>HealthRise: ML/AI integration programs</a>
+    </p>
+
+    <div class="pending">
+      <AssumptionNote>
+        Navore company metrics are held until Anthony approves them. Candidates for this strip: producers selling on the platform, hubs open, and delivery days. No figure is published here yet.
+      </AssumptionNote>
     </div>
 
     <!-- How I work -->
@@ -199,6 +225,15 @@ const recentPosts = posts
   .meta a:hover b {
     color: var(--color-ink);
   }
+  .meta-before a {
+    color: var(--color-ink-muted);
+    text-decoration: underline;
+    text-decoration-color: var(--color-border-strong);
+    text-underline-offset: 3px;
+  }
+  .meta-before a:hover {
+    color: var(--color-ink);
+  }
 
   .photo {
     position: relative;
@@ -208,11 +243,6 @@ const recentPosts = posts
     height: auto;
     border-radius: 4px;
     filter: contrast(1.03) saturate(0.92);
-  }
-  .photo figcaption {
-    position: absolute;
-    left: -14px;
-    bottom: 18px;
   }
 
   /* Entrance: CSS-only so the hero is never hidden when JS is absent. The
@@ -257,6 +287,39 @@ const recentPosts = posts
   }
   .strip span {
     color: var(--color-ink-muted);
+  }
+
+  /* Before row: smaller and quieter than the strip. */
+  .before {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 20px;
+    padding: 14px 20px 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--color-ink-muted);
+  }
+  .before-label {
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-teal);
+  }
+  .before a {
+    color: var(--color-ink-muted);
+    text-decoration: underline;
+    text-decoration-color: var(--color-border-strong);
+    text-underline-offset: 3px;
+    padding: 6px 0;
+    transition: color 0.15s ease-out;
+  }
+  .before a:hover {
+    color: var(--color-sand);
+  }
+  .pending {
+    margin-top: 20px;
+    max-width: 46rem;
   }
 
   /* Sections */
@@ -385,7 +448,10 @@ const recentPosts = posts
     }
     .photo {
       max-width: 220px;
-      margin-left: 14px;
+    }
+    .before {
+      padding-left: 0;
+      padding-right: 0;
     }
     .lede {
       font-size: 18px;
