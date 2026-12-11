@@ -4,65 +4,82 @@
 @import "@fontsource/jetbrains-mono/700.css";
 @plugin "@tailwindcss/typography";
 
-/* HARBOR palette, Hybrid direction (task 19395).
-   Cool blue-black ground, sand for emphasis, teal for labels. No red, no indigo.
+/* BOTTLE palette, Hybrid direction (task 19395). Preview branch.
+   Every green is one hue: the bottle-green shirt in the headshot, sampled at
+   #10291a (OKLCH hue 155.5). That sample is too dark to read on a dark ground
+   (1.17:1), so the palette is a ramp along the same hue: a green-black ground,
+   a deep bottle fill that carries cream text, and a light leaf tint for labels,
+   links and numbers. Sand stays the single warm emphasis. No red, no indigo.
    This block is the ONLY place a color literal may appear for the main site
    (Plotted keeps its own paper system in plotted-tokens.css). Everything else
    references a token, so a palette change lands here alone.
 
-   WCAG 2.x contrast, computed from these exact values (text on ground / on
-   surface / on surface2). Thresholds: 4.5:1 body, 3:1 large text. All pass.
+   WCAG 2.x contrast, computed from these exact values. Thresholds: 4.5:1 body,
+   3:1 large text. Every text pair passes AA at body size.
 
-     token        value     ground #0f161d  surface #17212b  surface2 #1d2a36
-     ink          #e9eef2   15.59           13.95            12.51
-     ink-soft     #d3dce4   13.12           11.74            10.53
-     ink-muted    #9db0c0    8.16            7.30             6.55
-     sand         #ecd9b4   13.14           11.76            10.55
-     teal         #5cc2bf    8.61            7.70             6.91
-     teal-hi      #8ad6d3   10.96            9.81             8.80
+     text on        ground    surface   surface2  bottle    bottle-hi
+     token  value   #0f1812   #17231b   #1d2d22   #18482d   #1e5435
+     ink       #e9eef2  15.50   13.91     12.39      8.97      7.55
+     ink-soft  #d3dce4  13.04   11.70     10.43      7.55      6.36
+     ink-muted #b0c1b5   9.61    8.62      7.68      5.56      4.68
+     sand      #ecd9b4  13.06   11.72     10.44      7.56      6.37
+     leaf      #80d39f  10.12    9.08      8.09      5.86      4.93
+     leaf-hi   #a6e8bd  12.85   11.53     10.27      7.44      6.26
 
-     inverse pairs (dark text on a filled chip or button)
-     ground on sand     #0f161d on #ecd9b4   13.14   badge, primary button
-     ground on teal     #0f161d on #5cc2bf    8.61   skip link, active filter
-     ground on teal-hi  #0f161d on #8ad6d3   10.96   button hover
+     inverse pairs (dark text on a filled chip)
+     ground on sand     #0f1812 on #ecd9b4   13.06   badge
+     ground on leaf     #0f1812 on #80d39f   10.12   skip link, active filter
+     ground on leaf-hi  #0f1812 on #a6e8bd   12.85   hover
 
      non-text (no text sits in these colors)
-     border #2a3744 hairlines; border-strong #4a5d70 timelines and dashed frames;
-     focus ring is teal (8.61 on ground, above the 3:1 non-text minimum).
+     border #2a3a2f hairlines; border-strong #496251 timelines and dashed frames;
+     bottle-line #3b7b55 is the edge of every bottle fill (3.58 on ground, 3.21
+     on surface, above the 3:1 non-text minimum; the fill alone is only 1.73 on
+     ground, so the edge is what separates it); focus ring is leaf (10.12 on
+     ground).
 
-   ink-subtle and ink-faint used to be the two failing steps (4.1 and 2.4). They
-   now resolve to the muted value so no small text can land below AA. */
+   ink-subtle and ink-faint resolve to the muted value so no small text can
+   land below AA. */
 @theme static {
-  --color-background: #0f161d;
-  --color-surface: #17212b;
-  --color-surface2: #1d2a36;
-  --color-border: #2a3744;
-  --color-border-subtle: #2a3744;
-  --color-border-strong: #4a5d70;
-  --color-border-hi: #2a3744;
+  --color-background: #0f1812;
+  --color-surface: #17231b;
+  --color-surface2: #1d2d22;
+  --color-border: #2a3a2f;
+  --color-border-subtle: #2a3a2f;
+  --color-border-strong: #496251;
+  --color-border-hi: #2a3a2f;
 
-  /* Ink ramp (text) */
+  /* Ink ramp (text). ink and ink-soft are Harbor's, unchanged. */
   --color-ink: #e9eef2;
   --color-ink-soft: #d3dce4;
-  --color-ink-muted: #9db0c0;
-  --color-ink-subtle: #9db0c0;
-  --color-ink-faint: #9db0c0;
+  --color-ink-muted: #b0c1b5;
+  --color-ink-subtle: #b0c1b5;
+  --color-ink-faint: #b0c1b5;
   --color-text: #e9eef2;
-  --color-muted: #9db0c0;
+  --color-muted: #b0c1b5;
 
-  /* Sand: the one warm emphasis (name, italics, stats, badge, primary button) */
+  /* Sand: the one warm emphasis (name, italics, stats, badge) */
   --color-sand: #ecd9b4;
-  /* Teal: labels, numbering, links, focus */
-  --color-teal: #5cc2bf;
-  --color-teal-hi: #8ad6d3;
 
-  /* Legacy accent names, kept so existing utility classes resolve to Harbor:
-     accent and accent-light are the label teal, accent-lighter is the sand
-     emphasis (hover and "after" states), accent-hover is the lifted teal. */
-  --color-accent: #5cc2bf;
-  --color-accent-light: #5cc2bf;
+  /* Bottle: the deep fill (primary button, Now panel, photo frame, gate card).
+     Text on it is ink; bottle-hi is the hover step; bottle-line is its edge. */
+  --color-bottle: #18482d;
+  --color-bottle-hi: #1e5435;
+  --color-bottle-line: #3b7b55;
+  /* Leaf: labels, numbering, links, focus */
+  --color-leaf: #80d39f;
+  --color-leaf-hi: #a6e8bd;
+
+  /* Legacy names, kept so existing rules and utility classes resolve to
+     Bottle: teal and teal-hi are the leaf pair (Harbor's label color sat in
+     these slots), accent and accent-light are the label leaf, accent-lighter
+     is the sand emphasis, accent-hover is the lifted leaf. */
+  --color-teal: #80d39f;
+  --color-teal-hi: #a6e8bd;
+  --color-accent: #80d39f;
+  --color-accent-light: #80d39f;
   --color-accent-lighter: #ecd9b4;
-  --color-accent-hover: #8ad6d3;
+  --color-accent-hover: #a6e8bd;
 
   /* Type pairing: mono for labels, nav, meta and chrome; serif for anything
      meant to be read. font-sans stays mono so legacy font-sans chrome is safe;
@@ -72,7 +89,7 @@
   --font-prose: 'Iowan Old Style', 'Charter', 'Source Serif Pro', Georgia, Cambria, serif;
   --default-font-family: var(--font-prose);
 
-  /* Harbor geometry: 4px corners on panels (pills keep rounded-full), and the
+  /* Geometry: 4px corners on panels (pills keep rounded-full), and the
      reference 1120px wrap wherever the site used max-w-5xl. */
   --radius-lg: 4px;
   --radius-xl: 4px;
@@ -138,7 +155,7 @@ kbd,
   font-family: var(--font-mono);
 }
 
-/* Shared Harbor components */
+/* Shared components */
 .label {
   font-size: 0.75rem;
   line-height: 1.4;
@@ -174,14 +191,14 @@ kbd,
   color: var(--color-teal-hi);
 }
 .btn--primary {
-  background: var(--color-sand);
-  border-color: var(--color-sand);
-  color: var(--color-background);
+  background: var(--color-bottle);
+  border-color: var(--color-bottle-line);
+  color: var(--color-ink);
 }
 .btn--primary:hover {
-  background: var(--color-teal-hi);
-  border-color: var(--color-teal-hi);
-  color: var(--color-background);
+  background: var(--color-bottle-hi);
+  border-color: var(--color-leaf);
+  color: var(--color-ink);
 }
 
 /* Index list: numbered hairline rows (home project list, writing list). */
@@ -330,7 +347,7 @@ html.js .reveal.visible {
   background: var(--color-teal);
 }
 
-/* Emphasis text. Formerly an animated indigo gradient; Harbor uses flat sand. */
+/* Emphasis text. Formerly an animated indigo gradient; now flat sand. */
 .gradient-text {
   color: var(--color-sand);
 }

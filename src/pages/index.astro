@@ -238,10 +238,18 @@ const recentPosts = posts
   .photo {
     position: relative;
   }
+  /* Bottle mat: the frame is the shirt's own hue around the pale backdrop. */
+  .photo {
+    padding: 10px;
+    background: var(--color-bottle);
+    border: 1px solid var(--color-bottle-line);
+    border-radius: 4px;
+  }
   .photo img {
+    display: block;
     width: 100%;
     height: auto;
-    border-radius: 4px;
+    border-radius: 2px;
     filter: contrast(1.03) saturate(0.92);
   }
 
@@ -396,8 +404,8 @@ const recentPosts = posts
   }
 
   .now {
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
+    background: var(--color-bottle);
+    border: 1px solid var(--color-bottle-line);
     border-radius: 4px;
     padding: 28px;
   }
@@ -408,7 +416,7 @@ const recentPosts = posts
   }
   .now li {
     padding: 10px 0;
-    border-top: 1px dashed var(--color-border);
+    border-top: 1px dashed var(--color-bottle-line);
     font-size: 17px;
     line-height: 1.5;
     color: var(--color-ink);

@@ -1,6 +1,6 @@
 ---
 // /hi: the casual bio-link entry page that social bios point at (task 19395).
-// Built from the locked link-tree entry spec, restyled in the Harbor palette.
+// Built from the locked link-tree entry spec, restyled in the site palette.
 // Stands alone: no site nav or footer. One heavy gate card leads into the
 // full portfolio. Everything renders from src/data/links.ts.
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -267,18 +267,18 @@ const isWeb = (href: string) => href.startsWith('http');
     transform: translateX(3px);
   }
 
-  /* The gate: the single heaviest card, sand on the dark ground. */
+  /* The gate: the single heaviest card, a bottle fill with cream text. */
   .card--gate {
     min-height: 88px;
     padding: 18px 16px;
-    background: var(--color-sand);
-    border-color: var(--color-sand);
-    color: var(--color-background);
+    background: var(--color-bottle);
+    border-color: var(--color-bottle-line);
+    color: var(--color-ink);
   }
   .card--gate:hover,
   .card--gate:focus-visible {
-    background: var(--color-teal-hi);
-    border-color: var(--color-teal-hi);
+    background: var(--color-bottle-hi);
+    border-color: var(--color-leaf);
   }
   .card--gate .card-title {
     font-size: 24px;
@@ -288,10 +288,10 @@ const isWeb = (href: string) => href.startsWith('http');
   .card--gate .card-go,
   .card--gate:hover .card-go,
   .card--gate:focus-visible .card-go {
-    color: var(--color-background);
+    color: var(--color-ink);
   }
   .card--gate .card-icon {
-    border-color: var(--color-background);
+    border-color: var(--color-bottle-line);
   }
 
   .sign {
