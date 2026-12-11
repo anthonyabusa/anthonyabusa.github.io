@@ -40,14 +40,14 @@ const asciiKeyByFocus = {
       </div>
       <img
         src="/anthony-abusa-headshot.jpg"
-        alt="Anthony A. Busa"
-        class="w-40 h-40 md:w-48 md:h-48 rounded-2xl object-cover border border-border-strong border-t-white/10 shadow-[0_1px_3px_rgba(0,0,0,0.6),0_6px_24px_rgba(0,0,0,0.35)]"
+        alt="Anthony Busa, portrait"
+        class="w-40 h-40 md:w-48 md:h-48 rounded-2xl object-cover border border-border"
         loading="eager"
       />
     </div>
 
     <div class="reveal mb-20">
-      <div class="max-w-3xl space-y-5 text-ink-muted leading-relaxed">
+      <div class="max-w-3xl space-y-5 text-ink-soft text-lg leading-relaxed">
         <p>
           I'm Anthony Busa, a San Diego-based strategist and operator working at the intersection of business strategy, product execution, and automation.
         </p>
@@ -84,7 +84,7 @@ const asciiKeyByFocus = {
     <div class="reveal mb-20">
       <p class="text-accent font-mono text-xs tracking-widest uppercase mb-3">Recognition</p>
       <h2 class="text-2xl font-bold text-ink mb-8">Background & Honors</h2>
-      <div class="space-y-4 text-ink-muted text-sm leading-relaxed">
+      <div class="space-y-4 text-ink-soft text-base leading-relaxed">
         <div class="flex gap-4 items-start">
           <span class="text-accent font-mono text-xs mt-1 shrink-0 w-32">2018</span>
           <p><strong class="text-ink">Forbes 30 Under 30 Scholar</strong>, JPMorgan Chase, Consumer & Retail track. Selected from a national applicant pool.</p>
@@ -106,7 +106,7 @@ const asciiKeyByFocus = {
       <div class="space-y-5">
         {Object.entries(skills).map(([category, items]) => (
           <div class="flex flex-wrap items-center gap-3">
-            <span class="text-xs text-ink-faint font-mono w-20 shrink-0">{category}</span>
+            <span class="text-xs text-ink-muted font-mono w-20 shrink-0">{category}</span>
             <div class="flex flex-wrap gap-2">
               {items.map((skill) => <span class="tag">{skill}</span>)}
             </div>
@@ -118,17 +118,3 @@ const asciiKeyByFocus = {
   </div>
 </BaseLayout>
 
-<style>
-  .project-link {
-    color: #F1F5F9;
-    font-weight: 700;
-    text-decoration: underline;
-    text-decoration-color: rgba(99, 102, 241, .55);
-    text-underline-offset: 4px;
-    transition: color .2s ease, text-decoration-color .2s ease;
-  }
-  .project-link:hover {
-    color: #A5B4FC;
-    text-decoration-color: #818CF8;
-  }
-</style>

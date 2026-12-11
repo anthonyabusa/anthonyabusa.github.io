@@ -26,25 +26,25 @@ const { label = 'Live system readout', class: className = '' } = Astro.props;
   }
   .ascii-signal pre {
     margin: 0;
-    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: var(--font-mono);
     font-size: 12px;
     line-height: 1.5;
     letter-spacing: 0;
     white-space: pre;
-    color: #94A3B8;
-    text-shadow: 0 0 14px rgba(99, 102, 241, 0.16);
+    color: var(--color-ink-muted);
   }
 </style>
 
 <script>
   type Tier = 'frame' | 'label' | 'field';
 
-  // Resolve gradient (dim -> bright). Tuned to read on the #0B0D14 hero under
+  // Resolve gradient (dim -> bright). Tuned to read on the site ground under
   // normal blend: SHADE[0..1] are the faint resting lattice, SHADE[4..5] the
   // fully resolved word under the beam.
-  const SHADE = ['#2A2F45', '#3A4060', '#5A608A', '#818CF8', '#A5B4FC', '#F1F5F9'];
-  const FRAME_DIM = '#3A4060';
-  const FRAME_LIT = '#818CF8';
+  // Built from theme tokens so the ramp follows the palette.
+  const SHADE = ['color-mix(in srgb, var(--color-teal) 18%, var(--color-background))', 'color-mix(in srgb, var(--color-teal) 30%, var(--color-background))', 'color-mix(in srgb, var(--color-teal) 50%, var(--color-background))', 'var(--color-teal)', 'var(--color-sand)', 'var(--color-ink)'];
+  const FRAME_DIM = 'color-mix(in srgb, var(--color-teal) 30%, var(--color-background))';
+  const FRAME_LIT = 'var(--color-teal)';
   const FIELD_GLYPHS = ['.', ':', '+'];
 
   // Authored readout. Frame + literal labels echo the system (strategy ->

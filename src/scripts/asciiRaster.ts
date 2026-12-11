@@ -40,6 +40,18 @@ export function setupCanvas(canvas: HTMLCanvasElement, cols: number, rows: numbe
   return { canvas, ctx, cols, rows, cw: cssWidth / cols, ch: cssHeight / rows };
 }
 
+// Theme token (6-digit hex in global.css) as an 'r,g,b' triple for canvas rgba().
+const tokenCache = new Map<string, string>();
+function tokenRgb(name: string): string {
+  const hit = tokenCache.get(name);
+  if (hit) return hit;
+  const hex = getComputedStyle(document.documentElement).getPropertyValue(name).trim().replace('#', '');
+  const n = parseInt(hex, 16);
+  const rgb = Number.isNaN(n) || hex.length !== 6 ? '233,238,242' : `${(n >> 16) & 255},${(n >> 8) & 255},${n & 255}`;
+  tokenCache.set(name, rgb);
+  return rgb;
+}
+
 function drawChar(tc: TextCanvas, col: number, row: number, char: string, opacity: number, color: string) {
   if (col < 0 || row < 0 || col >= tc.cols || row >= tc.rows) return;
   tc.ctx.fillStyle = `rgba(${color}, ${opacity})`;
@@ -71,7 +83,7 @@ export function drawSource(
   const scale = hover ? 1.06 : 1;
 
   ctx.save();
-  ctx.shadowColor = 'rgba(5,7,16,.62)';
+  ctx.shadowColor = `rgba(${tokenRgb('--color-background')},.62)`;
   ctx.shadowBlur = 18;
   ctx.shadowOffsetX = 13;
   ctx.shadowOffsetY = 15;
@@ -112,10 +124,10 @@ export function drawSource(
 
   ctx.globalCompositeOperation = 'source-atop';
   const g = ctx.createLinearGradient(w * .25, h * .18, w * .82, h * .88);
-  g.addColorStop(0, 'rgba(255,255,255,1)');
-  g.addColorStop(.34, 'rgba(205,216,255,.92)');
-  g.addColorStop(.68, 'rgba(108,118,216,.58)');
-  g.addColorStop(1, 'rgba(24,28,58,.36)');
+  g.addColorStop(0, `rgba(${tokenRgb('--color-ink')},1)`);
+  g.addColorStop(.34, `rgba(${tokenRgb('--color-sand')},.92)`);
+  g.addColorStop(.68, `rgba(${tokenRgb('--color-teal')},.58)`);
+  g.addColorStop(1, `rgba(${tokenRgb('--color-background')},.36)`);
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, w, h);
   ctx.globalCompositeOperation = 'source-over';
@@ -124,9 +136,9 @@ export function drawSource(
   ctx.globalCompositeOperation = 'lighter';
   const sweep = (Math.sin(t * 1.8) * .5 + .5) * w;
   const hg = ctx.createLinearGradient(sweep - 90, 0, sweep + 90, h);
-  hg.addColorStop(0, 'rgba(255,255,255,0)');
-  hg.addColorStop(.48, `rgba(255,255,255,${knob('sweepStrength', 0.20)})`);
-  hg.addColorStop(1, 'rgba(255,255,255,0)');
+  hg.addColorStop(0, `rgba(${tokenRgb('--color-ink')},0)`);
+  hg.addColorStop(.48, `rgba(${tokenRgb('--color-ink')},${knob('sweepStrength', 0.20)})`);
+  hg.addColorStop(1, `rgba(${tokenRgb('--color-ink')},0)`);
   ctx.fillStyle = hg;
   ctx.fillRect(0, 0, w, h);
   ctx.restore();
@@ -188,7 +200,7 @@ export function renderRaster(
       const textured = level >= Math.round(knob('letterLevel', 5));
       const char = textured ? token[(col + row * 2 + phase) % token.length] : RAMP[level];
       const opacity = Math.min(.96, knob('opacityBase', 0.10) + value * knob('opacityGain', 0.92));
-      const color = level >= 6 ? '241,245,249' : level >= 4 ? '165,180,252' : '99,102,241';
+      const color = level >= 6 ? tokenRgb('--color-ink') : level >= 4 ? tokenRgb('--color-sand') : tokenRgb('--color-teal');
       drawChar(tc, col, row, char, opacity, color);
     }
   }

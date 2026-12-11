@@ -33,48 +33,48 @@ const tools = [
   title="Workspace"
   description="The machines, tools and habits behind Anthony Busa's work, and how a request becomes finished work."
 >
-  <section class="mx-auto max-w-4xl px-6 pt-32 pb-24">
-    <p class="text-xs uppercase tracking-[0.14em] text-accent-lighter">Workspace</p>
-    <h1 class="mt-3 text-3xl md:text-4xl font-bold tracking-tight text-ink">How the work gets done</h1>
-    <p class="mt-4 max-w-2xl text-ink-muted font-[family-name:var(--font-prose)] text-lg leading-relaxed">
+  <section class="mx-auto max-w-5xl px-6 pt-32 pb-24">
+    <p class="label">Workspace</p>
+    <h1 class="mt-3 text-4xl md:text-5xl text-ink">How the work gets done</h1>
+    <p class="mt-5 max-w-2xl text-ink-soft text-xl leading-relaxed">
       Most of my work runs through a small fleet of machines and a set of agents I built to help run it.
       The tools matter less than the habits around them, so this page leads with the habits.
     </p>
 
-    <h2 class="mt-16 text-sm uppercase tracking-[0.12em] text-ink-muted">From request to finished</h2>
-    <ol class="mt-6 grid gap-4 md:grid-cols-5">
+    <h2 class="label mt-16">From request to finished</h2>
+    <ol class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
       {flow.map((f) => (
         <li class="reveal rounded-xl border border-border bg-surface p-5">
-          <span class="text-xs text-accent-lighter">{f.step}</span>
-          <h3 class="mt-2 text-base font-semibold text-ink">{f.title}</h3>
-          <p class="mt-2 text-sm leading-relaxed text-ink-muted">{f.body}</p>
+          <span class="text-xs font-mono text-teal">{f.step}</span>
+          <h3 class="mt-2 text-xl text-ink">{f.title}</h3>
+          <p class="mt-2 text-base leading-relaxed text-ink-soft">{f.body}</p>
         </li>
       ))}
     </ol>
 
-    <h2 class="mt-16 text-sm uppercase tracking-[0.12em] text-ink-muted">The machines</h2>
+    <h2 class="label mt-16">The machines</h2>
     <div class="mt-6 grid gap-4 md:grid-cols-2">
       {machines.map((m) => (
         <div class="reveal rounded-xl border border-border bg-surface p-6">
-          <h3 class="text-base font-semibold text-ink">{m.role}</h3>
-          <p class="mt-2 text-sm leading-relaxed text-ink-muted">{m.what}</p>
+          <h3 class="text-xl text-ink">{m.role}</h3>
+          <p class="mt-2 text-base leading-relaxed text-ink-soft">{m.what}</p>
         </div>
       ))}
     </div>
 
-    <h2 class="mt-16 text-sm uppercase tracking-[0.12em] text-ink-muted">Tools</h2>
+    <h2 class="label mt-16">Tools</h2>
     <dl class="mt-6 divide-y divide-border border-y border-border">
       {tools.map((t) => (
         <div class="grid md:grid-cols-[220px_1fr] gap-2 md:gap-8 py-4">
-          <dt class="text-sm text-ink">{t.group}</dt>
-          <dd class="text-sm text-ink-muted">{t.items.join(' · ')}</dd>
+          <dt class="text-xs uppercase tracking-[0.08em] text-ink-muted pt-1">{t.group}</dt>
+          <dd class="text-base text-ink-soft">{t.items.join(' · ')}</dd>
         </div>
       ))}
     </dl>
 
-    <p class="mt-16 text-sm text-ink-muted">
-      The system behind this is written up in <a class="text-ink underline underline-offset-4 hover:text-accent-light" href="/blog">Writing</a>,
-      and what it is pointed at right now is on the <a class="text-ink underline underline-offset-4 hover:text-accent-light" href="/now">now</a> page.
+    <p class="mt-16 text-base text-ink-muted">
+      The system behind this is written up in <a class="text-ink underline underline-offset-4 hover:text-sand decoration-teal" href="/blog">Writing</a>,
+      and what it is pointed at right now is on the <a class="text-ink underline underline-offset-4 hover:text-sand decoration-teal" href="/now">now</a> page.
     </p>
   </section>
 </BaseLayout>

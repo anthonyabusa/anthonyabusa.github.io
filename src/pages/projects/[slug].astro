@@ -20,9 +20,9 @@ const [contextH2, approachH2, outcomeH2] = [h[0] ?? contextHeader, h[1] ?? appro
     <a href="/projects" class="text-xs text-ink-subtle hover:text-accent-light transition-colors">← All projects</a>
     <header class="reveal max-w-4xl mt-10 mb-16">
       <div class="flex flex-wrap gap-2 mb-5">{project.tags.map((tag: string) => <span class="tag">{tag}</span>)}</div>
-      <p class="text-accent-light text-xs font-bold uppercase tracking-[0.18em] mb-4">{project.status}</p>
+      <p class="text-accent-light text-xs uppercase tracking-[0.12em] mb-4">{project.status}</p>
       <h1 class="text-4xl md:text-6xl font-bold text-ink leading-tight mb-6">{project.title}</h1>
-      <p class="text-lg md:text-xl text-ink-muted leading-relaxed max-w-3xl">{project.description}</p>
+      <p class="text-lg md:text-xl text-ink-soft leading-relaxed max-w-3xl">{project.description}</p>
     </header>
     {project.screenshot && (
       <div class="reveal mb-16">
@@ -32,14 +32,14 @@ const [contextH2, approachH2, outcomeH2] = [h[0] ?? contextHeader, h[1] ?? appro
     <section class="reveal grid sm:grid-cols-3 gap-4 mb-16">
       {/* kind defaults to "quantitative" (big indigo). "qualitative" values (names, statuses,
           tech choices) drop to the card-title tier so large indigo stays reserved for real numbers. */}
-      {project.metrics?.map((metric) => <div class="p-6 rounded-xl border border-border border-t-white/5 bg-surface"><p class={metric.kind === 'qualitative' ? 'text-lg font-semibold text-ink mb-2' : 'text-2xl font-bold text-accent-light mb-2'}>{metric.value}</p><p class="text-xs text-ink-muted leading-relaxed">{metric.label}</p></div>)}
+      {project.metrics?.map((metric) => <div class="p-6 rounded-xl border border-border bg-surface"><p class={metric.kind === 'qualitative' ? 'text-lg font-semibold text-ink mb-2' : 'text-2xl font-mono font-medium text-sand mb-2'}>{metric.value}</p><p class="text-sm text-ink-muted leading-relaxed">{metric.label}</p></div>)}
     </section>
     <div class="grid md:grid-cols-[1fr_2fr] gap-12">
       <aside class="reveal space-y-7">
-        <div><p class="case-label">Role</p><p class="text-sm text-ink-muted">{project.role}</p></div>
+        <div><p class="case-label">Role</p><p class="text-base text-ink-soft">{project.role}</p></div>
         <div><p class="case-label">Timeline</p><p class="text-sm text-ink-muted">{project.year}–{project.endYear ?? 'Present'}</p></div>
         <FocusAreaLinks areaSlugs={project.focusAreas} />
-        {project.url && <a href={project.url} target="_blank" rel="noopener noreferrer" class="inline-flex px-5 py-2.5 rounded-lg border border-accent/40 text-sm text-accent-light hover:bg-accent/10 transition-colors">Open project ↗</a>}
+        {project.url && <a href={project.url} target="_blank" rel="noopener noreferrer" class="btn">Open project ↗</a>}
         {project.links?.length > 0 && (
           <div>
             <p class="case-label">Press &amp; references</p>
@@ -66,6 +66,8 @@ const [contextH2, approachH2, outcomeH2] = [h[0] ?? contextHeader, h[1] ?? appro
 </BaseLayout>
 
 <style>
-  .case-label{color:#818CF8;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}.case-section h2{color:#F1F5F9;font-size:1.5rem;font-weight:700;margin-bottom:14px}.case-section p,.case-section li{color:#94A3B8;line-height:1.8;font-size:.925rem}.case-section ul{display:grid;gap:12px}
-  :global(.case-label){color:#818CF8;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}
+  .case-label, :global(.case-label) { color: var(--color-teal); font-family: var(--font-mono); font-size: 12px; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 10px; }
+  .case-section h2 { color: var(--color-ink); font-size: 1.75rem; line-height: 1.2; margin-bottom: 14px; }
+  .case-section p, .case-section li { color: var(--color-ink-soft); line-height: 1.7; font-size: 1.0625rem; }
+  .case-section ul { display: grid; gap: 12px; }
 </style>

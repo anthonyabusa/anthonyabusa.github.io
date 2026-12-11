@@ -7,7 +7,7 @@ const arrowOut = `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24
 
 // Per-status presentation: badge text + the default call-to-action label.
 const statusMeta: Record<AppEntry['status'], { badge: string; dot: string; cta: string }> = {
-  live: { badge: 'Live', dot: 'bg-emerald-400', cta: 'Open app' },
+  live: { badge: 'Live', dot: 'bg-teal', cta: 'Open app' },
   desktop: { badge: 'Desktop app', dot: 'bg-accent-light', cta: 'Get the app' },
   soon: { badge: 'Coming soon', dot: 'bg-ink-faint', cta: 'Coming soon' },
 };
@@ -38,7 +38,7 @@ const isExternal = (href?: string) => Boolean(href && href.startsWith('http'));
           <article class="reveal group flex flex-col p-6 rounded-xl border border-border bg-surface card-hover">
             <div class="flex items-center justify-between mb-5">
               <span class="ascii-icon" aria-hidden="true">{app.icon}</span>
-              <span class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-ink-soft">
+              <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-ink-soft">
                 <span class={`h-1.5 w-1.5 rounded-full ${meta.dot}`} />
                 {meta.badge}
               </span>
@@ -62,7 +62,7 @@ const isExternal = (href?: string) => Boolean(href && href.startsWith('http'));
                   href={app.useUrl}
                   target={ext ? '_blank' : undefined}
                   rel={ext ? 'noopener noreferrer' : undefined}
-                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-accent text-background font-semibold text-sm hover:bg-accent-hover transition-colors"
+                  class="btn btn--primary"
                 >
                   {app.useLabel ?? meta.cta}
                   <span set:html={ext ? arrowOut : arrow} />

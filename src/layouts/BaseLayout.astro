@@ -25,6 +25,11 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 // Cloudflare Web Analytics beacon token.
 // Get it from: CF dashboard → Analytics & Logs → Web Analytics → Add a site
 // (anthonyabusa.com) → copy the token from the snippet. Leave '' to disable.
+// Browser chrome color: the Harbor ground. A meta tag cannot read a CSS
+// variable, so this is the one color literal outside global.css; keep it in
+// step with --color-background.
+const THEME_COLOR = '#0f161d';
+
 const CF_BEACON_TOKEN = 'd1c4dab9b8da413a83d1128ac6ffc2f0';
 
 // Person structured data; powers branded search ("Anthony Busa") + rich results.
@@ -117,7 +122,8 @@ const breadcrumbSchema = crumbSegments.length
     <meta property="og:locale" content="en_US" />
     <meta property="og:image:alt" content="Anthony Busa: strategy and operations leader" />
     <meta name="author" content="Anthony Busa" />
-    <meta name="theme-color" content="#0B0D14" />
+    <!-- Matches --color-background in global.css (meta tags cannot read CSS variables). -->
+    <meta name="theme-color" content={THEME_COLOR} />
 
     <!-- Structured data: Person (branded search / rich results) -->
     <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
@@ -143,22 +149,3 @@ const breadcrumbSchema = crumbSegments.length
   </body>
 </html>
 
-<style is:global>
-  .skip-link {
-    position: absolute;
-    left: -9999px;
-    top: 0;
-    z-index: 200;
-    padding: 8px 16px;
-    background: #13161F;
-    color: #F1F5F9;
-    border: 1px solid #6366F1;
-    border-radius: 8px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.8rem;
-  }
-  .skip-link:focus {
-    left: 16px;
-    top: 16px;
-  }
-</style>

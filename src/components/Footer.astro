@@ -1,13 +1,61 @@
 ---
 import SocialLinks from './SocialLinks.astro';
+import { primaryNav, moreNav } from '../data/siteNav';
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t border-border mt-24">
-  <div class="max-w-5xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-4">
-    <p class="text-ink-muted text-sm">
-      &copy; {year} Anthony Busa. All rights reserved.
-    </p>
-    <SocialLinks />
+<footer class="site-footer mt-24">
+  <div class="max-w-5xl mx-auto px-6 pt-12 pb-16">
+    {/* Site index: every route the five-item header does not carry. */}
+    <nav class="grid gap-8 sm:grid-cols-[1fr_2fr]" aria-label="Site index">
+      <div>
+        <p class="label mb-3">Main</p>
+        <ul class="footer-list">
+          {primaryNav.map((link) => <li><a href={link.href}>{link.label.toLowerCase()}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <p class="label mb-3">More</p>
+        <ul class="footer-list footer-list--wide">
+          {moreNav.map((link) => <li><a href={link.href}>{link.label.toLowerCase()}</a></li>)}
+        </ul>
+      </div>
+    </nav>
+    <div class="mt-12 pt-6 border-t border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <p>&copy; {year} Anthony Busa. All rights reserved.</p>
+      <SocialLinks />
+    </div>
   </div>
 </footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--color-border);
+    color: var(--color-ink-muted);
+    font-size: 0.8125rem;
+  }
+  .footer-list {
+    display: grid;
+    gap: 0.125rem;
+    list-style: none;
+    padding: 0;
+  }
+  .footer-list--wide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (min-width: 640px) {
+    .footer-list--wide {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .footer-list a {
+    display: inline-block;
+    padding: 0.375rem 0;
+    color: var(--color-ink-muted);
+    text-decoration: none;
+    transition: color 0.15s ease-out;
+  }
+  .footer-list a:hover {
+    color: var(--color-ink);
+  }
+</style>

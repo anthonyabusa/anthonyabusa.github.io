@@ -7,8 +7,8 @@
 export const COLS = 40;
 export const ROWS = 20;
 
-// dim -> bright indigo ramp, tuned for the #0B0D14 hero.
-const SHADE = ['#232840', '#333B5E', '#4B5590', '#6E79C8', '#A9B6FC'];
+// dim -> bright teal ramp, built from theme tokens so it follows the palette.
+const SHADE = ['color-mix(in srgb, var(--color-teal) 15%, var(--color-background))', 'color-mix(in srgb, var(--color-teal) 28%, var(--color-background))', 'color-mix(in srgb, var(--color-teal) 48%, var(--color-background))', 'color-mix(in srgb, var(--color-teal) 72%, var(--color-background))', 'var(--color-sand)'];
 // A line has no arrowhead, so four orientations (0/45/90/135 deg) cover every
 // direction to the cursor. Box-drawing keeps every glyph the same monospace width.
 const ORIENT = ['─', '╲', '│', '╱']; // ─ ╲ │ ╱

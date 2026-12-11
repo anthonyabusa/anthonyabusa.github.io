@@ -1,44 +1,22 @@
 ---
-import { flags } from '../data/flags';
+import { primaryNav, moreNav, isActive } from '../data/siteNav';
 
 const pathname = Astro.url.pathname;
-
-// `also`: extra path prefixes that light up a link (/papers lives under Library).
-const links: { href: string; label: string; also?: string[] }[] = [
-  { href: '/apps', label: 'Apps' },
-  { href: '/about', label: 'About' },
-  { href: '/experience', label: 'Experience' },
-  { href: '/projects', label: 'Projects' },
-  { href: '/plotted', label: 'Plotted' },
-  { href: '/library', label: 'Library', also: ['/papers'] },
-  { href: '/blog', label: 'Writing' },
-  // Consulting landing: only surfaced once its flag is flipped on (kept out of
-  // nav during review so the page stays undiscoverable until the copy ships).
-  ...(flags.workWithMe ? [{ href: '/work-with-me', label: 'Work With Me' }] : []),
-  { href: '/contact', label: 'Contact' },
-];
 ---
 
-<header id="site-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
-  <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-    <a href="/" class="text-ink font-semibold tracking-tight hover:text-accent transition-colors">
-      Anthony A. Busa
-    </a>
+<header id="site-nav" class="site-nav fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="/" class="site-name" aria-label="Anthony Busa, home">anthony.busa</a>
 
-    <!-- Desktop nav -->
-    <nav class="hidden md:flex items-center gap-8" aria-label="Primary navigation">
-      {links.map(({ href, label, also = [] }) => (
+    <!-- Desktop nav: five items. The rest live in the footer index. -->
+    <nav class="hidden md:flex items-center gap-6" aria-label="Primary navigation">
+      {primaryNav.map((link) => (
         <a
-          href={href}
-          aria-current={[href, ...also].some((p) => pathname.startsWith(p)) ? 'page' : undefined}
-          class:list={[
-            "text-sm transition-colors duration-200",
-            [href, ...also].some((p) => pathname.startsWith(p))
-              ? "text-accent"
-              : "text-ink-subtle hover:text-ink"
-          ]}
+          href={link.href}
+          aria-current={isActive(pathname, link) ? 'page' : undefined}
+          class:list={['nav-link', isActive(pathname, link) && 'is-active']}
         >
-          {label}
+          {link.label.toLowerCase()}
         </a>
       ))}
     </nav>
@@ -47,41 +25,88 @@ const links: { href: string; label: string; also?: string[] }[] = [
     <details id="mobile-menu" class="md:hidden group">
       {/* p-3/-m-3 grows the 22px icon's tap target to 46px (WCAG 2.5.8 / mobile
           guidelines) without moving it visually. */}
-      <summary class="list-none cursor-pointer inline-flex p-3 -m-3 text-ink-subtle hover:text-ink" aria-label="Menu">
+      <summary class="list-none cursor-pointer inline-flex p-3 -m-3 text-ink-muted hover:text-ink" aria-label="Menu">
         <svg aria-hidden="true" class="group-open:hidden" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
         <svg aria-hidden="true" class="hidden group-open:block" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </summary>
-      <nav class="absolute top-full left-3 right-3 bg-[#212435]/95 backdrop-blur-xl border border-border-strong border-t-white/10 rounded-xl p-3 flex flex-col gap-1 shadow-[0_18px_50px_rgba(0,0,0,0.7)]">
-        {links.map(({ href, label, also = [] }) => (
+      <nav class="mobile-panel absolute top-full left-3 right-3 p-3 flex flex-col" aria-label="Mobile navigation">
+        {primaryNav.map((link) => (
           <a
-            href={href}
-            class:list={[
-              "text-sm font-semibold px-4 py-3 rounded-lg border transition-colors",
-              [href, ...also].some((p) => pathname.startsWith(p))
-                ? "text-accent-lighter bg-accent/15 border-accent/40"
-                : "text-ink-soft border-transparent hover:text-ink hover:bg-white/5 hover:border-white/10"
-            ]}
+            href={link.href}
+            aria-current={isActive(pathname, link) ? 'page' : undefined}
+            class:list={['mobile-link', isActive(pathname, link) && 'is-active']}
           >
-            {label}
+            {link.label.toLowerCase()}
           </a>
         ))}
+        <p class="label px-4 pt-4 pb-1">More</p>
+        <div class="grid grid-cols-2">
+          {moreNav.map((link) => (
+            <a href={link.href} class:list={['mobile-link mobile-link--more', isActive(pathname, link) && 'is-active']}>
+              {link.label.toLowerCase()}
+            </a>
+          ))}
+        </div>
       </nav>
     </details>
   </div>
 </header>
 
-<script>
-  const nav = document.getElementById('site-nav');
-  const onScroll = () => {
-    if (window.scrollY > 20) {
-      nav?.classList.add('bg-background/90', 'backdrop-blur-md', 'border-b', 'border-border');
-    } else {
-      nav?.classList.remove('bg-background/90', 'backdrop-blur-md', 'border-b', 'border-border');
-    }
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+<style>
+  .site-nav {
+    background: var(--color-background);
+    border-bottom: 1px solid var(--color-border);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+  }
+  .site-name {
+    color: var(--color-sand);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .site-name:hover {
+    color: var(--color-ink);
+  }
+  .nav-link {
+    color: var(--color-ink-muted);
+    text-decoration: none;
+    padding: 0.5rem 0;
+    transition: color 0.15s ease-out;
+  }
+  .nav-link:hover {
+    color: var(--color-ink);
+  }
+  .nav-link.is-active {
+    color: var(--color-teal);
+  }
+  .mobile-panel {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    max-height: calc(100vh - 5rem);
+    overflow-y: auto;
+  }
+  .mobile-link {
+    color: var(--color-ink-soft);
+    font-size: 0.875rem;
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+    text-decoration: none;
+  }
+  .mobile-link--more {
+    color: var(--color-ink-muted);
+    font-size: 0.8125rem;
+  }
+  .mobile-link:hover {
+    color: var(--color-ink);
+    background: var(--color-surface2);
+  }
+  .mobile-link.is-active {
+    color: var(--color-teal);
+  }
+</style>
 
+<script>
   // Mobile menu dismissal: <details> keeps its own open state, but users
   // expect Escape and a tap outside to close an overlay menu (WAI menu
   // pattern). Escape also returns focus to the toggle so keyboard users

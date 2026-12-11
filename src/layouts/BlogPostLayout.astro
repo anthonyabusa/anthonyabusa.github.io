@@ -42,10 +42,10 @@ const postSchema = {
       <div class="flex flex-wrap gap-2 mb-4">
         {tags.map((tag) => <span class="tag">{tag}</span>)}
       </div>
-      <h1 class="text-3xl md:text-4xl font-bold text-ink leading-tight mb-4">
+      <h1 class="text-4xl md:text-5xl text-ink mb-5">
         {title}
       </h1>
-      <p class="text-ink-muted text-sm">
+      <p class="text-ink-muted text-xs font-mono">
         <time datetime={pubDate.toISOString()}>{formattedDate}</time>
         {updatedDate && (
           <span> · Updated {updatedDate.toLocaleDateString('en-US', { dateStyle: 'medium', timeZone: 'UTC' })}</span>
@@ -53,18 +53,18 @@ const postSchema = {
       </p>
     </header>
 
-    <div class="prose prose-invert prose-amber max-w-none
-      prose-headings:text-ink prose-headings:font-semibold
-      prose-p:text-ink-muted prose-p:leading-relaxed
-      prose-a:text-accent prose-a:no-underline hover:prose-a:underline
-      prose-code:text-accent prose-code:bg-surface prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded
+    <div class="prose prose-invert max-w-none
+      prose-headings:text-ink prose-headings:font-normal
+      prose-p:text-ink-soft prose-li:text-ink-soft prose-strong:text-ink
+      prose-a:text-teal prose-a:underline prose-a:underline-offset-4 hover:prose-a:text-sand
+      prose-code:text-sand prose-code:bg-surface prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded
       prose-pre:bg-surface prose-pre:border prose-pre:border-border
-      prose-blockquote:border-accent prose-blockquote:text-ink-muted">
+      prose-blockquote:border-teal prose-blockquote:text-ink-soft">
       <slot />
     </div>
 
     <div class="mt-12 pt-8 border-t border-border">
-      <a href="/blog" class="text-sm text-ink-subtle hover:text-accent transition-colors">
+      <a href="/blog" class="font-mono text-xs text-ink-muted hover:text-sand transition-colors">
         &larr; Back to Writing
       </a>
     </div>

@@ -544,7 +544,7 @@
       {
         "title": "Corporate Strategy Manager",
         "timeline": "2021–2023",
-        "note": "Led implementation and execution of 12 strategic transformation initiatives across North American businesses, improving stakeholder satisfaction by 45%, and established a new corporate Government Affairs department across 16 global sites."
+        "note": "Led implementation and execution of 12 strategic transformation initiatives across North American businesses, improving stakeholder satisfaction by 45%, and founded the North America Government Affairs function. Both the strategy role and Government Affairs worked with all of Johnson Matthey's global sites."
       },
       {
         "title": "Government Affairs & Regulations Associate",
@@ -574,7 +574,7 @@
       ],
       "objectivePlaceholder": "The targets leadership set for the portfolio at the start, and the deadline attached to them.",
       "role": [
-        "Four roles over four years, from Process Improvement Analyst to Corporate Strategy Manager. The last seat led implementation and execution of 12 strategic transformation initiatives across North American businesses and established a new corporate Government Affairs department."
+        "Four roles over four years, from Process Improvement Analyst to Corporate Strategy Manager. The last seat led implementation and execution of 12 strategic transformation initiatives across North American businesses and founded the North America Government Affairs function."
       ],
       "approach": [
         {
@@ -605,7 +605,7 @@
           "Slower data and IT systems."
         ],
         "after": [
-          "A corporate Government Affairs department established across 16 global sites.",
+          "A North America Government Affairs function, working with all of Johnson Matthey's global sites.",
           "Corporate policy that standardized processes across 19 sites and 50 product lines.",
           "Processing times cut by more than half."
         ],
@@ -641,7 +641,8 @@
           "value": "0 to 1",
           "kind": "qualitative",
           "headline": "A Government Affairs function that did not exist",
-          "body": "Founded and headed the North America Government Affairs function from scratch, established as a corporate department across 16 global sites."
+          "body": "Founded and headed the North America Government Affairs function from scratch. The function and the strategy role worked with all of Johnson Matthey's global sites: 45 major manufacturing sites in over 30 countries, by the company's 2023 annual report.",
+          "source": "Johnson Matthey Annual Report and Accounts 2023, p. 30: \"Our operations span the globe - with 45 major manufacturing sites in over 30 countries\". https://matthey.com/documents/161599/3125324/Johnson+Matthey+2023+Annual+Report+and+Accounts.pdf"
         }
       ],
       "resultsPlaceholder": "What the Government Affairs function changed for the business once it existed, and how the 37% and 45% figures were measured.",
@@ -707,7 +708,7 @@
           "anchor": "result-processing"
         },
         {
-          "match": "16 global sites",
+          "match": "all of Johnson Matthey's global sites",
           "anchor": "result-government-affairs"
         }
       ],

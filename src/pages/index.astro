@@ -1,186 +1,409 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import BlogPostCard from '../components/BlogPostCard.astro';
-import StatCounter from '../components/StatCounter.astro';
-import AsciiHeroRaster from '../components/AsciiHeroRaster.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 import { getCollection } from 'astro:content';
 import projects from '../data/projects.json';
-import { flags } from '../data/flags';
+import { nowSections } from '../data/now';
 
-const featuredProjects = projects
+// Hybrid home (task 19395): headline, portrait with the honor as a badge,
+// proof strip, index-style work list, then writing beside a Now panel.
+// Every line of copy here was already on the site; nothing is newly claimed.
+
+// Work index: the current venture first, then the featured builds.
+const navore = projects.find((p) => p.slug === 'navore-market-aggtech-startup');
+const featuredBuilds = projects
   .filter((p) => p.featured && p.placement !== 'experience')
   .sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0))
   .slice(0, 3);
+const work = [
+  ...(navore ? [{ ...navore, href: `/experience/${navore.slug}` }] : []),
+  ...featuredBuilds.map((p) => ({ ...p, href: p.slug ? `/projects/${p.slug}` : p.url })),
+];
 
-const proofPoints = [
-  { text: 'USDA-backed local food marketplace', href: '/experience/navore-market-aggtech-startup' },
-  { text: 'Metis: a personal AI operating system', href: '/projects/personal-ai-operations-system' },
-  { text: '12 enterprise transformation programs', href: '/experience/johnson-matthey-global-sustainability#result-programs' },
+// Proof strip: each cell links to the page that substantiates it.
+const proof = [
+  { value: '12 programs', label: 'enterprise transformation', href: '/experience/johnson-matthey-global-sustainability#result-programs' },
+  { value: '+37%', label: 'process efficiency', href: '/experience/johnson-matthey-global-sustainability#result-efficiency' },
+  { value: 'USDA-backed', label: 'local food marketplace', href: '/experience/navore-market-aggtech-startup' },
+  { value: 'Metis', label: 'a personal AI operating system', href: '/projects/personal-ai-operations-system' },
 ];
 
 const posts = await getCollection('blog', ({ data }) => !data.draft);
 const recentPosts = posts
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .slice(0, 2);
+  .slice(0, 4);
 ---
 
 <BaseLayout
   title="Home"
   description="Anthony Busa: San Diego strategy and operations leader building Navore Market, Metis (a personal AI operating system), and practical automation."
 >
-  <!-- Hero -->
-  <section class="relative min-h-screen flex items-center hero-grid overflow-hidden">
-    <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent/5 rounded-full blur-3xl pointer-events-none" />
-    {flags.asciiArt && (
-      <AsciiHeroRaster class="absolute right-[-32px] top-24 hidden lg:block w-[440px] opacity-85" />
-    )}
+  <div class="max-w-5xl mx-auto px-6 pt-16">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-in">
+        <p class="label">San Diego strategist · transformation leader · systems builder</p>
+        <h1>Building the bridge between <i>a better future and the present.</i></h1>
+        <p class="lede">
+          I'm Anthony Busa, Director of Strategy and Operations at Navore Market and builder of Metis, a personal AI operating system. I work where strategy, product, and automation meet.
+        </p>
+        <p class="meta">
+          now: <a href="/experience/navore-market-aggtech-startup"><b>Navore Market</b></a>
+          · before: <a href="/experience/johnson-matthey-global-sustainability"><b>Johnson Matthey</b></a>, <a href="/experience/healthrise-ehr-revenue-operations"><b>HealthRise</b></a><br />
+          trained: <b>Carnegie Mellon MBA</b> · <b>Villanova Chemical Engineering</b>
+        </p>
+        <div class="flex flex-wrap gap-3 mt-8">
+          <a href="/projects" class="btn btn--primary">View Projects <span aria-hidden="true">→</span></a>
+          <a href="/contact" class="btn">Start a Conversation</a>
+        </div>
+      </div>
+      <figure class="photo hero-in hero-in--late">
+        <img src="/anthony-abusa-headshot.jpg" alt="Anthony Busa, portrait" width="800" height="800" loading="eager" />
+        <figcaption class="badge">Forbes 30 Under 30 Scholar</figcaption>
+      </figure>
+    </section>
 
-    <div class="relative max-w-5xl mx-auto px-6 pt-28 pb-20 w-full">
-      <p class="text-accent font-mono text-sm tracking-widest uppercase mb-6 opacity-0 animate-[fadeUp_0.6s_ease_0.1s_forwards]">
-        San Diego strategist · transformation leader · systems builder
+    <!-- Proof strip -->
+    <div class="strip" aria-label="Selected proof points">
+      {proof.map((p) => (
+        <a href={p.href}>
+          <b>{p.value}</b>
+          <span>{p.label}</span>
+        </a>
+      ))}
+    </div>
+
+    <!-- How I work -->
+    <section class="reveal statement">
+      <p class="label">Approach</p>
+      <h2>I take problems from root cause to implemented solution and build to last: strong enough for the whole organization, simple enough for every generation, and sturdy enough to stand on its own.</h2>
+      <p>
+        Across venture leadership, enterprise transformation, and technology-enabled growth, the pattern is the same: clarify what matters, align people around the path forward, and deliver durable results.
       </p>
+      <a href="/about" class="more">More about me →</a>
+    </section>
 
-      <h1 class="text-4xl sm:text-5xl md:text-7xl font-bold leading-[1.05] tracking-tight mb-6 opacity-0 animate-[fadeUp_0.6s_ease_0.25s_forwards]">
-        <span class="text-ink">Building the bridge between</span><br />
-        <span class="gradient-text">a better future and the present.</span>
-      </h1>
-
-      <p class="text-xl md:text-2xl text-ink-muted max-w-2xl leading-relaxed mb-10 opacity-0 animate-[fadeUp_0.6s_ease_0.4s_forwards]">
-        I'm Anthony Busa, Director of Strategy and Operations at Navore Market and builder of Metis, a personal AI operating system. I work where strategy, product, and automation meet.
-      </p>
-
-      <div class="flex flex-wrap gap-2 mb-10 opacity-0 animate-[fadeUp_0.6s_ease_0.5s_forwards]" aria-label="Selected proof points">
-        {proofPoints.map((point) => (
-          <a href={point.href} class="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-surface/80 px-3 py-2 text-xs text-ink-soft shadow-[0_1px_3px_rgba(0,0,0,0.5)] hover:border-accent/60 hover:text-accent-lighter transition-colors">
-            <span class="h-1.5 w-1.5 rounded-full bg-accent-light" />
-            {point.text}
+    <!-- Work index -->
+    <section class="block">
+      <div class="head">
+        <div>
+          <p class="label">Work</p>
+          <h2>What I'm building</h2>
+        </div>
+        <a href="/projects" class="more">View all →</a>
+      </div>
+      <div class="reveal">
+        {work.map((w, i) => (
+          <a href={w.href} class="index-row">
+            <span class="n">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3>{w.title}</h3>
+              <p>{w.description}</p>
+            </div>
+            <span class="k">{w.status}</span>
           </a>
         ))}
       </div>
+    </section>
 
-      <div class="flex flex-wrap gap-4 opacity-0 animate-[fadeUp_0.6s_ease_0.55s_forwards]">
-        <a
-          href="/projects"
-          class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-accent text-background font-semibold text-sm hover:bg-accent-hover transition-colors"
-        >
-          View Projects
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-        <a
-          href="/contact"
-          class="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-border text-ink-muted text-sm hover:border-accent hover:text-accent transition-colors"
-        >
-          Start a Conversation
-        </a>
-      </div>
-
-      <div class="mt-12 opacity-0 animate-[fadeUp_0.6s_ease_0.7s_forwards]">
-        <SocialLinks />
-      </div>
-    </div>
-  </section>
-
-  <!-- About teaser -->
-  <section class="max-w-5xl mx-auto px-6 py-20">
-    <div class="reveal flex flex-col md:flex-row items-center gap-10 p-8 rounded-2xl border border-border bg-surface">
-      <img
-        src="/anthony-abusa-headshot.jpg"
-        alt="Anthony A. Busa"
-        class="shrink-0 w-24 h-24 md:w-32 md:h-32 rounded-full object-cover border border-border-strong border-t-white/10"
-        loading="lazy"
-      />
+    <!-- Writing + Now -->
+    <section class="block two">
       <div>
-        <h2 class="text-xl font-semibold text-ink mb-3">I take problems from root cause to implemented solution and build to last: strong enough for the whole organization, simple enough for every generation, and sturdy enough to stand on its own.</h2>
-        <p class="text-ink-muted leading-relaxed mb-4">
-          Across venture leadership, enterprise transformation, and technology-enabled growth, the pattern is the same: clarify what matters, align people around the path forward, and deliver durable results.
-        </p>
-        <a href="/about" class="text-sm text-accent hover:text-accent-hover transition-colors font-medium">
-          More about me →
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Stats strip -->
-  <section class="max-w-5xl mx-auto px-6 pb-24">
-    <div class="reveal-group grid grid-cols-2 md:grid-cols-4 gap-4">
-      <StatCounter value={8} suffix="+" label="Years of experience" href="/experience" />
-      <StatCounter value={450} prefix="$" suffix="K+" label="USDA-backed funding" href="/experience/navore-market-aggtech-startup#result-funding" />
-      <StatCounter value={3} label="Active product systems" href="/projects" />
-      <StatCounter value={12} label="Enterprise transformation programs led" href="/experience/johnson-matthey-global-sustainability#result-programs" />
-    </div>
-  </section>
-
-  <!-- Featured Projects -->
-  <section class="max-w-5xl mx-auto px-6 pb-24">
-    <div class="flex items-end justify-between gap-4 mb-10">
-      <div>
-        <p class="text-accent font-mono text-xs tracking-widest uppercase mb-2">Current Builds</p>
-        <h2 class="text-3xl font-bold text-ink">What I'm building</h2>
-      </div>
-      <a href="/projects" class="shrink-0 whitespace-nowrap text-sm text-ink-subtle hover:text-accent transition-colors">
-        View all →
-      </a>
-    </div>
-    <div class="reveal-group grid md:grid-cols-3 gap-6">
-      {featuredProjects.map((project) => (
-        <ProjectCard {...project} liveUrl={project.liveUrl || undefined} />
-      ))}
-    </div>
-  </section>
-
-  <!-- Recent Writing -->
-  {recentPosts.length > 0 && (
-    <section class="max-w-5xl mx-auto px-6 pb-24">
-      <div class="flex items-end justify-between gap-4 mb-10">
-        <div>
-          <p class="text-accent font-mono text-xs tracking-widest uppercase mb-2">Latest</p>
-          <h2 class="text-3xl font-bold text-ink">Writing</h2>
+        <div class="head">
+          <div>
+            <p class="label">Writing</p>
+            <h2>Latest</h2>
+          </div>
+          <a href="/blog" class="more">Read all →</a>
         </div>
-        <a href="/blog" class="shrink-0 whitespace-nowrap text-sm text-ink-subtle hover:text-accent transition-colors">
-          Read all →
-        </a>
+        <div class="reveal">
+          {recentPosts.map((post) => (
+            <a href={`/blog/${post.id}`} class="post">
+              <span>{(post.data.tags?.[0] ?? 'essay').toLowerCase()}</span>
+              <h3>{post.data.title}</h3>
+            </a>
+          ))}
+        </div>
       </div>
-      <div class="reveal-group grid md:grid-cols-2 gap-6">
-        {recentPosts.map((post) => (
-          <BlogPostCard
-            title={post.data.title}
-            description={post.data.description}
-            pubDate={post.data.pubDate}
-            tags={post.data.tags}
-            slug={post.id}
-          />
-        ))}
+      <div>
+        <div class="head">
+          <div>
+            <p class="label">Now</p>
+            <h2>What has my attention</h2>
+          </div>
+        </div>
+        <div class="reveal now">
+          <ul>
+            {nowSections.map((s) => (
+              <li>
+                <span class="now-label">{s.label}</span>
+                {s.items[0]}
+              </li>
+            ))}
+          </ul>
+          <a href="/now" class="more">The full now page →</a>
+        </div>
       </div>
     </section>
-  )}
 
-  <!-- CTA -->
-  <section class="max-w-5xl mx-auto px-6 pb-32">
-    <div class="reveal text-center p-14 rounded-2xl border border-border bg-surface relative overflow-hidden">
-      <div class="absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-transparent pointer-events-none" />
-      <h2 class="relative text-3xl md:text-4xl font-bold text-ink mb-4">
-        Let's make a difference worth building.
-      </h2>
-      <p class="relative text-ink-muted mb-8 max-w-sm mx-auto">
-        Worst case, we trade a few good ideas. Best case, we build something worth talking about.
-      </p>
-      <a
-        href="/contact"
-        class="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg bg-accent text-background font-semibold hover:bg-accent-hover transition-colors"
-      >
-        Get in touch
-        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </a>
-    </div>
-  </section>
+    <!-- CTA -->
+    <section class="block reveal cta">
+      <h2>Let's make a difference worth building.</h2>
+      <p>Worst case, we trade a few good ideas. Best case, we build something worth talking about.</p>
+      <div class="flex flex-wrap items-center gap-5 mt-7">
+        <a href="/contact" class="btn btn--primary">Get in touch <span aria-hidden="true">→</span></a>
+        <SocialLinks />
+      </div>
+    </section>
+  </div>
 </BaseLayout>
 
 <style>
+  /* Hero: 7/5 split, serif headline, mono label and meta (Hybrid reference). */
+  .hero {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 56px;
+    padding: 80px 0 64px;
+    align-items: center;
+  }
+  .hero h1 {
+    font-size: clamp(38px, 5.6vw, 72px);
+    line-height: 1.02;
+    margin: 18px 0 24px;
+    color: var(--color-ink);
+  }
+  .hero h1 i {
+    color: var(--color-sand);
+  }
+  .lede {
+    font-size: 20px;
+    line-height: 1.55;
+    color: var(--color-ink-soft);
+    max-width: 34em;
+  }
+  .meta {
+    margin-top: 28px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--color-ink-muted);
+  }
+  .meta b {
+    color: var(--color-sand);
+    font-weight: 500;
+  }
+  .meta a {
+    text-decoration: none;
+  }
+  .meta a:hover b {
+    color: var(--color-ink);
+  }
+
+  .photo {
+    position: relative;
+  }
+  .photo img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    filter: contrast(1.03) saturate(0.92);
+  }
+  .photo figcaption {
+    position: absolute;
+    left: -14px;
+    bottom: 18px;
+  }
+
+  /* Entrance: CSS-only so the hero is never hidden when JS is absent. The
+     global reduced-motion block collapses the duration to nothing. */
   @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
+    from { opacity: 0; transform: translateY(16px); }
     to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-in {
+    animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .hero-in--late {
+    animation-delay: 0.12s;
+  }
+
+  /* Proof strip */
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+  .strip a {
+    padding: 18px 20px;
+    border-right: 1px solid var(--color-border);
+    text-decoration: none;
+    transition: background-color 0.15s ease-out;
+  }
+  .strip a:last-child {
+    border-right: 0;
+  }
+  .strip a:hover {
+    background: var(--color-surface);
+  }
+  .strip b {
+    display: block;
+    color: var(--color-sand);
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .strip span {
+    color: var(--color-ink-muted);
+  }
+
+  /* Sections */
+  .block,
+  .statement {
+    padding-top: 72px;
+  }
+  .block h2,
+  .statement h2 {
+    font-size: 34px;
+    line-height: 1.15;
+    margin-top: 10px;
+    color: var(--color-ink);
+  }
+  .head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .more {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--color-teal);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .more:hover {
+    color: var(--color-sand);
+  }
+
+  .statement {
+    max-width: 46rem;
+  }
+  .statement h2 {
+    font-size: clamp(24px, 3vw, 30px);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .statement p:not(.label) {
+    margin: 18px 0 16px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--color-ink-muted);
+  }
+
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+  .post {
+    display: block;
+    padding: 20px 0;
+    border-top: 1px solid var(--color-border);
+    text-decoration: none;
+  }
+  .post span {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--color-ink-muted);
+  }
+  .post h3 {
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.25;
+    margin-top: 2px;
+    color: var(--color-ink);
+    transition: color 0.15s ease-out;
+  }
+  .post:hover h3 {
+    color: var(--color-sand);
+  }
+
+  .now {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: 28px;
+  }
+  .now ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 18px;
+  }
+  .now li {
+    padding: 10px 0;
+    border-top: 1px dashed var(--color-border);
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--color-ink);
+  }
+  .now li:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .now-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+    margin-bottom: 2px;
+  }
+
+  .cta {
+    border-top: 1px solid var(--color-border);
+    margin-top: 72px;
+    padding-top: 56px;
+  }
+  .cta p {
+    margin-top: 12px;
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--color-ink-muted);
+    max-width: 30em;
+  }
+
+  @media (max-width: 760px) {
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 40px 0;
+      gap: 32px;
+    }
+    .photo {
+      max-width: 220px;
+      margin-left: 14px;
+    }
+    .lede {
+      font-size: 18px;
+    }
+    .strip {
+      grid-template-columns: 1fr 1fr;
+    }
+    .strip a:nth-child(2n) {
+      border-right: 0;
+    }
+    .strip a:nth-child(-n + 2) {
+      border-bottom: 1px solid var(--color-border);
+    }
+    .two {
+      grid-template-columns: 1fr;
+    }
+    .block h2 {
+      font-size: 28px;
+    }
   }
 </style>
