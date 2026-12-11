@@ -1,68 +1,235 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import FocusAreaLinks from '../../components/FocusAreaLinks.astro';
+import AssumptionNote from '../../components/AssumptionNote.astro';
 import projects from '../../data/projects.json';
-import { caseHeadersFor } from '../../data/caseHeaders';
+import { focusAreas } from '../../data/focusAreas';
 
 export function getStaticPaths() {
   return projects.filter((project) => project.slug && project.placement === 'experience').map((project) => ({ params: { slug: project.slug }, props: { project } }));
 }
 const { project } = Astro.props;
-const [contextHeader, approachHeader, outcomeHeader] = caseHeadersFor(project.type);
-// Eyebrow = the neutral category word; h2 = a fuller per-project phrase
-// (project.caseHeadings), falling back to the category word when absent.
-const h = project.caseHeadings ?? [];
-const [contextH2, approachH2, outcomeH2] = [h[0] ?? contextHeader, h[1] ?? approachHeader, h[2] ?? outcomeHeader];
+
+// Case-study structure: problem -> objective -> role -> approach -> work in
+// context -> before and after -> results -> next case study. Content lives in
+// projects.json -> caseStudy; an entry without one falls back to its
+// challenge / approach / outcomes fields so the route never renders empty.
+const cs = project.caseStudy ?? {};
+const problem: string[] = cs.problem ?? [project.challenge];
+const objective: string[] = cs.objective ?? [];
+const role: string[] = cs.role ?? [project.role];
+const approach: { title: string; body: string }[] = cs.approach ?? [{ title: 'Approach', body: project.approach }];
+const results: { id: string; value: string; kind?: string; headline: string; body: string }[] =
+  cs.results ?? (project.outcomes ?? []).map((body: string, i: number) => ({ id: `result-${i + 1}`, value: '', kind: 'qualitative', headline: body, body: '' }));
+const next = projects.find((p) => p.slug === cs.next);
+const areas = focusAreas.filter((area) => (project.focusAreas ?? []).includes(area.slug));
+
+const sections = [
+  { id: 'problem', label: 'Problem' },
+  { id: 'objective', label: 'Objective' },
+  { id: 'role', label: 'Role' },
+  { id: 'approach', label: 'Approach' },
+  { id: 'work', label: 'Work in context' },
+  { id: 'before-after', label: 'Before and after' },
+  { id: 'results', label: 'Results' },
+];
+const num = (id: string) => String(sections.findIndex((s) => s.id === id) + 1).padStart(2, '0');
 ---
 
 <BaseLayout title={project.title} description={project.description}>
-  <article class="max-w-5xl mx-auto px-6 pt-32 pb-24">
-    <a href="/experience" class="text-xs text-ink-subtle hover:text-accent-light transition-colors">← All experience</a>
-    <header class="reveal max-w-4xl mt-10 mb-16">
-      <div class="flex flex-wrap gap-2 mb-5">{project.tags.map((tag: string) => <span class="tag">{tag}</span>)}</div>
-      <p class="text-accent-light text-xs font-bold uppercase tracking-[0.18em] mb-4">{project.status}</p>
+  <article class="case max-w-5xl mx-auto px-6 pt-32 pb-24">
+    <a href="/experience" class="text-sm text-ink-muted hover:text-accent-lighter transition-colors">← All experience</a>
+
+    <header class="reveal mt-10 mb-12">
+      <p class="text-sm font-semibold text-accent-light mb-4">Case study · {project.status}</p>
       <h1 class="text-4xl md:text-6xl font-bold text-ink leading-tight mb-6">{project.title}</h1>
-      <p class="text-lg md:text-xl text-ink-muted leading-relaxed max-w-3xl">{project.description}</p>
+      <p class="text-lg md:text-xl text-ink-soft leading-relaxed max-w-3xl">{project.description}</p>
+
+      <dl class="mt-10 grid gap-x-10 gap-y-6 sm:grid-cols-3 border-t border-border pt-8">
+        <div><dt class="case-term">Role</dt><dd class="case-fact">{project.role}</dd></div>
+        <div><dt class="case-term">Timeline</dt><dd class="case-fact">{project.year} to {String(project.endYear ?? 'Present').toLowerCase() === 'present' ? 'present' : project.endYear}</dd></div>
+        {cs.organization && <div><dt class="case-term">Organization</dt><dd class="case-fact">{cs.organization}</dd></div>}
+      </dl>
+      {project.url && (
+        <a href={project.url} target="_blank" rel="noopener noreferrer" class="mt-8 inline-flex px-5 py-2.5 rounded-lg border border-accent/40 text-sm text-accent-lighter hover:bg-accent/10 transition-colors">Open project ↗</a>
+      )}
     </header>
-    <section class="reveal grid sm:grid-cols-3 gap-4 mb-16">
-      {/* Same qualitative-metric treatment as projects/[slug].astro: kind defaults to
-          "quantitative"; qualitative values use the card-title tier instead of big indigo. */}
-      {project.metrics?.map((metric) => <div class="p-6 rounded-xl border border-border border-t-white/5 bg-surface"><p class={metric.kind === 'qualitative' ? 'text-lg font-semibold text-ink mb-2' : 'text-2xl font-bold text-accent-light mb-2'}>{metric.value}</p><p class="text-xs text-ink-muted leading-relaxed">{metric.label}</p></div>)}
-    </section>
-    <div class="grid md:grid-cols-[1fr_2fr] gap-12">
-      <aside class="reveal space-y-7">
-        <div><p class="detail-label">Role</p><p class="text-sm text-ink-muted">{project.role}</p></div>
-        <div><p class="detail-label">Timeline</p><p class="text-sm text-ink-muted">{project.year}–{project.endYear}</p></div>
-        <FocusAreaLinks areaSlugs={project.focusAreas} />
-      </aside>
-      <div class="space-y-12">
-        {project.roles?.length > 0 && (
-          <section class="reveal detail-section">
-            <p class="detail-label">Roles held</p>
-            <h2>A progression, not a single seat</h2>
-            <ol class="mt-6 space-y-6 border-l border-border-strong pl-6">
+
+    <nav aria-label="Case study sections" class="reveal mb-16 border-y border-border py-4">
+      <ol class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        {sections.map((s) => (
+          <li><a href={`#${s.id}`} class="text-ink-muted hover:text-accent-lighter transition-colors"><span class="text-accent-light tabular-nums">{num(s.id)}</span> {s.label}</a></li>
+        ))}
+      </ol>
+    </nav>
+
+    <div class="space-y-20">
+      <section id="problem" class="reveal case-section">
+        <p class="case-step"><span>{num('problem')}</span> Problem</p>
+        <div class="case-body">
+          <h2>{project.caseHeadings?.[0] ?? 'The problem'}</h2>
+          {problem.map((p) => <p>{p}</p>)}
+        </div>
+      </section>
+
+      <section id="objective" class="reveal case-section">
+        <p class="case-step"><span>{num('objective')}</span> Objective</p>
+        <div class="case-body">
+          <h2>What had to be true at the end</h2>
+          {objective.map((p) => <p>{p}</p>)}
+          {cs.objectivePlaceholder && <AssumptionNote>{cs.objectivePlaceholder}</AssumptionNote>}
+        </div>
+      </section>
+
+      <section id="role" class="reveal case-section">
+        <p class="case-step"><span>{num('role')}</span> Role</p>
+        <div class="case-body">
+          <h2>{project.role}</h2>
+          {role.map((p) => <p>{p}</p>)}
+          {project.roles?.length > 0 && (
+            <ol class="mt-2 space-y-6 border-l border-border-strong pl-6">
               {project.roles.map((r: { title: string; timeline: string; note: string }) => (
                 <li class="relative">
-                  <span class="absolute -left-[27px] top-1.5 w-2.5 h-2.5 rounded-full bg-accent/70 ring-4 ring-background"></span>
-                  <div class="flex flex-wrap items-baseline justify-between gap-x-3">
-                    <p class="text-base font-semibold text-ink">{r.title}</p>
-                    <span class="text-[10px] uppercase tracking-[0.14em] text-ink-faint font-mono whitespace-nowrap">{r.timeline}</span>
+                  <span class="absolute -left-[27px] top-2 w-2.5 h-2.5 rounded-full bg-accent-light ring-4 ring-background"></span>
+                  <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+                    <h3 class="text-base font-semibold text-ink">{r.title}</h3>
+                    <span class="text-sm text-ink-muted tabular-nums whitespace-nowrap">{r.timeline.replace('–', ' to ')}</span>
                   </div>
                   <p class="mt-1.5">{r.note}</p>
                 </li>
               ))}
             </ol>
-          </section>
-        )}
-        <section class="reveal detail-section"><p class="detail-label">{contextHeader}</p><h2>{contextH2}</h2><p>{project.challenge}</p></section>
-        <section class="reveal detail-section"><p class="detail-label">{approachHeader}</p><h2>{approachH2}</h2><p>{project.approach}</p></section>
-        <section class="reveal detail-section"><p class="detail-label">{outcomeHeader}</p><h2>{outcomeH2}</h2><ul>{project.outcomes?.map((outcome: string) => <li>→ {outcome}</li>)}</ul></section>
-      </div>
+          )}
+          {cs.rolePlaceholder && <AssumptionNote>{cs.rolePlaceholder}</AssumptionNote>}
+        </div>
+      </section>
+
+      <section id="approach" class="reveal case-section">
+        <p class="case-step"><span>{num('approach')}</span> Approach</p>
+        <div class="case-body">
+          <h2>{project.caseHeadings?.[1] ?? 'The approach'}</h2>
+          <ol class="grid gap-6 sm:grid-cols-2">
+            {approach.map((step, i) => (
+              <li class="border-t border-border-strong pt-4">
+                <h3 class="text-base font-semibold text-ink mb-2"><span class="text-accent-light tabular-nums mr-2">{i + 1}.</span>{step.title}</h3>
+                <p>{step.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section id="work" class="reveal case-section">
+        <p class="case-step"><span>{num('work')}</span> Work in context</p>
+        <div class="case-body">
+          <h2>Where the work lived</h2>
+          {cs.work?.intro && <p>{cs.work.intro}</p>}
+          {cs.work?.image && (
+            <figure>
+              <img src={cs.work.image} alt={cs.work.imageAlt ?? `${project.title} screenshot`} class="w-full rounded-xl border border-border" loading="lazy" />
+              {cs.work.caption && <figcaption class="mt-3 text-sm text-ink-muted">{cs.work.caption}</figcaption>}
+            </figure>
+          )}
+          {cs.work?.placeholder && <AssumptionNote>{cs.work.placeholder}</AssumptionNote>}
+        </div>
+      </section>
+
+      <section id="before-after" class="reveal case-section">
+        <p class="case-step"><span>{num('before-after')}</span> Before and after</p>
+        <div class="case-body">
+          <h2>What changed</h2>
+          {cs.beforeAfter && (
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div class="rounded-xl border border-border p-6">
+                <h3 class="text-base font-semibold text-ink-muted mb-4">Before</h3>
+                <ul class="space-y-3">{cs.beforeAfter.before.map((item: string) => <li>{item}</li>)}</ul>
+              </div>
+              <div class="rounded-xl border border-accent/50 bg-surface p-6">
+                <h3 class="text-base font-semibold text-accent-lighter mb-4">After</h3>
+                <ul class="space-y-3 text-ink-soft">{cs.beforeAfter.after.map((item: string) => <li class="text-ink-soft">{item}</li>)}</ul>
+              </div>
+            </div>
+          )}
+          {cs.beforeAfter?.placeholder && <AssumptionNote>{cs.beforeAfter.placeholder}</AssumptionNote>}
+        </div>
+      </section>
+
+      <section id="results" class="reveal">
+        <p class="case-step mb-4"><span>{num('results')}</span> Results</p>
+        <h2 class="text-2xl md:text-3xl font-bold text-ink mb-8">{cs.resultsHeading ?? project.caseHeadings?.[2] ?? 'Results'}</h2>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {results.map((result) => (
+            <div id={result.id} class="result-card rounded-xl border border-border bg-surface p-6">
+              {result.value && <p class={result.kind === 'qualitative' ? 'text-xl font-semibold text-ink mb-3' : 'text-4xl font-bold text-accent-light mb-3 tabular-nums'}>{result.value}</p>}
+              <h3 class="text-base font-semibold text-ink mb-2">{result.headline}</h3>
+              {result.body && <p class="text-[0.9375rem] leading-relaxed text-ink-muted">{result.body}</p>}
+            </div>
+          ))}
+        </div>
+        {cs.resultsPlaceholder && <div class="mt-6 max-w-3xl"><AssumptionNote>{cs.resultsPlaceholder}</AssumptionNote></div>}
+      </section>
+
+      {(areas.length > 0 || project.links?.length > 0) && (
+        <section class="reveal border-t border-border pt-10 grid gap-10 md:grid-cols-2">
+          {areas.length > 0 && (
+            <div>
+              <h2 class="text-base font-semibold text-ink mb-4">Related focus areas</h2>
+              <div class="flex flex-wrap gap-2">
+                {areas.map((area) => (
+                  <a href={`/work/${area.slug}`} class="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-surface px-3 py-2 text-sm text-ink-soft hover:border-accent/60 hover:text-accent-lighter transition-colors">
+                    <span class="ascii-icon ascii-icon--pill" aria-hidden="true" set:html={area.svg} />
+                    {area.title}
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+          {project.links?.length > 0 && (
+            <div>
+              <h2 class="text-base font-semibold text-ink mb-4">Press and references</h2>
+              <ul class="space-y-2.5">
+                {project.links.map((link: { label: string; url: string }) => (
+                  <li><a href={link.url} target="_blank" rel="noopener noreferrer" class="text-sm text-ink-muted hover:text-accent-lighter transition-colors">{link.label} ↗</a></li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </section>
+      )}
+
+      {next && (
+        <a href={`/experience/${next.slug}`} class="reveal group block rounded-xl border border-border bg-surface p-8 card-hover">
+          <p class="text-sm font-semibold text-accent-light mb-3">Next case study</p>
+          <p class="text-2xl md:text-3xl font-bold text-ink group-hover:text-accent-lighter transition-colors">{next.title} →</p>
+          <p class="mt-3 text-base text-ink-muted leading-relaxed max-w-3xl">{next.description}</p>
+        </a>
+      )}
     </div>
   </article>
 </BaseLayout>
 
 <style>
-  .detail-label{color:#818CF8;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}.detail-section h2{color:#F1F5F9;font-size:1.5rem;font-weight:700;margin-bottom:14px}.detail-section p,.detail-section li{color:#94A3B8;line-height:1.8;font-size:.925rem}.detail-section ul{display:grid;gap:12px}
-  :global(.case-label){color:#818CF8;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}
+  /* Sizes stay at 14px or above and colors stay on theme tokens (ink-muted and
+     lighter pass WCAG AA on both background and surface), so a palette change
+     lands in global.css alone. Labels are sentence case, never 10px uppercase. */
+  .case-term { color: var(--color-ink-muted); font-size: 0.875rem; margin-bottom: 0.375rem; }
+  .case-fact { color: var(--color-ink); font-size: 1rem; font-weight: 600; line-height: 1.5; }
+
+  .case-section { display: grid; gap: 1rem; scroll-margin-top: 6rem; }
+  #results, .result-card { scroll-margin-top: 6rem; }
+  @media (min-width: 768px) {
+    .case-section { grid-template-columns: 13rem minmax(0, 1fr); gap: 3rem; }
+  }
+  .case-step { color: var(--color-accent-light); font-size: 0.875rem; font-weight: 600; }
+  .case-step span { font-variant-numeric: tabular-nums; margin-right: 0.5rem; }
+
+  .case-body { display: grid; gap: 1.25rem; max-width: 44rem; min-width: 0; }
+  .case-body h2 { color: var(--color-ink); font-size: 1.5rem; font-weight: 700; line-height: 1.3; }
+  @media (min-width: 768px) { .case-body h2 { font-size: 1.875rem; } }
+  .case-body p, .case-body li { color: var(--color-ink-soft); font-size: 1rem; line-height: 1.75; }
+  .case-body ol li p { color: var(--color-ink-muted); font-size: 0.9375rem; }
+  .case-body ul li { padding-left: 1.25rem; position: relative; }
+  .case-body ul li::before { content: '→'; color: var(--color-accent-light); position: absolute; left: 0; }
+
+  /* A hub-page number lands here: mark the result it points at. */
+  .result-card:target { border-color: var(--color-accent-light); box-shadow: 0 0 0 1px var(--color-accent-light); }
 </style>

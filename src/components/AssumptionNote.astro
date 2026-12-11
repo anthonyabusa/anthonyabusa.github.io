@@ -1,0 +1,26 @@
+---
+// Visible placeholder for a case-study slot with no sourced fact yet.
+// Deliberately loud: it must be resolved or removed before the page publishes.
+---
+
+<p class="assumption-note">
+  <strong>[assumption - confirm]</strong>
+  <slot />
+</p>
+
+<style>
+  .assumption-note {
+    border: 1px dashed var(--color-border-strong);
+    border-radius: 0.5rem;
+    background: var(--color-surface);
+    color: var(--color-ink-soft);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    padding: 0.875rem 1rem;
+  }
+  .assumption-note strong {
+    color: var(--color-accent-lighter);
+    font-weight: 700;
+    margin-right: 0.35rem;
+  }
+</style>

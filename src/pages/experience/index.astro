@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import projects from '../../data/projects.json';
+import { linkNumbers } from '../../data/caseLinks';
 
 const roles = [
   ...projects.filter((project) => project.placement === 'experience').map((project) => ({
@@ -32,26 +33,27 @@ const roles = [
 
     <div class="space-y-6">
       {roles.map((role) => {
-        const Tag = role.href ? 'a' : 'article';
+        // The card is an <article> whose title link stretches over it (after:inset-0),
+        // so the numbers inside can carry their own links to a case-study section.
+        const text = (value: string) => (role.slug ? linkNumbers(value, role.slug) : value);
         return (
-          <Tag
-            href={role.href || undefined}
+          <article
             class:list={[
-              'reveal block p-7 rounded-xl border border-border bg-surface',
+              'reveal relative block p-7 rounded-xl border border-border bg-surface',
               // Interactive affordances (lift + title tint) only on linked cards;
-              // a hover-lift on a plain <article> reads as a broken link.
+              // a hover-lift on an unlinked card reads as a broken link.
               role.href && 'group card-hover',
             ]}
           >
             <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
               <div>
-                <h2 class="text-xl font-semibold text-ink group-hover:text-accent-lighter transition-colors">{role.title}</h2>
-                <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-accent-light mt-2">{role.roles?.length ? `${role.roles.length} roles · ${role.timeline}` : role.role}</p>
+                <h2 class="text-xl font-semibold text-ink group-hover:text-accent-lighter transition-colors">{role.href ? <a href={role.href} class="after:absolute after:inset-0 after:rounded-xl">{role.title}</a> : role.title}</h2>
+                <p class="text-sm font-semibold text-accent-light mt-2">{role.roles?.length ? `${role.roles.length} roles · ${role.timeline}` : role.role}</p>
               </div>
-              <span class="text-[10px] uppercase tracking-[0.14em] text-ink-faint font-mono whitespace-nowrap">{role.timeline}</span>
+              <span class="text-sm text-ink-muted font-mono whitespace-nowrap">{role.timeline}</span>
             </div>
             <div class="flex flex-wrap gap-2 mb-5">{role.tags.map((tag) => <span class="tag">{tag}</span>)}</div>
-            <p class="text-ink-muted text-sm leading-relaxed max-w-3xl">{role.description}</p>
+            <p class="text-ink-muted text-sm leading-relaxed max-w-3xl" set:html={text(role.description)} />
             {role.roles?.length > 0 && (
               <ol class="mt-6 space-y-4 border-l border-border-strong pl-5">
                 {role.roles.map((r: { title: string; timeline: string; note: string }) => (
@@ -59,14 +61,14 @@ const roles = [
                     <span class="absolute -left-[23px] top-1.5 w-2 h-2 rounded-full bg-accent/70 ring-4 ring-surface"></span>
                     <div class="flex flex-wrap items-baseline justify-between gap-x-3">
                       <p class="text-sm font-semibold text-ink">{r.title}</p>
-                      <span class="text-[10px] uppercase tracking-[0.14em] text-ink-faint font-mono whitespace-nowrap">{r.timeline}</span>
+                      <span class="text-sm text-ink-muted font-mono whitespace-nowrap">{r.timeline}</span>
                     </div>
-                    <p class="text-ink-muted text-[13px] leading-relaxed mt-1 max-w-2xl">{r.note}</p>
+                    <p class="text-ink-muted text-sm leading-relaxed mt-1 max-w-2xl" set:html={text(r.note)} />
                   </li>
                 ))}
               </ol>
             )}
-          </Tag>
+          </article>
         );
       })}
     </div>

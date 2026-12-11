@@ -180,7 +180,92 @@
       "A fragmented local-food system",
       "Shaping the platform and hub operations",
       "A live marketplace and neighborhood hub"
-    ]
+    ],
+    "caseStudy": {
+      "organization": "Navore Market, San Diego",
+      "problem": [
+        "Local food demand is real, but the system around it is fragmented: producer discovery, ordering, trust, fulfillment, and repeat demand usually live in separate places."
+      ],
+      "objective": [
+        "Make those pieces behave like one marketplace: a San Diego model built on neighborhood hubs, mobile ordering, and producer relationships that can repeat beyond one neighborhood."
+      ],
+      "objectivePlaceholder": "The target set at the start: which number, by which date, counted as success for the first hub.",
+      "role": [
+        "Director of Strategy & Operations since 2025. I help shape strategic partnerships, the platform roadmap, AI-enabled initiatives, producer relationships, hub operations, grant execution, logistics, analytics, and customer feedback loops."
+      ],
+      "rolePlaceholder": "Team size and who owned what alongside this role.",
+      "approach": [
+        {
+          "title": "Build the marketplace and the operating model together",
+          "body": "Customer experience, producer onboarding, mobile ordering, and fulfillment evolve as one live service. One without the other does not hold."
+        },
+        {
+          "title": "Anchor the model in a neighborhood hub",
+          "body": "Producer workflows, hub logistics, fulfillment routines, and customer support have to connect cleanly enough for the model to repeat beyond one neighborhood."
+        },
+        {
+          "title": "Tie growth to grant execution",
+          "body": "The market model is shaped around USDA grant milestones, strategic partnerships, and customer segments."
+        },
+        {
+          "title": "Automate what a small team would do by hand",
+          "body": "Reporting and communication workflows run on automation, backed by centralized knowledge systems the whole team can use."
+        }
+      ],
+      "work": {
+        "intro": "The public storefront at navoremarket.com is the customer-facing half of the work. The other half is the producer and hub operations behind it.",
+        "image": "/screenshots/navore-market.webp",
+        "imageAlt": "Navore Market storefront home page",
+        "caption": "The live Navore Market storefront.",
+        "placeholder": "Operating artifacts that can be shown publicly: a hub pickup day, a producer workflow, or a reporting view."
+      },
+      "beforeAfter": {
+        "before": [
+          "Producer discovery, ordering, trust, fulfillment, and repeat demand lived in separate places.",
+          "No neighborhood hub."
+        ],
+        "after": [
+          "A live local-food marketplace with mobile ordering.",
+          "A La Jolla neighborhood hub, launched in January 2026.",
+          "Operating workflows that connect demand, producers, fulfillment, and growth."
+        ],
+        "placeholder": "Draft versus final: an early version of the storefront or the hub plan to set beside the shipped one."
+      },
+      "results": [
+        {
+          "id": "result-launch",
+          "value": "Live",
+          "kind": "qualitative",
+          "headline": "A real marketplace and a La Jolla hub",
+          "body": "The marketplace and the La Jolla neighborhood hub are both operating. The model runs on the ground in a San Diego neighborhood."
+        },
+        {
+          "id": "result-funding",
+          "value": "$450k+",
+          "headline": "USDA-backed funding",
+          "body": "USDA-backed funding supports expansion of the model."
+        },
+        {
+          "id": "result-operations",
+          "value": "Lean",
+          "kind": "qualitative",
+          "headline": "Operations that scale without scaling headcount",
+          "body": "Automated reporting and communication workflows carry work a small team would otherwise do by hand."
+        }
+      ],
+      "resultsPlaceholder": "Customer and producer outcomes: orders, active producers, repeat-purchase rate, or producer revenue since the hub opened.",
+      "numberLinks": [
+        {
+          "match": "$450k+",
+          "anchor": "result-funding"
+        },
+        {
+          "match": "$450K+",
+          "anchor": "result-funding"
+        }
+      ],
+      "next": "johnson-matthey-global-sustainability"
+    }
   },
   {
     "title": "Metis",
@@ -321,7 +406,82 @@
       "Where healthtech ambition meets reality",
       "Driving ML integration as TPM",
       "ML delivered across global teams"
-    ]
+    ],
+    "caseStudy": {
+      "organization": "HealthRise, remote",
+      "resultsHeading": "AI integration that reached the workflow",
+      "problem": [
+        "Healthcare technology fails when product ambition ignores clinical workflow, reimbursement reality, and delivery capacity.",
+        "HealthRise sat at the intersection of EHR software, revenue cycle operations, and consulting delivery, with global delivery teams."
+      ],
+      "objective": [
+        "Move EHR and revenue-operations initiatives from roadmap to shipped workflow without losing the operators who had to use them."
+      ],
+      "objectivePlaceholder": "The specific initiatives in scope and the target each one carried.",
+      "role": [
+        "Technical Program Manager from 2023 to 2024. I drove ML/AI integration across global healthcare teams while supporting strategic planning and financial forecasting."
+      ],
+      "rolePlaceholder": "Team size, number of delivery teams, and the countries they sat in.",
+      "approach": [
+        {
+          "title": "Translate requirements across the gap",
+          "body": "Clinical workflows, RCM handoffs, team capacity, and rollout constraints became plans teams could execute and customers could adopt."
+        },
+        {
+          "title": "Run delivery end to end",
+          "body": "Scrum delivery, UX/UI testing, roadmap coordination, release planning, and stakeholder feedback, across global delivery teams."
+        },
+        {
+          "title": "Fit AI inside the operation",
+          "body": "Model-assisted workflows had to support EHR and revenue-cycle processes without ignoring usability, implementation risk, or delivery constraints."
+        },
+        {
+          "title": "Steer with forecasts",
+          "body": "Strategic planning and investment prioritization leaned on financial forecasting and predictive analytics rather than gut feel."
+        }
+      ],
+      "work": {
+        "intro": "The work shipped inside a private healthtech stack, so there is no public artifact to show.",
+        "placeholder": "A shareable artifact: a redacted roadmap, a workflow diagram, or a release plan."
+      },
+      "beforeAfter": {
+        "before": [
+          "EHR and revenue-operations initiatives sitting on a roadmap.",
+          "ML/AI tooling outside the daily clinical and billing workflow."
+        ],
+        "after": [
+          "Initiatives shipped as working workflows.",
+          "Model-driven revenue-cycle tooling paired with the training and workflow changes that got clinical and billing teams to adopt it."
+        ],
+        "placeholder": "Draft versus final: a baseline figure for any workflow before the ML/AI integration and the same figure after."
+      },
+      "results": [
+        {
+          "id": "result-adoption",
+          "value": "Adopted",
+          "kind": "qualitative",
+          "headline": "AI tooling that teams used",
+          "body": "Model-driven revenue-cycle tooling shipped with the training and workflow changes that got clinical and billing teams to adopt it."
+        },
+        {
+          "id": "result-delivery",
+          "value": "Shipped",
+          "kind": "qualitative",
+          "headline": "From roadmap to workflow",
+          "body": "EHR and revenue-operations initiatives moved from idea to shipped workflow across global delivery teams."
+        },
+        {
+          "id": "result-forecasting",
+          "value": "Forecast-led",
+          "kind": "qualitative",
+          "headline": "Resource decisions on evidence",
+          "body": "Financial forecasting and model-driven signals steered resource decisions for executive stakeholders."
+        }
+      ],
+      "resultsPlaceholder": "Measured outcomes: adoption rate, cycle time, denial rate, forecast accuracy, or any figure cleared for public use.",
+      "numberLinks": [],
+      "next": "navore-market-aggtech-startup"
+    }
   },
   {
     "title": "Johnson Matthey Enterprise Transformation",
@@ -401,7 +561,158 @@
         "timeline": "2019–2020",
         "note": "Trained 45 employees on lean methodologies and ran 30+ projects improving R&D and operational efficiency in fuel-cell technology; reworked data and IT systems to cut processing times by 50%+."
       }
-    ]
+    ],
+    "caseStudy": {
+      "organization": "Johnson Matthey, North America",
+      "resultsHeading": "Measured change across four roles",
+      "problem": [
+        "Johnson Matthey needed transformation programs that could move a complex global business, not just describe a future state.",
+        "The work required stakeholder alignment, scoped initiatives, process discipline, and new capabilities that could survive after the program ended."
+      ],
+      "objective": [
+        "Translate ambiguous corporate priorities into scoped initiatives with measurable efficiency targets, and leave behind routines and functions the business keeps using."
+      ],
+      "objectivePlaceholder": "The targets leadership set for the portfolio at the start, and the deadline attached to them.",
+      "role": [
+        "Four roles over four years, from Process Improvement Analyst to Corporate Strategy Manager. The last seat led implementation and execution of 12 strategic transformation initiatives across North American businesses and established a new corporate Government Affairs department."
+      ],
+      "approach": [
+        {
+          "title": "Scope the ambiguity",
+          "body": "Corporate priorities became transformation programs with execution rhythms, measurable efficiency targets, and cross-functional cadences."
+        },
+        {
+          "title": "Lead with research",
+          "body": "Market, competitive, technology, political, and regulatory research fed recommendations leadership could act on."
+        },
+        {
+          "title": "Change the process and the system under it",
+          "body": "Value-stream transformations, lean training across R&D and operations, and reworked data and IT systems."
+        },
+        {
+          "title": "Build the missing function",
+          "body": "North America had no Government Affairs function. I made the case for one and built it from zero."
+        }
+      ],
+      "work": {
+        "intro": "The work lived in internal programs, policy, and reporting frameworks, so there is no public artifact to show.",
+        "placeholder": "A shareable artifact: a program charter, a value-stream map, or a redacted reporting framework."
+      },
+      "beforeAfter": {
+        "before": [
+          "No Government Affairs function in North America.",
+          "Toxic Substances compliance and reporting handled without a standard corporate policy across sites.",
+          "Slower data and IT systems."
+        ],
+        "after": [
+          "A corporate Government Affairs department established across 16 global sites.",
+          "Corporate policy that standardized processes across 19 sites and 50 product lines.",
+          "Processing times cut by more than half."
+        ],
+        "placeholder": "Draft versus final: a before-state process map or baseline figure to set beside the end state."
+      },
+      "results": [
+        {
+          "id": "result-programs",
+          "value": "+45%",
+          "headline": "Stakeholder satisfaction across 12 initiatives",
+          "body": "As Corporate Strategy Manager I led implementation and execution of 12 strategic transformation initiatives across North American businesses, improving stakeholder satisfaction by 45%."
+        },
+        {
+          "id": "result-efficiency",
+          "value": "+37%",
+          "headline": "Cross-functional process efficiency",
+          "body": "Led an executive team of 8 directors through change-management analysis and drove value-stream transformations that improved cross-functional process efficiency by 37%."
+        },
+        {
+          "id": "result-compliance",
+          "value": "400%",
+          "headline": "Toxic Substances compliance and reporting",
+          "body": "Built corporate policy to standardize processes and increased Toxic Substances compliance and reporting by 400% across 19 sites and 50 product lines."
+        },
+        {
+          "id": "result-processing",
+          "value": "50%+",
+          "headline": "Faster processing",
+          "body": "Reworked data and IT systems to cut processing times by more than half, trained 45 employees on lean methodologies, and ran 30+ projects improving R&D and operational efficiency in fuel-cell technology."
+        },
+        {
+          "id": "result-government-affairs",
+          "value": "0 to 1",
+          "kind": "qualitative",
+          "headline": "A Government Affairs function that did not exist",
+          "body": "Founded and headed the North America Government Affairs function from scratch, established as a corporate department across 16 global sites."
+        }
+      ],
+      "resultsPlaceholder": "What the Government Affairs function changed for the business once it existed, and how the 37% and 45% figures were measured.",
+      "numberLinks": [
+        {
+          "match": "12 strategic transformation initiatives",
+          "anchor": "result-programs"
+        },
+        {
+          "match": "12 enterprise transformation programs",
+          "anchor": "result-programs"
+        },
+        {
+          "match": "12 transformation programs",
+          "anchor": "result-programs"
+        },
+        {
+          "match": "12 programs",
+          "anchor": "result-programs"
+        },
+        {
+          "match": "by 45%",
+          "anchor": "result-programs"
+        },
+        {
+          "match": "+37% process efficiency",
+          "anchor": "result-efficiency"
+        },
+        {
+          "match": "37% process-efficiency improvement",
+          "anchor": "result-efficiency"
+        },
+        {
+          "match": "by 37%",
+          "anchor": "result-efficiency"
+        },
+        {
+          "match": "8 directors",
+          "anchor": "result-efficiency"
+        },
+        {
+          "match": "by 400% across 19 sites and 50 product lines",
+          "anchor": "result-compliance"
+        },
+        {
+          "match": "400% across 19 sites and 50 product lines",
+          "anchor": "result-compliance"
+        },
+        {
+          "match": "by 50%+",
+          "anchor": "result-processing"
+        },
+        {
+          "match": "by more than half",
+          "anchor": "result-processing"
+        },
+        {
+          "match": "45 employees",
+          "anchor": "result-processing"
+        },
+        {
+          "match": "30+ projects",
+          "anchor": "result-processing"
+        },
+        {
+          "match": "16 global sites",
+          "anchor": "result-government-affairs"
+        }
+      ],
+      "next": "healthrise-ehr-revenue-operations"
+    }
   },
   {
     "title": "Clairemont Civic Feed",

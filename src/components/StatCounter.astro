@@ -4,11 +4,14 @@ interface Props {
   prefix?: string;
   suffix?: string;
   label: string;
+  /* Where the number is substantiated (a case-study section or a hub). */
+  href?: string;
 }
-const { value, prefix = '', suffix = '', label } = Astro.props;
+const { value, prefix = '', suffix = '', label, href } = Astro.props;
+const Tag = href ? 'a' : 'div';
 ---
 
-<div class="reveal text-center p-6 rounded-xl border border-border bg-surface">
+<Tag href={href} class:list={['reveal block text-center p-6 rounded-xl border border-border bg-surface', href && 'group card-hover']}>
   <div
     class="text-4xl font-bold text-accent mb-2 tabular-nums"
     data-target={value}
@@ -17,8 +20,8 @@ const { value, prefix = '', suffix = '', label } = Astro.props;
   >
     {prefix}{value}{suffix}
   </div>
-  <p class="text-sm text-ink-muted">{label}</p>
-</div>
+  <p class:list={['text-sm text-ink-muted', href && 'underline decoration-border-strong underline-offset-4 group-hover:text-accent-lighter transition-colors']}>{label}</p>
+</Tag>
 
 <script>
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { flags } from '../data/flags';
+import { linkNumbers } from '../data/caseLinks';
 
 // AI implementation & enablement consulting landing. Gated by flags.workWithMe:
 // while OFF it still builds but carries noindex and no nav link (review-only).
@@ -129,7 +130,7 @@ const steps = [
         {proof.map((p) => (
           <div class="wwm-card">
             <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-accent-light mb-3">{p.label}</p>
-            <p class="text-ink-muted text-sm leading-relaxed">{p.body}</p>
+            <p class="text-ink-muted text-sm leading-relaxed" set:html={linkNumbers(p.body, 'johnson-matthey-global-sustainability')} />
           </div>
         ))}
       </div>

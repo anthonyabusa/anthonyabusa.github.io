@@ -15,9 +15,9 @@ const featuredProjects = projects
   .slice(0, 3);
 
 const proofPoints = [
-  'USDA-backed local food marketplace',
-  'Metis: a personal AI operating system',
-  '12 enterprise transformation programs',
+  { text: 'USDA-backed local food marketplace', href: '/experience/navore-market-aggtech-startup' },
+  { text: 'Metis: a personal AI operating system', href: '/projects/personal-ai-operations-system' },
+  { text: '12 enterprise transformation programs', href: '/experience/johnson-matthey-global-sustainability#result-programs' },
 ];
 
 const posts = await getCollection('blog', ({ data }) => !data.draft);
@@ -53,10 +53,10 @@ const recentPosts = posts
 
       <div class="flex flex-wrap gap-2 mb-10 opacity-0 animate-[fadeUp_0.6s_ease_0.5s_forwards]" aria-label="Selected proof points">
         {proofPoints.map((point) => (
-          <span class="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-surface/80 px-3 py-2 text-xs text-ink-soft shadow-[0_1px_3px_rgba(0,0,0,0.5)]">
+          <a href={point.href} class="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-surface/80 px-3 py-2 text-xs text-ink-soft shadow-[0_1px_3px_rgba(0,0,0,0.5)] hover:border-accent/60 hover:text-accent-lighter transition-colors">
             <span class="h-1.5 w-1.5 rounded-full bg-accent-light" />
-            {point}
-          </span>
+            {point.text}
+          </a>
         ))}
       </div>
 
@@ -106,10 +106,10 @@ const recentPosts = posts
   <!-- Stats strip -->
   <section class="max-w-5xl mx-auto px-6 pb-24">
     <div class="reveal-group grid grid-cols-2 md:grid-cols-4 gap-4">
-      <StatCounter value={8} suffix="+" label="Years of experience" />
-      <StatCounter value={450} prefix="$" suffix="K+" label="USDA-backed funding" />
-      <StatCounter value={3} label="Active product systems" />
-      <StatCounter value={12} label="Enterprise transformation programs led" />
+      <StatCounter value={8} suffix="+" label="Years of experience" href="/experience" />
+      <StatCounter value={450} prefix="$" suffix="K+" label="USDA-backed funding" href="/experience/navore-market-aggtech-startup#result-funding" />
+      <StatCounter value={3} label="Active product systems" href="/projects" />
+      <StatCounter value={12} label="Enterprise transformation programs led" href="/experience/johnson-matthey-global-sustainability#result-programs" />
     </div>
   </section>
 

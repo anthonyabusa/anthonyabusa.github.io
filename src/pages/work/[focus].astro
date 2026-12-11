@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import projects from '../../data/projects.json';
 import { focusAreas } from '../../data/focusAreas';
+import { linkNumbers } from '../../data/caseLinks';
 
 export function getStaticPaths() {
   return focusAreas.map((focus) => ({ params: { focus: focus.slug }, props: { focus } }));
@@ -70,17 +71,17 @@ const experienceWork = related.filter((project) => project.placement === 'experi
         </div>
         <div class="space-y-6">
           {experienceWork.map((role) => (
-            <a href={`/experience/${role.slug}`} class="reveal group block p-7 rounded-xl border border-border bg-surface card-hover">
+            <article class="reveal group relative block p-7 rounded-xl border border-border bg-surface card-hover">
               <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
                 <div>
-                  <h3 class="text-xl font-semibold text-ink group-hover:text-accent-lighter transition-colors">{role.title}</h3>
-                  <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-accent-light mt-2">{role.role}</p>
+                  <h3 class="text-xl font-semibold text-ink group-hover:text-accent-lighter transition-colors"><a href={`/experience/${role.slug}`} class="after:absolute after:inset-0 after:rounded-xl">{role.title}</a></h3>
+                  <p class="text-sm font-semibold text-accent-light mt-2">{role.role}</p>
                 </div>
-                <span class="text-[10px] uppercase tracking-[0.14em] text-ink-faint font-mono whitespace-nowrap">{role.year}–{role.endYear}</span>
+                <span class="text-sm text-ink-muted font-mono whitespace-nowrap">{role.year}–{role.endYear}</span>
               </div>
               <div class="flex flex-wrap gap-2 mb-5">{role.tags.map((tag: string) => <span class="tag">{tag}</span>)}</div>
-              <p class="text-ink-muted text-sm leading-relaxed max-w-3xl">{role.focusNarratives?.[focus.slug] ?? role.description}</p>
-            </a>
+              <p class="text-ink-muted text-sm leading-relaxed max-w-3xl" set:html={linkNumbers(role.focusNarratives?.[focus.slug] ?? role.description, role.slug)} />
+            </article>
           ))}
         </div>
       </section>
