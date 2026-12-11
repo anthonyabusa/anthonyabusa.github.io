@@ -69,7 +69,7 @@ surfaces before touching the work. Best-in-class personal sites hold the nav
 to four or five items and let the periphery be discovered, not advertised.
 
 **The stats strip invites the wrong questions.** "8+ years" undersells a
-director title. "$450K+ USDA-backed funding" is a small number to lead with in
+director title. A USDA-backed funding dollar figure is a small number to lead with in
 a world of venture-scale headlines, and stat tiles strip away the context that
 makes it impressive (a competitive federal grant, a real marketplace). "3
 Active product systems" is insider vocabulary; an outsider cannot picture what

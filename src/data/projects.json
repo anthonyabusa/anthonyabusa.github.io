@@ -147,18 +147,17 @@
     "approach": "I help shape strategic partnerships, the platform roadmap, AI-enabled initiatives, producer relationships, hub operations, grant execution, logistics, analytics, and customer feedback loops. The marketplace and operating model are built together, because one without the other does not hold.",
     "metrics": [
       {
-        "value": "$450k+",
-        "label": "USDA-backed funding"
+        "value": "+150%",
+        "label": "Producers with a sale on the platform, June 2025 to November 2026"
       },
       {
-        "value": "San Diego",
-        "kind": "qualitative",
-        "label": "Initial operating market"
+        "value": "1 to 2",
+        "label": "Neighborhood hubs, January to December 2026"
       },
       {
-        "value": "Live",
+        "value": "USDA-backed",
         "kind": "qualitative",
-        "label": "Marketplace and hub operations"
+        "label": "Grant-supported expansion in San Diego"
       }
     ],
     "outcomes": [
@@ -227,22 +226,31 @@
         "after": [
           "A live local-food marketplace with mobile ordering.",
           "A La Jolla neighborhood hub, launched in January 2026.",
+          "A second hub in Mission Valley, launched in July 2026.",
           "Operating workflows that connect demand, producers, fulfillment, and growth."
         ],
         "placeholder": "Draft versus final: an early version of the storefront or the hub plan to set beside the shipped one."
       },
       "results": [
         {
-          "id": "result-launch",
-          "value": "Live",
-          "kind": "qualitative",
-          "headline": "A real marketplace and a La Jolla hub",
-          "body": "The marketplace and the La Jolla neighborhood hub are both operating. The model runs on the ground in a San Diego neighborhood."
+          "id": "result-producers",
+          "value": "+150%",
+          "headline": "More producers selling on the platform",
+          "body": "The number of local producers with at least one sale on Navore grew 150% between the end of June 2025 and the end of November 2026.",
+          "source": "projects/navore/fundraising/series-a-milestones-draft.md, table 'Production history, test producers excluded', column 'Producers ever sold (cumulative)'. Window: end of 2025-Q2 (2025-06-30) to 2026-Q4 to date (2026-11-30). Arithmetic: 10 to 25; (25 - 10) / 10 = 1.50 = +150%. Reconciled with the workbook's 26 at end of 2026-Q3 (projects/navore/ops/projections-oct2026/build_base.py, pulled 2026-10-20): that series sits exactly 2 above the test-excluded series in every shared quarter (12/10, 16/14, 18/16, 20/18, 22/20, 26/24), so 26 less 2 test producers is 24 at end of 2026-Q3, plus 1 new producer by 2026-11-30 is 25. Judgment call: this is a cumulative count; producers selling within a single quarter moved 10 (2025-Q2) to 13 (2026-Q3)."
+        },
+        {
+          "id": "result-hubs",
+          "value": "1 to 2",
+          "headline": "Neighborhood hubs doubled",
+          "body": "The La Jolla hub was the only pickup hub at the start of 2026. A second hub opened in Mission Valley on July 5, 2026, and both were operating in December 2026.",
+          "source": "projects/navore/marketing/columbia-2026/ideas-strict-regrade.md row 26 (La Jolla pickups from Dec 2025; Mission Valley launched 2026-07-05) and projects/navore/lfpp-grant/build_engagement_q4_2026.py (grant tracker as of 2026-12-10: aggregation hubs logged 2). Window: 2026-01-01 to 2026-12-10. Arithmetic: 1 to 2; (2 - 1) / 1 = +100%."
         },
         {
           "id": "result-funding",
-          "value": "$450k+",
-          "headline": "USDA-backed funding",
+          "value": "USDA-backed",
+          "kind": "qualitative",
+          "headline": "Federal grant support",
           "body": "USDA-backed funding supports expansion of the model."
         },
         {
@@ -253,14 +261,10 @@
           "body": "Automated reporting and communication workflows carry work a small team would otherwise do by hand."
         }
       ],
-      "resultsPlaceholder": "Customer and producer outcomes: orders, active producers, repeat-purchase rate, or producer revenue since the hub opened.",
+      "resultsPlaceholder": "The +150% producer figure is cumulative: it counts every producer with at least one sale since launch, not the number selling in a given quarter.",
       "numberLinks": [
         {
-          "match": "$450k+",
-          "anchor": "result-funding"
-        },
-        {
-          "match": "$450K+",
+          "match": "USDA-backed",
           "anchor": "result-funding"
         }
       ],

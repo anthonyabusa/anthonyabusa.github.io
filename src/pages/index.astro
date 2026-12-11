@@ -60,13 +60,27 @@ const recentPosts = posts
 
     <!-- Proof strip: current work. Each cell links to the page that substantiates it. -->
     <div class="strip" aria-label="Current work, selected proof points">
-      <a href={navoreHref}>
-        <b>USDA-backed</b>
-        <span>Navore Market, a local food marketplace</span>
+      <!-- +150% = growth in producers with at least one sale on Navore (cumulative).
+           File: projects/navore/fundraising/series-a-milestones-draft.md, table
+           "Production history, test producers excluded", column "Producers ever
+           sold (cumulative)". Window: end of 2025-Q2 (2025-06-30) to 2026-Q4 to
+           date (2026-11-30). Arithmetic: 10 to 25; (25 - 10) / 10 = 1.50.
+           The workbook's 26 at end of 2026-Q3 includes 2 test producers
+           (ops/projections-oct2026/build_base.py runs exactly 2 above this
+           series in every shared quarter), so it reconciles to 24, then 25. -->
+      <a href={`${navoreHref}#result-producers`}>
+        <b>+150%</b>
+        <span>Navore producers with a sale, June 2025 to November 2026</span>
       </a>
-      <a href={navoreHref}>
-        <b>January 2026</b>
-        <span>Navore's La Jolla neighborhood hub launched</span>
+      <!-- 1 to 2 = Navore neighborhood hubs (+100%).
+           Files: projects/navore/marketing/columbia-2026/ideas-strict-regrade.md
+           row 26 (La Jolla pickups from Dec 2025; Mission Valley launched
+           2026-07-05) and projects/navore/lfpp-grant/build_engagement_q4_2026.py
+           (grant tracker as of 2026-12-10: aggregation hubs logged 2).
+           Window: 2026-01-01 to 2026-12-10. Arithmetic: (2 - 1) / 1 = 1.00. -->
+      <a href={`${navoreHref}#result-hubs`}>
+        <b>1 to 2 hubs</b>
+        <span>Navore neighborhood hubs, January to December 2026</span>
       </a>
       <!-- 1,527 = tasks with state "done" in the private Metis repo's task store
            (docs/process/state/tasks.json), counted 2026-12-11 with:
@@ -95,7 +109,7 @@ const recentPosts = posts
 
     <div class="pending">
       <AssumptionNote>
-        Navore company metrics are held until Anthony approves them. Candidates for this strip: producers selling on the platform, hubs open, and delivery days. No figure is published here yet.
+        The +150% is a cumulative count: every Navore producer with at least one sale since launch, not the number selling in a given quarter.
       </AssumptionNote>
     </div>
 
