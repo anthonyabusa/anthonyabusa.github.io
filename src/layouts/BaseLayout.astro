@@ -134,7 +134,7 @@ const breadcrumbSchema = crumbSegments.length
     {breadcrumbSchema && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />}
 
     {/* Analytics opt-out for the site owner: ?notrack on any page sets
-        localStorage notrack=1 and the beacon is never loaded; ?track clears it. */}
+        localStorage notrack=1 and neither counter (Cloudflare, GoatCounter) is loaded; ?track clears it. */}
     {CF_BEACON_TOKEN && (
       <script is:inline define:vars={{ token: CF_BEACON_TOKEN }}>
         (() => {
@@ -149,6 +149,11 @@ const breadcrumbSchema = crumbSegments.length
           s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
           s.dataset.cfBeacon = JSON.stringify({ token });
           document.head.appendChild(s);
+          const g = document.createElement('script');
+          g.async = true;
+          g.src = 'https://gc.zgo.at/count.js';
+          g.dataset.goatcounter = 'https://anthonyabusa.goatcounter.com/count';
+          document.head.appendChild(g);
         })();
       </script>
     )}
