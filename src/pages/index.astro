@@ -3,7 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 import { getCollection } from 'astro:content';
 import projects from '../data/projects.json';
-import AssumptionNote from '../components/AssumptionNote.astro';
 import { nowSections } from '../data/now';
 
 // Hybrid home (task 19395): headline, portrait, a current-first proof strip
@@ -91,12 +90,6 @@ const recentPosts = posts
       <a href={`${jmHref}#result-efficiency`}>+37% process efficiency</a>
       <a href={healthriseHref}>HealthRise: ML/AI integration programs</a>
     </p>
-
-    <div class="pending">
-      <AssumptionNote>
-        The +150% is a cumulative count: every Navore producer with at least one sale since launch, not the number selling in a given quarter.
-      </AssumptionNote>
-    </div>
 
     <!-- How I work -->
     <section class="reveal statement">
