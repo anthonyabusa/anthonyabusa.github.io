@@ -118,7 +118,7 @@
     "title": "Navore Market",
     "placement": "experience",
     "slug": "navore-market-aggtech-startup",
-    "role": "Director of Strategy & Operations",
+    "role": "CTO & Head of Strategy",
     "status": "Active venture",
     "screenshot": "/screenshots/navore-market.webp",
     "description": "A USDA-backed San Diego marketplace connecting local producers and consumers through neighborhood hubs, mobile ordering, and practical local-food operations.",
@@ -186,13 +186,12 @@
         "Local food demand is real, but the system around it is fragmented: producer discovery, ordering, trust, fulfillment, and repeat demand usually live in separate places."
       ],
       "objective": [
-        "Make those pieces behave like one marketplace: a San Diego model built on neighborhood hubs, mobile ordering, and producer relationships that can repeat beyond one neighborhood."
+        "Make those pieces behave like one marketplace: a San Diego model built on neighborhood hubs, mobile ordering, and producer relationships that can repeat beyond one neighborhood.",
+        "The USDA grant work plan called for four neighborhood aggregation hubs. Navore now runs a distribution network of two pickup hubs, two centralized delivery hubs in Ramona and North County, and more than 20 farmers markets that double as pickup points."
       ],
-      "objectivePlaceholder": "The target set at the start: which number, by which date, counted as success for the first hub.",
       "role": [
-        "Director of Strategy & Operations since 2025. I help shape strategic partnerships, the platform roadmap, AI-enabled initiatives, producer relationships, hub operations, grant execution, logistics, analytics, and customer feedback loops."
+        "I lead strategy, operations, and technology at Navore, working both with internal direct reports, and external contractors, and vendors. I oversee corporate strategy, product development, company finances & budgeting, the operating architecture, and federal grant reporting & compliance."
       ],
-      "rolePlaceholder": "Team size and who owned what alongside this role.",
       "approach": [
         {
           "title": "Build the marketplace and the operating model together",
@@ -213,10 +212,11 @@
       ],
       "work": {
         "intro": "The public storefront at navoremarket.com is the customer-facing half of the work. The other half is the producer and hub operations behind it.",
-        "image": "/screenshots/navore-market.webp",
-        "imageAlt": "Navore Market storefront home page",
-        "caption": "The live Navore Market storefront.",
-        "placeholder": "Operating artifacts that can be shown publicly: a hub pickup day, a producer workflow, or a reporting view."
+        "imageSet": "/screenshots/navore-how-it-works",
+        "imageWidth": 1440,
+        "imageHeight": 2586,
+        "imageAlt": "The How It Works page of the Navore Market storefront, showing four ordering steps: select a producer, choose a pickup or delivery day, customize the order, and check out. Producer details in the sample screens are replaced with placeholders.",
+        "caption": "How ordering works on the storefront: choose a producer, pick a pickup or delivery day, fill the basket, and check out."
       },
       "beforeAfter": {
         "before": [
@@ -225,11 +225,19 @@
         ],
         "after": [
           "A live local-food marketplace with mobile ordering.",
-          "A La Jolla neighborhood hub, launched in January 2026.",
+          "A La Jolla neighborhood hub, with first pickups in January 2026.",
           "A second hub in Mission Valley, launched in July 2026.",
           "Operating workflows that connect demand, producers, fulfillment, and growth."
         ],
-        "placeholder": "Draft versus final: an early version of the storefront or the hub plan to set beside the shipped one."
+        "figure": {
+          "before": "/screenshots/navore-storefront-2025-02",
+          "beforeAlt": "The Navore Market storefront home page in February 2025",
+          "after": "/screenshots/navore-storefront-2026-12",
+          "afterAlt": "The Navore Market storefront home page in December 2026",
+          "beforeLabel": "Feb 2025",
+          "afterLabel": "Dec 2026",
+          "caption": "The storefront when I joined in February 2025 and in December 2026."
+        }
       },
       "results": [
         {
@@ -418,13 +426,14 @@
         "HealthRise sat at the intersection of EHR software, revenue cycle operations, and consulting delivery, with global delivery teams."
       ],
       "objective": [
-        "Move EHR and revenue-operations initiatives from roadmap to shipped workflow without losing the operators who had to use them."
+        "Move EHR and revenue-operations initiatives from roadmap to shipped workflow without losing the operators who had to use them.",
+        "The portfolio was eight concurrent technical programs across service and product lines, including the technical integration of ML models and AI-driven applications into production systems and automated workflows.",
+        "Some programs carried release dates tied to customer go-lives, some carried compliance and regulatory deadlines, and some carried internal targets."
       ],
-      "objectivePlaceholder": "The specific initiatives in scope and the target each one carried.",
       "role": [
-        "Technical Program Manager from 2023 to 2024. I drove ML/AI integration across global healthcare teams while supporting strategic planning and financial forecasting."
+        "Technical Program Manager from 2023 to 2024. I drove ML/AI integration across global healthcare teams while supporting strategic planning and financial forecasting.",
+        "The programs ran through cross-functional teams of more than 12 engineering, product, and clinical staff, with engineering distributed across the US and offshore teams. I ran the executive steering committees and the escalation paths between the technical, business, and operational sides."
       ],
-      "rolePlaceholder": "Team size, number of delivery teams, and the countries they sat in.",
       "approach": [
         {
           "title": "Translate requirements across the gap",
@@ -444,34 +453,48 @@
         }
       ],
       "work": {
-        "intro": "The work shipped inside a private healthtech stack, so there is no public artifact to show.",
-        "placeholder": "A shareable artifact: a redacted roadmap, a workflow diagram, or a release plan."
+        "intro": "The work shipped inside a private healthtech stack, so the figure is an anonymized redraw of the lifecycle each program ran through.",
+        "diagram": "program-lifecycle",
+        "caption": "The program lifecycle, anonymized: six stages from discovery to executive steering, with escalation paths across the technical, business, and operational sides."
       },
       "beforeAfter": {
         "before": [
-          "EHR and revenue-operations initiatives sitting on a roadmap.",
+          "Programs ran ad hoc: few written specs, unclear client expectations, and go-live deadlines regularly missed.",
           "ML/AI tooling outside the daily clinical and billing workflow."
         ],
         "after": [
-          "Initiatives shipped as working workflows.",
+          "Every program chartered and run through executive steering, 7 go-lives delivered on time, and 200+ staff trained on the new AI tools and workflows.",
+          "ML models and AI-driven applications integrated into production systems, delivered across globally distributed teams.",
           "Model-driven revenue-cycle tooling paired with the training and workflow changes that got clinical and billing teams to adopt it."
-        ],
-        "placeholder": "Draft versus final: a baseline figure for any workflow before the ML/AI integration and the same figure after."
+        ]
       },
       "results": [
         {
-          "id": "result-adoption",
-          "value": "Adopted",
-          "kind": "qualitative",
-          "headline": "AI tooling that teams used",
-          "body": "Model-driven revenue-cycle tooling shipped with the training and workflow changes that got clinical and billing teams to adopt it."
+          "id": "result-programs",
+          "value": "8",
+          "headline": "Concurrent technical programs",
+          "body": "Led eight concurrent technical programs across service and product lines, against hard regulatory and release constraints."
         },
         {
-          "id": "result-delivery",
-          "value": "Shipped",
-          "kind": "qualitative",
-          "headline": "From roadmap to workflow",
-          "body": "EHR and revenue-operations initiatives moved from idea to shipped workflow across global delivery teams."
+          "id": "result-go-lives",
+          "value": "7",
+          "headline": "Go-lives delivered on time",
+          "body": "Seven go-lives delivered on their committed dates, each chartered and run through executive steering.",
+          "source": "Anthony's estimate, 2026-12-12"
+        },
+        {
+          "id": "result-time-saved",
+          "value": "2 hours",
+          "headline": "Saved per person per day",
+          "body": "My estimate of the time the AI tools and workflow changes gave back to each person who used them.",
+          "source": "Anthony's estimate, 2026-12-12"
+        },
+        {
+          "id": "result-training",
+          "value": "200+",
+          "headline": "People trained on AI and workflow tools",
+          "body": "I ran the company trainings and adoption programs for the AI tools and the new processes.",
+          "source": "Anthony's estimate, 2026-12-12"
         },
         {
           "id": "result-forecasting",
@@ -481,7 +504,6 @@
           "body": "Financial forecasting and model-driven signals steered resource decisions for executive stakeholders."
         }
       ],
-      "resultsPlaceholder": "Measured outcomes: adoption rate, cycle time, denial rate, forecast accuracy, or any figure cleared for public use.",
       "numberLinks": [],
       "next": "navore-market-aggtech-startup"
     }
@@ -547,7 +569,7 @@
       {
         "title": "Corporate Strategy Manager",
         "timeline": "2021–2023",
-        "note": "Led implementation and execution of 12 strategic transformation initiatives across North American businesses, improving stakeholder satisfaction by 45%, and founded the North America Government Affairs function. Both the strategy role and Government Affairs worked with all of Johnson Matthey's global sites."
+        "note": "Led implementation and execution of 12 strategic transformation initiatives across North American businesses, improving stakeholder satisfaction by 45%, and founded the North America Government Affairs function, a new corporate department spanning 19 sites and 50 product lines."
       },
       {
         "title": "Government Affairs & Regulations Associate",
@@ -573,9 +595,9 @@
         "The work required stakeholder alignment, scoped initiatives, process discipline, and new capabilities that could survive after the program ended."
       ],
       "objective": [
-        "Translate ambiguous corporate priorities into scoped initiatives with measurable efficiency targets, and leave behind routines and functions the business keeps using."
+        "Translate ambiguous corporate priorities into scoped initiatives with measurable efficiency targets, and leave behind routines and functions the business keeps using.",
+        "Leadership asked for measurable gains in process efficiency and stakeholder satisfaction across the North America sites within the program year."
       ],
-      "objectivePlaceholder": "The targets leadership set for the portfolio at the start, and the deadline attached to them.",
       "role": [
         "Four roles over four years, from Process Improvement Analyst to Corporate Strategy Manager. The last seat led implementation and execution of 12 strategic transformation initiatives across North American businesses and founded the North America Government Affairs function."
       ],
@@ -598,34 +620,34 @@
         }
       ],
       "work": {
-        "intro": "The work lived in internal programs, policy, and reporting frameworks, so there is no public artifact to show.",
-        "placeholder": "A shareable artifact: a program charter, a value-stream map, or a redacted reporting framework."
+        "intro": "The work lived in internal programs, policy, and reporting frameworks, so the figure is an anonymized map of the ecosystem the Government Affairs function worked in.",
+        "diagram": "government-affairs-ecosystem",
+        "caption": "The Government Affairs ecosystem, anonymized: trade associations, federal agencies, a public-affairs consultancy, and the internal business units and 19 sites, each connected to the North America function."
       },
       "beforeAfter": {
         "before": [
-          "No Government Affairs function in North America.",
+          "Regulatory reporting and agency contact ran site by site, with no North America owner, no industry coalitions, and no grant pipeline.",
           "Toxic Substances compliance and reporting handled without a standard corporate policy across sites.",
           "Slower data and IT systems."
         ],
         "after": [
-          "A North America Government Affairs function, working with all of Johnson Matthey's global sites.",
+          "One Government Affairs function spanning 19 sites, with standing trade-association seats, agency relationships, and grant applications funding sustainability R&D.",
           "Corporate policy that standardized processes across 19 sites and 50 product lines.",
           "Processing times cut by more than half."
-        ],
-        "placeholder": "Draft versus final: a before-state process map or baseline figure to set beside the end state."
+        ]
       },
       "results": [
         {
           "id": "result-programs",
           "value": "+45%",
           "headline": "Stakeholder satisfaction across 12 initiatives",
-          "body": "As Corporate Strategy Manager I led implementation and execution of 12 strategic transformation initiatives across North American businesses, improving stakeholder satisfaction by 45%."
+          "body": "As Corporate Strategy Manager I led implementation and execution of 12 strategic transformation initiatives across North American businesses, improving stakeholder satisfaction by 45%, measured by a stakeholder survey run before and after the programs."
         },
         {
           "id": "result-efficiency",
           "value": "+37%",
           "headline": "Cross-functional process efficiency",
-          "body": "Led an executive team of 8 directors through change-management analysis and drove value-stream transformations that improved cross-functional process efficiency by 37%."
+          "body": "Led an executive team of 8 directors through change-management analysis and drove value-stream transformations that improved cross-functional process efficiency by 37%, measured as lead time on the value-stream maps."
         },
         {
           "id": "result-compliance",
@@ -644,11 +666,9 @@
           "value": "0 to 1",
           "kind": "qualitative",
           "headline": "A Government Affairs function that did not exist",
-          "body": "Founded and headed the North America Government Affairs function from scratch. The function and the strategy role worked with all of Johnson Matthey's global sites: 45 major manufacturing sites in over 30 countries, by the company's 2023 annual report.",
-          "source": "Johnson Matthey Annual Report and Accounts 2023, p. 30: \"Our operations span the globe - with 45 major manufacturing sites in over 30 countries\". https://matthey.com/documents/161599/3125324/Johnson+Matthey+2023+Annual+Report+and+Accounts.pdf"
+          "body": "Founded and headed the North America Government Affairs function from scratch, a new corporate department spanning 19 sites and 50 product lines. Once the function existed, North America had one place that ran regulatory initiatives, built industry coalitions, and wrote the grant applications that funded sustainability R&D and its implementation."
         }
       ],
-      "resultsPlaceholder": "What the Government Affairs function changed for the business once it existed, and how the 37% and 45% figures were measured.",
       "numberLinks": [
         {
           "match": "12 strategic transformation initiatives",
@@ -709,10 +729,6 @@
         {
           "match": "30+ projects",
           "anchor": "result-processing"
-        },
-        {
-          "match": "all of Johnson Matthey's global sites",
-          "anchor": "result-government-affairs"
         }
       ],
       "next": "healthrise-ehr-revenue-operations"

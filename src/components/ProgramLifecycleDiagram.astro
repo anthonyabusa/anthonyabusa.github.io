@@ -1,0 +1,122 @@
+---
+// Anonymized program-lifecycle figure for the HealthRise case study (task 19395).
+// Two drawings of the same content: a wide one for the desktop column and a
+// tall one for phones, so labels render at 12px or above at 390px. Only one is
+// displayed at a time; text is live SVG text on the site's fonts and tokens.
+const stages = [
+  ['Discovery'],
+  ['Charter'],
+  ['Stakeholder', 'review'],
+  ['Plan'],
+  ['Kickoff'],
+  ['Executive', 'steering'],
+];
+const sides = ['Technical', 'Business', 'Operational'];
+const title = 'Program lifecycle';
+const desc =
+  'Six stages in order: discovery, charter, stakeholder review, plan, kickoff, and executive steering. Escalation paths from the technical, business, and operational sides lead into executive steering.';
+
+// Wide layout: 720 x 270.
+const W = { box: 106, gap: 14, x0: 7, y: 34, h: 64 };
+const wx = (i: number) => W.x0 + i * (W.box + W.gap);
+const wChip = { w: 150, h: 40, y: 196, xs: [75, 255, 435] };
+const wBusY = 160;
+const wSteerX = wx(5) + W.box / 2;
+
+// Tall layout: 340 x 530.
+const T = { x: 50, w: 240, h: 44, gap: 24, y0: 10 };
+const ty = (i: number) => T.y0 + i * (T.h + T.gap);
+const tSteerBottom = ty(5) + T.h;
+const tChip = { w: 100, h: 40, y: tSteerBottom + 82, xs: [10, 120, 230] };
+const tBusY = tSteerBottom + 52;
+---
+
+<div class="lifecycle">
+  <svg class="lifecycle-wide" viewBox="0 0 720 270" role="img" aria-labelledby="lc-w-title lc-w-desc">
+    <title id="lc-w-title">{title}</title>
+    <desc id="lc-w-desc">{desc}</desc>
+    <defs>
+      <marker id="lc-w-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0L10 5L0 10z" class="arrowhead" />
+      </marker>
+      <marker id="lc-w-arrow-esc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0L10 5L0 10z" class="arrowhead-esc" />
+      </marker>
+    </defs>
+    {stages.map((lines, i) => (
+      <g>
+        <rect x={wx(i)} y={W.y} width={W.box} height={W.h} rx="8" class:list={['stage', i === 5 && 'stage-end']} />
+        <text x={wx(i) + 10} y={W.y + 17} class="num">{String(i + 1).padStart(2, '0')}</text>
+        {lines.map((line, n) => (
+          <text x={wx(i) + W.box / 2} y={W.y + (lines.length === 1 ? 43 : 37) + n * 16} text-anchor="middle" class="stage-label">{line}</text>
+        ))}
+        {i < 5 && <line x1={wx(i) + W.box + 2} y1={W.y + W.h / 2} x2={wx(i + 1) - 2} y2={W.y + W.h / 2} class="flow" marker-end="url(#lc-w-arrow)" />}
+      </g>
+    ))}
+    <text x={wChip.xs[0]} y={wBusY - 12} class="group-label">Escalation paths</text>
+    <path d={`M${wChip.xs[0] + wChip.w / 2} ${wBusY}H${wSteerX}V${W.y + W.h + 3}`} class="esc" marker-end="url(#lc-w-arrow-esc)" />
+    {sides.map((side, i) => (
+      <g>
+        <line x1={wChip.xs[i] + wChip.w / 2} y1={wChip.y} x2={wChip.xs[i] + wChip.w / 2} y2={wBusY} class="esc" />
+        <rect x={wChip.xs[i]} y={wChip.y} width={wChip.w} height={wChip.h} rx="20" class="chip" />
+        <text x={wChip.xs[i] + wChip.w / 2} y={wChip.y + 25} text-anchor="middle" class="chip-label">{side}</text>
+      </g>
+    ))}
+  </svg>
+
+  <svg class="lifecycle-tall" viewBox="0 0 340 530" role="img" aria-labelledby="lc-t-title lc-t-desc">
+    <title id="lc-t-title">{title}</title>
+    <desc id="lc-t-desc">{desc}</desc>
+    <defs>
+      <marker id="lc-t-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0L10 5L0 10z" class="arrowhead" />
+      </marker>
+      <marker id="lc-t-arrow-esc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0L10 5L0 10z" class="arrowhead-esc" />
+      </marker>
+    </defs>
+    {stages.map((lines, i) => (
+      <g>
+        <rect x={T.x} y={ty(i)} width={T.w} height={T.h} rx="8" class:list={['stage', i === 5 && 'stage-end']} />
+        <text x={T.x + 14} y={ty(i) + 27} class="num">{String(i + 1).padStart(2, '0')}</text>
+        <text x={T.x + 50} y={ty(i) + 28} class="stage-label">{lines.join(' ')}</text>
+        {i < 5 && <line x1={T.x + T.w / 2} y1={ty(i) + T.h + 2} x2={T.x + T.w / 2} y2={ty(i + 1) - 2} class="flow" marker-end="url(#lc-t-arrow)" />}
+      </g>
+    ))}
+    <text x={tChip.xs[0]} y={tBusY - 12} class="group-label">Escalation paths</text>
+    <path d={`M${tChip.xs[0] + tChip.w / 2} ${tBusY}H${tChip.xs[2] + tChip.w / 2}`} class="esc" />
+    <line x1="170" y1={tBusY} x2="170" y2={tSteerBottom + 3} class="esc" marker-end="url(#lc-t-arrow-esc)" />
+    {sides.map((side, i) => (
+      <g>
+        <line x1={tChip.xs[i] + tChip.w / 2} y1={tChip.y} x2={tChip.xs[i] + tChip.w / 2} y2={tBusY} class="esc" />
+        <rect x={tChip.xs[i]} y={tChip.y} width={tChip.w} height={tChip.h} rx="20" class="chip" />
+        <text x={tChip.xs[i] + tChip.w / 2} y={tChip.y + 25} text-anchor="middle" class="chip-label">{side}</text>
+      </g>
+    ))}
+  </svg>
+</div>
+
+<style>
+  .lifecycle { border: 1px solid var(--color-border); border-radius: 0.75rem; background: var(--color-surface); padding: 0.75rem; }
+  svg { display: block; width: 100%; height: auto; }
+  .lifecycle-wide { display: none; }
+  .lifecycle-tall { max-width: 340px; margin: 0 auto; }
+  @media (min-width: 768px) {
+    .lifecycle { padding: 1.5rem 1.25rem; }
+    .lifecycle-wide { display: block; }
+    .lifecycle-tall { display: none; }
+  }
+  .stage { fill: var(--color-background); stroke: var(--color-border-strong); stroke-width: 1; }
+  .stage-end { stroke: var(--color-sand); stroke-width: 1.5; }
+  .num { fill: var(--color-teal); font-family: var(--font-mono); font-size: 13.5px; }
+  .stage-label { fill: var(--color-ink); font-family: var(--font-mono); font-size: 14px; }
+  .lifecycle-tall .stage-label { font-size: 15px; }
+  .flow { stroke: var(--color-ink-muted); stroke-width: 1.5; }
+  .arrowhead { fill: var(--color-ink-muted); }
+  .esc { fill: none; stroke: var(--color-teal); stroke-width: 1.5; stroke-dasharray: 4 4; }
+  .arrowhead-esc { fill: var(--color-teal); }
+  .chip { fill: var(--color-surface2); stroke: var(--color-teal); stroke-width: 1; }
+  .chip-label { fill: var(--color-ink); font-family: var(--font-mono); font-size: 14px; }
+  .lifecycle-tall .chip-label { font-size: 13.5px; }
+  .group-label { fill: var(--color-teal); font-family: var(--font-mono); font-size: 13.5px; letter-spacing: 0.06em; text-transform: uppercase; }
+</style>

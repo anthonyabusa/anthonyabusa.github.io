@@ -1,0 +1,101 @@
+---
+// Anonymized ecosystem figure for the Johnson Matthey case study (task 19395).
+// Generic labels only: no organization or person names. Two drawings of the
+// same content (wide for desktop, tall for phones) so text stays at 12px or
+// above at 390px; only one is displayed at a time. Text is live SVG text.
+const groups = [
+  { title: 'Trade associations', items: ['Hydrogen and fuel cells', 'Emissions control', 'Carbon capture', 'Vehicle emissions'] },
+  { title: 'Federal agencies', items: ['Environmental regulator', 'Energy department'] },
+  { title: 'Public-affairs consultancy', items: [] },
+  { title: 'Inside the company', items: ['Business units', '19 sites'] },
+];
+const title = 'Government Affairs ecosystem';
+const desc =
+  'North America Government Affairs sits at the center, connected to four groups: trade associations for hydrogen and fuel cells, emissions control, carbon capture, and vehicle emissions; federal agencies, an environmental regulator and an energy department; a public-affairs consultancy; and the internal business units and 19 sites.';
+
+const cardH = (n: number, step: number) => 40 + n * step + (n ? 6 : 0);
+
+// Wide layout: 720 x 470, hub in the middle, one card per corner.
+const C = { x: 360, y: 235, r: 78 };
+const wide = [
+  { x: 20, y: 20 },
+  { x: 420, y: 20 },
+  { x: 20, y: 0 },
+  { x: 420, y: 0 },
+].map((p, i) => {
+  const h = cardH(groups[i].items.length, 23);
+  return { ...p, w: 280, h, y: i < 2 ? p.y : 450 - h };
+});
+
+// Tall layout: 340 wide, hub on top, cards down a spine.
+let cursor = 104;
+const tall = groups.map((g) => {
+  const h = cardH(g.items.length, 22);
+  const card = { x: 60, y: cursor, w: 270, h };
+  cursor += h + 14;
+  return card;
+});
+const tallH = cursor;
+---
+
+<div class="ecosystem">
+  <svg class="ecosystem-wide" viewBox="0 0 720 470" role="img" aria-labelledby="ga-w-title ga-w-desc">
+    <title id="ga-w-title">{title}</title>
+    <desc id="ga-w-desc">{desc}</desc>
+    <circle cx={C.x} cy={C.y} r="132" class="ring" />
+    <circle cx={C.x} cy={C.y} r="190" class="ring" />
+    {wide.map((c) => <line x1={C.x} y1={C.y} x2={c.x + c.w / 2} y2={c.y + c.h / 2} class="link" />)}
+    {wide.map((c, i) => (
+      <g>
+        <rect x={c.x} y={c.y} width={c.w} height={c.h} rx="10" class="card" />
+        <text x={c.x + 16} y={c.y + 27} class="group-label">{groups[i].title}</text>
+        {groups[i].items.map((item, n) => (
+          <text x={c.x + 16} y={c.y + 56 + n * 23} class="item">{item}</text>
+        ))}
+      </g>
+    ))}
+    <circle cx={C.x} cy={C.y} r={C.r} class="hub" />
+    <text x={C.x} y={C.y - 16} text-anchor="middle" class="hub-label">North America</text>
+    <text x={C.x} y={C.y + 5} text-anchor="middle" class="hub-label">Government</text>
+    <text x={C.x} y={C.y + 26} text-anchor="middle" class="hub-label">Affairs</text>
+  </svg>
+
+  <svg class="ecosystem-tall" viewBox={`0 0 340 ${tallH}`} role="img" aria-labelledby="ga-t-title ga-t-desc">
+    <title id="ga-t-title">{title}</title>
+    <desc id="ga-t-desc">{desc}</desc>
+    <line x1="34" y1="78" x2="34" y2={tall[3].y + tall[3].h / 2} class="link" />
+    {tall.map((c) => <line x1="34" y1={c.y + c.h / 2} x2={c.x} y2={c.y + c.h / 2} class="link" />)}
+    <rect x="10" y="10" width="320" height="68" rx="34" class="hub" />
+    <text x="170" y="39" text-anchor="middle" class="hub-label">North America</text>
+    <text x="170" y="60" text-anchor="middle" class="hub-label">Government Affairs</text>
+    {tall.map((c, i) => (
+      <g>
+        <rect x={c.x} y={c.y} width={c.w} height={c.h} rx="10" class="card" />
+        <text x={c.x + 14} y={c.y + 26} class="group-label">{groups[i].title}</text>
+        {groups[i].items.map((item, n) => (
+          <text x={c.x + 14} y={c.y + 54 + n * 22} class="item">{item}</text>
+        ))}
+      </g>
+    ))}
+  </svg>
+</div>
+
+<style>
+  .ecosystem { border: 1px solid var(--color-border); border-radius: 0.75rem; background: var(--color-surface); padding: 0.75rem; }
+  svg { display: block; width: 100%; height: auto; }
+  .ecosystem-wide { display: none; }
+  .ecosystem-tall { max-width: 340px; margin: 0 auto; }
+  @media (min-width: 768px) {
+    .ecosystem { padding: 1.25rem; }
+    .ecosystem-wide { display: block; }
+    .ecosystem-tall { display: none; }
+  }
+  .ring { fill: none; stroke: var(--color-border); stroke-width: 1; stroke-dasharray: 2 6; }
+  .link { stroke: var(--color-teal); stroke-width: 1.5; }
+  .card { fill: var(--color-background); stroke: var(--color-border-strong); stroke-width: 1; }
+  .hub { fill: var(--color-surface2); stroke: var(--color-sand); stroke-width: 1.5; }
+  .hub-label { fill: var(--color-sand); font-family: var(--font-mono); font-size: 14px; }
+  .group-label { fill: var(--color-teal); font-family: var(--font-mono); font-size: 13.5px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .item { fill: var(--color-ink-soft); font-family: var(--font-prose); font-size: 16px; }
+  .ecosystem-tall .item { font-size: 15px; }
+</style>

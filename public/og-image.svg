@@ -3,7 +3,7 @@
   <desc id="desc">Social preview image for Anthony Busa's portfolio site.</desc>
   <!-- Source for /og-image.png. Text is set in JetBrains Mono (the site's brand
        face); render the PNG via headless Chromium with the @fontsource woff2
-       loaded — a bare <img> of this SVG will NOT resolve the font. The corner
+       loaded; a bare <img> of this SVG will NOT resolve the font. The corner
        mark is the outlined single-'A' shared with favicon.svg. -->
   <rect width="1200" height="630" fill="#0B0D14"/>
   <defs>

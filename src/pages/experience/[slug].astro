@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AssumptionNote from '../../components/AssumptionNote.astro';
+import ProgramLifecycleDiagram from '../../components/ProgramLifecycleDiagram.astro';
+import GovernmentAffairsDiagram from '../../components/GovernmentAffairsDiagram.astro';
 import projects from '../../data/projects.json';
 import { focusAreas } from '../../data/focusAreas';
 
@@ -21,6 +23,9 @@ const approach: { title: string; body: string }[] = cs.approach ?? [{ title: 'Ap
 const results: { id: string; value: string; kind?: string; headline: string; body: string; source?: string }[] =
   cs.results ?? (project.outcomes ?? []).map((body: string, i: number) => ({ id: `result-${i + 1}`, value: '', kind: 'qualitative', headline: body, body: '' }));
 const next = projects.find((p) => p.slug === cs.next);
+// Anonymized inline SVG figures, keyed by caseStudy.work.diagram.
+const diagrams = { 'program-lifecycle': ProgramLifecycleDiagram, 'government-affairs-ecosystem': GovernmentAffairsDiagram } as const;
+const Diagram = cs.work?.diagram ? diagrams[cs.work.diagram as keyof typeof diagrams] : null;
 const areas = focusAreas.filter((area) => (project.focusAreas ?? []).includes(area.slug));
 
 const sections = [
@@ -129,6 +134,22 @@ const num = (id: string) => String(sections.findIndex((s) => s.id === id) + 1).p
               {cs.work.caption && <figcaption class="mt-3 text-sm text-ink-muted">{cs.work.caption}</figcaption>}
             </figure>
           )}
+          {/* imageSet is a path without extension: an .avif and a .webp sit side by side in public/. */}
+          {cs.work?.imageSet && (
+            <figure>
+              <picture>
+                <source srcset={`${cs.work.imageSet}.avif`} type="image/avif" />
+                <img src={`${cs.work.imageSet}.webp`} alt={cs.work.imageAlt ?? `${project.title} screenshot`} width={cs.work.imageWidth} height={cs.work.imageHeight} class="w-full h-auto rounded-xl border border-border" loading="lazy" decoding="async" />
+              </picture>
+              {cs.work.caption && <figcaption class="mt-3 text-sm text-ink-muted">{cs.work.caption}</figcaption>}
+            </figure>
+          )}
+          {Diagram && (
+            <figure>
+              <Diagram />
+              {cs.work.caption && <figcaption class="mt-3 text-sm text-ink-muted">{cs.work.caption}</figcaption>}
+            </figure>
+          )}
           {cs.work?.placeholder && <AssumptionNote>{cs.work.placeholder}</AssumptionNote>}
         </div>
       </section>
@@ -148,6 +169,25 @@ const num = (id: string) => String(sections.findIndex((s) => s.id === id) + 1).p
                 <ul class="space-y-3 text-ink-soft">{cs.beforeAfter.after.map((item: string) => <li class="text-ink-soft">{item}</li>)}</ul>
               </div>
             </div>
+          )}
+          {/* Paired captures: phone-sized shots under 640px, desktop shots above. */}
+          {cs.beforeAfter?.figure && (
+            <figure>
+              <div class="grid grid-cols-2 gap-3 sm:gap-5">
+                {(['before', 'after'] as const).map((side) => (
+                  <div>
+                    <p class="label mb-2" style={side === 'before' ? 'color: var(--color-ink-muted)' : undefined}>{cs.beforeAfter.figure[`${side}Label`]}</p>
+                    <picture>
+                      <source media="(max-width: 639px)" srcset={`${cs.beforeAfter.figure[side]}-mobile.avif`} type="image/avif" width="780" height="1688" />
+                      <source media="(max-width: 639px)" srcset={`${cs.beforeAfter.figure[side]}-mobile.webp`} type="image/webp" width="780" height="1688" />
+                      <source srcset={`${cs.beforeAfter.figure[side]}.avif`} type="image/avif" width="1440" height="900" />
+                      <img src={`${cs.beforeAfter.figure[side]}.webp`} alt={cs.beforeAfter.figure[`${side}Alt`]} width="1440" height="900" class="w-full h-auto rounded-lg border border-border" loading="lazy" decoding="async" />
+                    </picture>
+                  </div>
+                ))}
+              </div>
+              <figcaption class="mt-3 text-sm text-ink-muted">{cs.beforeAfter.figure.caption}</figcaption>
+            </figure>
           )}
           {cs.beforeAfter?.placeholder && <AssumptionNote>{cs.beforeAfter.placeholder}</AssumptionNote>}
         </div>
