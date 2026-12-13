@@ -1,38 +1,48 @@
 ---
-// Anonymized program-lifecycle figure for the HealthRise case study (task 19395).
-// Two drawings of the same content: a wide one for the desktop column and a
-// tall one for phones, so labels render at 12px or above at 390px. Only one is
-// displayed at a time; text is live SVG text on the site's fonts and tokens.
-const stages = [
-  ['Discovery'],
-  ['Charter'],
-  ['Stakeholder', 'review'],
-  ['Plan'],
-  ['Kickoff'],
-  ['Executive', 'steering'],
+// Program-lifecycle figure for the HealthRise case study (task 19395). Stages
+// and governance are the ones the programs ran on; no client, person, or
+// infrastructure detail. Two drawings of the same content: a wide one for the
+// desktop column and a tall one for phones, so labels render at 12px or above
+// at 390px. Only one is displayed at a time; text is live SVG text.
+const stages: { lines: string[]; sub?: string }[] = [
+  { lines: ['Discovery'], sub: 'template' },
+  { lines: ['Charter', 'and RACI'], sub: 'template' },
+  { lines: ['Detail', 'review'], sub: 'template' },
+  { lines: ['Technical', 'activation'], sub: '45 days to ready' },
+  { lines: ['Go-live'] },
+  { lines: ['Post-project', 'review'], sub: 'ROI evaluation' },
+];
+const governance = [
+  { name: 'AI/ML workgroup', sub: 'weekly' },
+  { name: 'Steering committee', sub: 'status, risk, escalations' },
+  { name: 'Rocks', sub: 'quarterly priorities' },
 ];
 const sides = ['Technical', 'Business', 'Operational'];
-const title = 'Program lifecycle';
+const title = 'Program lifecycle and governance';
 const desc =
-  'Six stages in order: discovery, charter, stakeholder review, plan, kickoff, and executive steering. Escalation paths from the technical, business, and operational sides lead into executive steering.';
+  'Six stages in order: discovery, charter and RACI, detail review (each on a template), technical activation with a 45 days to ready target, go-live, and a post-project review with an ROI evaluation. Three governance routines run across every stage: a weekly AI/ML workgroup, the steering committee for status, risk, and escalations, and quarterly Rocks. Escalation paths from the technical, business, and operational sides lead into the steering committee.';
+const last = stages.length - 1;
 
-// Wide layout: 720 x 270.
-const W = { box: 106, gap: 14, x0: 7, y: 34, h: 64 };
+// Wide layout: 720 x 344.
+const W = { box: 112, gap: 9, x0: 2, y: 10, h: 92 };
 const wx = (i: number) => W.x0 + i * (W.box + W.gap);
-const wChip = { w: 150, h: 40, y: 196, xs: [75, 255, 435] };
-const wBusY = 160;
-const wSteerX = wx(5) + W.box / 2;
+const wRailY = 124;
+const wGov = { w: 228, h: 54, y: 146, xs: [6, 246, 486] };
+const wBusY = 250;
+const wChip = { w: 150, h: 40, y: 282, xs: [105, 285, 465] };
 
-// Tall layout: 340 x 530.
-const T = { x: 50, w: 240, h: 44, gap: 24, y0: 10 };
+// Tall layout: 340 wide.
+const T = { x: 50, w: 280, h: 54, gap: 18, y0: 10 };
 const ty = (i: number) => T.y0 + i * (T.h + T.gap);
-const tSteerBottom = ty(5) + T.h;
-const tChip = { w: 100, h: 40, y: tSteerBottom + 82, xs: [10, 120, 230] };
-const tBusY = tSteerBottom + 52;
+const tGov = { x: 50, w: 280, h: 54, gap: 10, y0: ty(last) + T.h + 48 };
+const gy = (i: number) => tGov.y0 + i * (tGov.h + tGov.gap);
+const tBusY = gy(2) + tGov.h + 46;
+const tChip = { w: 106, h: 40, y: tBusY + 26, xs: [4, 115, 226] };
+const tallH = tChip.y + tChip.h + 10;
 ---
 
 <div class="lifecycle">
-  <svg class="lifecycle-wide" viewBox="0 0 720 270" role="img" aria-labelledby="lc-w-title lc-w-desc">
+  <svg class="lifecycle-wide" viewBox="0 0 720 344" role="img" aria-labelledby="lc-w-title lc-w-desc">
     <title id="lc-w-title">{title}</title>
     <desc id="lc-w-desc">{desc}</desc>
     <defs>
@@ -43,18 +53,30 @@ const tBusY = tSteerBottom + 52;
         <path d="M0 0L10 5L0 10z" class="arrowhead-esc" />
       </marker>
     </defs>
-    {stages.map((lines, i) => (
+    {stages.map((s, i) => (
       <g>
-        <rect x={wx(i)} y={W.y} width={W.box} height={W.h} rx="8" class:list={['stage', i === 5 && 'stage-end']} />
-        <text x={wx(i) + 10} y={W.y + 17} class="num">{String(i + 1).padStart(2, '0')}</text>
-        {lines.map((line, n) => (
-          <text x={wx(i) + W.box / 2} y={W.y + (lines.length === 1 ? 43 : 37) + n * 16} text-anchor="middle" class="stage-label">{line}</text>
+        <rect x={wx(i)} y={W.y} width={W.box} height={W.h} rx="8" class="stage" />
+        <text x={wx(i) + 10} y={W.y + 19} class="num">{String(i + 1).padStart(2, '0')}</text>
+        {s.lines.map((line, n) => (
+          <text x={wx(i) + W.box / 2} y={W.y + (s.lines.length === 1 ? 48 : 40) + n * 17} text-anchor="middle" class="stage-label">{line}</text>
         ))}
-        {i < 5 && <line x1={wx(i) + W.box + 2} y1={W.y + W.h / 2} x2={wx(i + 1) - 2} y2={W.y + W.h / 2} class="flow" marker-end="url(#lc-w-arrow)" />}
+        {s.sub && <text x={wx(i) + W.box / 2} y={W.y + 80} text-anchor="middle" class="sub">{s.sub}</text>}
+        {i < last && <line x1={wx(i) + W.box + 1} y1={W.y + W.h / 2} x2={wx(i + 1) - 1} y2={W.y + W.h / 2} class="flow" marker-end="url(#lc-w-arrow)" />}
+        <line x1={wx(i) + W.box / 2} y1={W.y + W.h} x2={wx(i) + W.box / 2} y2={wRailY} class="rail" />
       </g>
     ))}
-    <text x={wChip.xs[0]} y={wBusY - 12} class="group-label">Escalation paths</text>
-    <path d={`M${wChip.xs[0] + wChip.w / 2} ${wBusY}H${wSteerX}V${W.y + W.h + 3}`} class="esc" marker-end="url(#lc-w-arrow-esc)" />
+    <line x1={wx(0) + W.box / 2} y1={wRailY} x2={wx(last) + W.box / 2} y2={wRailY} class="rail" />
+    {governance.map((g, i) => (
+      <g>
+        <line x1={wGov.xs[i] + wGov.w / 2} y1={wRailY} x2={wGov.xs[i] + wGov.w / 2} y2={wGov.y} class="rail" />
+        <rect x={wGov.xs[i]} y={wGov.y} width={wGov.w} height={wGov.h} rx="8" class:list={['stage', i === 1 && 'stage-end']} />
+        <text x={wGov.xs[i] + wGov.w / 2} y={wGov.y + 23} text-anchor="middle" class="stage-label">{g.name}</text>
+        <text x={wGov.xs[i] + wGov.w / 2} y={wGov.y + 42} text-anchor="middle" class="sub">{g.sub}</text>
+      </g>
+    ))}
+    <text x={wGov.xs[0]} y={wBusY - 12} class="group-label">Escalation paths</text>
+    <line x1={wChip.xs[0] + wChip.w / 2} y1={wBusY} x2={wChip.xs[2] + wChip.w / 2} y2={wBusY} class="esc" />
+    <line x1="360" y1={wBusY} x2="360" y2={wGov.y + wGov.h + 3} class="esc" marker-end="url(#lc-w-arrow-esc)" />
     {sides.map((side, i) => (
       <g>
         <line x1={wChip.xs[i] + wChip.w / 2} y1={wChip.y} x2={wChip.xs[i] + wChip.w / 2} y2={wBusY} class="esc" />
@@ -64,7 +86,7 @@ const tBusY = tSteerBottom + 52;
     ))}
   </svg>
 
-  <svg class="lifecycle-tall" viewBox="0 0 340 530" role="img" aria-labelledby="lc-t-title lc-t-desc">
+  <svg class="lifecycle-tall" viewBox={`0 0 340 ${tallH}`} role="img" aria-labelledby="lc-t-title lc-t-desc">
     <title id="lc-t-title">{title}</title>
     <desc id="lc-t-desc">{desc}</desc>
     <defs>
@@ -75,17 +97,29 @@ const tBusY = tSteerBottom + 52;
         <path d="M0 0L10 5L0 10z" class="arrowhead-esc" />
       </marker>
     </defs>
-    {stages.map((lines, i) => (
+    <line x1="24" y1={ty(0) + T.h / 2} x2="24" y2={gy(2) + tGov.h / 2} class="rail" />
+    {stages.map((s, i) => (
       <g>
-        <rect x={T.x} y={ty(i)} width={T.w} height={T.h} rx="8" class:list={['stage', i === 5 && 'stage-end']} />
-        <text x={T.x + 14} y={ty(i) + 27} class="num">{String(i + 1).padStart(2, '0')}</text>
-        <text x={T.x + 50} y={ty(i) + 28} class="stage-label">{lines.join(' ')}</text>
-        {i < 5 && <line x1={T.x + T.w / 2} y1={ty(i) + T.h + 2} x2={T.x + T.w / 2} y2={ty(i + 1) - 2} class="flow" marker-end="url(#lc-t-arrow)" />}
+        <line x1="24" y1={ty(i) + T.h / 2} x2={T.x} y2={ty(i) + T.h / 2} class="rail" />
+        <rect x={T.x} y={ty(i)} width={T.w} height={T.h} rx="8" class="stage" />
+        <text x={T.x + 14} y={ty(i) + 32} class="num">{String(i + 1).padStart(2, '0')}</text>
+        <text x={T.x + 48} y={ty(i) + (s.sub ? 23 : 32)} class="stage-label">{s.lines.join(' ')}</text>
+        {s.sub && <text x={T.x + 48} y={ty(i) + 42} class="sub">{s.sub}</text>}
+        {i < last && <line x1={T.x + T.w / 2} y1={ty(i) + T.h + 2} x2={T.x + T.w / 2} y2={ty(i + 1) - 2} class="flow" marker-end="url(#lc-t-arrow)" />}
+      </g>
+    ))}
+    <text x={tGov.x} y={tGov.y0 - 14} class="group-label">Governance</text>
+    {governance.map((g, i) => (
+      <g>
+        <line x1="24" y1={gy(i) + tGov.h / 2} x2={tGov.x} y2={gy(i) + tGov.h / 2} class="rail" />
+        <rect x={tGov.x} y={gy(i)} width={tGov.w} height={tGov.h} rx="8" class:list={['stage', i === 1 && 'stage-end']} />
+        <text x={tGov.x + 14} y={gy(i) + 23} class="stage-label">{g.name}</text>
+        <text x={tGov.x + 14} y={gy(i) + 42} class="sub">{g.sub}</text>
       </g>
     ))}
     <text x={tChip.xs[0]} y={tBusY - 12} class="group-label">Escalation paths</text>
-    <path d={`M${tChip.xs[0] + tChip.w / 2} ${tBusY}H${tChip.xs[2] + tChip.w / 2}`} class="esc" />
-    <line x1="170" y1={tBusY} x2="170" y2={tSteerBottom + 3} class="esc" marker-end="url(#lc-t-arrow-esc)" />
+    <line x1={tChip.xs[0] + tChip.w / 2} y1={tBusY} x2={tChip.xs[2] + tChip.w / 2} y2={tBusY} class="esc" />
+    <path d={`M${tChip.xs[2] + tChip.w / 2} ${tBusY}H337V${gy(1) + tGov.h / 2}H${tGov.x + tGov.w + 3}`} class="esc" marker-end="url(#lc-t-arrow-esc)" />
     {sides.map((side, i) => (
       <g>
         <line x1={tChip.xs[i] + tChip.w / 2} y1={tChip.y} x2={tChip.xs[i] + tChip.w / 2} y2={tBusY} class="esc" />
@@ -109,8 +143,10 @@ const tBusY = tSteerBottom + 52;
   .stage { fill: var(--color-background); stroke: var(--color-border-strong); stroke-width: 1; }
   .stage-end { stroke: var(--color-sand); stroke-width: 1.5; }
   .num { fill: var(--color-teal); font-family: var(--font-mono); font-size: 13.5px; }
-  .stage-label { fill: var(--color-ink); font-family: var(--font-mono); font-size: 14px; }
+  .stage-label { fill: var(--color-ink); font-family: var(--font-mono); font-size: 13.5px; }
   .lifecycle-tall .stage-label { font-size: 15px; }
+  .sub { fill: var(--color-ink-muted); font-family: var(--font-prose); font-size: 13.5px; }
+  .rail { fill: none; stroke: var(--color-border-strong); stroke-width: 1; }
   .flow { stroke: var(--color-ink-muted); stroke-width: 1.5; }
   .arrowhead { fill: var(--color-ink-muted); }
   .esc { fill: none; stroke: var(--color-teal); stroke-width: 1.5; stroke-dasharray: 4 4; }

@@ -423,7 +423,8 @@
       "resultsHeading": "AI integration that reached the workflow",
       "problem": [
         "Healthcare technology fails when product ambition ignores clinical workflow, reimbursement reality, and delivery capacity.",
-        "HealthRise sat at the intersection of EHR software, revenue cycle operations, and consulting delivery, with global delivery teams."
+        "HealthRise sat at the intersection of EHR software, revenue cycle operations, and consulting delivery, with global delivery teams.",
+        "The programs spanned the revenue cycle service lines and Qodex, the company's technology platform, covering denials, quality audit, and AR management."
       ],
       "objective": [
         "Move EHR and revenue-operations initiatives from roadmap to shipped workflow without losing the operators who had to use them.",
@@ -441,21 +442,21 @@
         },
         {
           "title": "Run delivery end to end",
-          "body": "Scrum delivery, UX/UI testing, roadmap coordination, release planning, and stakeholder feedback, across global delivery teams."
+          "body": "Scrum delivery, UX/UI testing, roadmap coordination, release planning, and stakeholder feedback, across global delivery teams. Each program started from a charter template with discovery and detail-review templates and a RACI, and closed with a post-project review and an ROI evaluation."
         },
         {
           "title": "Fit AI inside the operation",
-          "body": "Model-assisted workflows had to support EHR and revenue-cycle processes without ignoring usability, implementation risk, or delivery constraints."
+          "body": "Model-assisted workflows had to support EHR and revenue-cycle processes without ignoring usability, implementation risk, or delivery constraints. A weekly AI/ML workgroup took each model through business understanding, data understanding, data preparation, and modeling, with operators validating the variables and the model explanations."
         },
         {
           "title": "Steer with forecasts",
-          "body": "Strategic planning and investment prioritization leaned on financial forecasting and predictive analytics rather than gut feel."
+          "body": "Strategic planning and investment prioritization leaned on financial forecasting and predictive analytics rather than gut feel. Quarterly Rocks set the priorities, and the steering committee reviewed status, risk, and the requests for self-service analytics and AI/ML."
         }
       ],
       "work": {
-        "intro": "The work shipped inside a private healthtech stack, so the figure is an anonymized redraw of the lifecycle each program ran through.",
+        "intro": "The work shipped inside a private healthtech stack, so the figure redraws the lifecycle and governance each program ran on.",
         "diagram": "program-lifecycle",
-        "caption": "The program lifecycle, anonymized: six stages from discovery to executive steering, with escalation paths across the technical, business, and operational sides."
+        "caption": "The program lifecycle: discovery, charter and RACI, and detail review on standard templates, then technical activation against a 45 days to ready target, go-live, and a post-project review. A weekly AI/ML workgroup, the steering committee, and quarterly Rocks ran across every stage, with escalation paths from the technical, business, and operational sides."
       },
       "beforeAfter": {
         "before": [
@@ -608,7 +609,7 @@
         },
         {
           "title": "Lead with research",
-          "body": "Market, competitive, technology, political, and regulatory research fed recommendations leadership could act on."
+          "body": "Market, competitive, technology, political, and regulatory research fed recommendations leadership could act on, covering rules such as the EPA 2027 NOx standard, CARB Advanced Clean Cars II, and Euro 7."
         },
         {
           "title": "Change the process and the system under it",
@@ -616,13 +617,13 @@
         },
         {
           "title": "Build the missing function",
-          "body": "North America had no Government Affairs function. I made the case for one and built it from zero."
+          "body": "North America had no Government Affairs function. I made the case for one and built it from zero. It represented the company at trade associations including the Manufacturers of Emission Controls Association, the Alliance for Vehicle Efficiency, and the Fuel Cell and Hydrogen Energy Association, and with EPA, CARB, and DOE."
         }
       ],
       "work": {
-        "intro": "The work lived in internal programs, policy, and reporting frameworks, so the figure is an anonymized map of the ecosystem the Government Affairs function worked in.",
+        "intro": "The work lived in internal programs, policy, and reporting frameworks, so the figure maps the public organizations the Government Affairs function worked with.",
         "diagram": "government-affairs-ecosystem",
-        "caption": "The Government Affairs ecosystem, anonymized: trade associations, federal agencies, a public-affairs consultancy, and the internal business units and 19 sites, each connected to the North America function."
+        "caption": "The Government Affairs ecosystem: trade associations including MECA, AVE, AECC, AESI, and FCHEA; agencies including EPA, CARB, DOE, and the European Commission; the public-affairs agency APCO; grant applications and filings; and the internal businesses and 19 sites, each connected to the North America function."
       },
       "beforeAfter": {
         "before": [
@@ -666,7 +667,7 @@
           "value": "0 to 1",
           "kind": "qualitative",
           "headline": "A Government Affairs function that did not exist",
-          "body": "Founded and headed the North America Government Affairs function from scratch, a new corporate department spanning 19 sites and 50 product lines. Once the function existed, North America had one place that ran regulatory initiatives, built industry coalitions, and wrote the grant applications that funded sustainability R&D and its implementation."
+          "body": "Founded and headed the North America Government Affairs function from scratch, a new corporate department spanning 19 sites and 50 product lines. Once the function existed, North America had one place that ran regulatory initiatives, built industry coalitions, and wrote the grant applications that funded sustainability R&D and its implementation. It worked through trade bodies including MECA, AVE, AECC, AESI, FCHEA, and the Fuels Institute, with EPA, CARB, DOE, and the European Commission directorates for industry, climate, and energy (DG GROW, DG CLIMA, DG ENER), and with APCO as its public-affairs agency. Grant work included a successful DOE grant application and a submission to the EPA Climate Pollution Reduction Grants program."
         }
       ],
       "numberLinks": [
