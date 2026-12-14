@@ -74,30 +74,31 @@ const num = (id: string) => String(sections.findIndex((s) => s.id === id) + 1).p
         <div class="case-body">
           <h2>Where the work lived</h2>
           {cs.work?.intro && <p>{cs.work.intro}</p>}
-          {cs.work?.image && (
-            <figure>
-              <img src={cs.work.image} alt={cs.work.imageAlt ?? `${project.title} screenshot`} class="w-full rounded-xl border border-border" loading="lazy" />
-              {cs.work.caption && <figcaption class="mt-2 text-sm text-ink-muted">{cs.work.caption}</figcaption>}
-            </figure>
-          )}
-          {/* imageSet is a path without extension: an .avif and a .webp sit side by side in public/. */}
-          {cs.work?.imageSet && (
-            <figure>
-              <picture>
-                <source srcset={`${cs.work.imageSet}.avif`} type="image/avif" />
-                <img src={`${cs.work.imageSet}.webp`} alt={cs.work.imageAlt ?? `${project.title} screenshot`} width={cs.work.imageWidth} height={cs.work.imageHeight} class="w-full h-auto rounded-xl border border-border" loading="lazy" decoding="async" />
-              </picture>
-              {cs.work.caption && <figcaption class="mt-2 text-sm text-ink-muted">{cs.work.caption}</figcaption>}
-            </figure>
-          )}
-          {Diagram && (
-            <figure>
-              <Diagram />
-              {cs.work.caption && <figcaption class="mt-2 text-sm text-ink-muted">{cs.work.caption}</figcaption>}
-            </figure>
-          )}
           {cs.work?.placeholder && <AssumptionNote>{cs.work.placeholder}</AssumptionNote>}
         </div>
+        {/* The figure spans the full content width (the results grid and hero rule), not the text column. */}
+        {cs.work?.image && (
+          <figure class="case-figure">
+            <img src={cs.work.image} alt={cs.work.imageAlt ?? `${project.title} screenshot`} class="w-full rounded-xl border border-border" loading="lazy" />
+            {cs.work.caption && <figcaption class="case-caption">{cs.work.caption}</figcaption>}
+          </figure>
+        )}
+        {/* imageSet is a path without extension: an .avif and a .webp sit side by side in public/. */}
+        {cs.work?.imageSet && (
+          <figure class="case-figure">
+            <picture>
+              <source srcset={`${cs.work.imageSet}.avif`} type="image/avif" />
+              <img src={`${cs.work.imageSet}.webp`} alt={cs.work.imageAlt ?? `${project.title} screenshot`} width={cs.work.imageWidth} height={cs.work.imageHeight} class="w-full h-auto rounded-xl border border-border" loading="lazy" decoding="async" />
+            </picture>
+            {cs.work.caption && <figcaption class="case-caption">{cs.work.caption}</figcaption>}
+          </figure>
+        )}
+        {Diagram && (
+          <figure class="case-figure">
+            <Diagram />
+            {cs.work.caption && <figcaption class="case-caption">{cs.work.caption}</figcaption>}
+          </figure>
+        )}
       </section>
 
       <section id="results" class="reveal">
@@ -137,7 +138,7 @@ const num = (id: string) => String(sections.findIndex((s) => s.id === id) + 1).p
       <section id="role" class="reveal case-section">
         <p class="case-step"><span>{num('role')}</span> Role</p>
         <div class="case-body">
-          <h2>{project.role}</h2>
+          <h2>{cs.roleHeading ?? project.role}</h2>
           {role.map((p) => <p>{p}</p>)}
           {project.roles?.length > 0 && (
             <ol class="mt-2 space-y-6 border-l border-border-strong pl-6">
@@ -266,6 +267,9 @@ const num = (id: string) => String(sections.findIndex((s) => s.id === id) + 1).p
   .case-step span { font-variant-numeric: tabular-nums; margin-right: 0.5rem; }
 
   .case-body { display: grid; gap: 1.25rem; max-width: 44rem; min-width: 0; }
+  /* Full-width figure row under the two-column section header; the caption keeps the text measure. */
+  .case-figure { grid-column: 1 / -1; min-width: 0; }
+  .case-caption { margin-top: 0.75rem; max-width: 44rem; color: var(--color-ink-muted); font-size: 0.9375rem; line-height: 1.55; }
   .case-body h2 { color: var(--color-ink); font-size: 1.75rem; line-height: 1.2; }
   @media (min-width: 768px) { .case-body h2 { font-size: 2.125rem; } }
   .case-body p, .case-body li { color: var(--color-ink-soft); font-size: 1.125rem; line-height: 1.65; }

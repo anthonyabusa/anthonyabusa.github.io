@@ -415,11 +415,12 @@
     },
     "caseHeadings": [
       "Where healthtech ambition meets reality",
-      "Driving ML integration as TPM",
+      "Driving ML integration through Technical Program Management",
       "ML delivered across global teams"
     ],
     "caseStudy": {
       "organization": "HealthRise, remote",
+      "roleHeading": "Technical Program Management",
       "resultsHeading": "AI integration that reached the workflow",
       "problem": [
         "Healthcare technology fails when product ambition ignores clinical workflow, reimbursement reality, and delivery capacity.",

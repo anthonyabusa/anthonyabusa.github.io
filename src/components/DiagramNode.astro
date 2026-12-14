@@ -1,0 +1,168 @@
+---
+// One interactive node of a case-study diagram (task 19395): the whole node is
+// a real <button>, and its detail sits in a panel right after it in the DOM.
+// Progressive disclosure: the figure reads at a glance, and one click, tap, or
+// Enter opens the depth for a single node. One panel is open at a time per
+// diagram, Escape closes it. Without JavaScript (no html.js class) every panel
+// stays visible, so the detail is still readable as a plain list.
+interface Props {
+  id: string;
+  label: string;
+  sub?: string;
+  num?: string;
+  variant?: 'stage' | 'chip' | 'item' | 'head' | 'hub';
+  accent?: boolean;
+  what: string;
+  work: string;
+}
+const { id, label, sub, num, variant = 'stage', accent = false, what, work } = Astro.props;
+---
+
+<div class:list={['dnode', `dnode--${variant}`, accent && 'dnode--accent']} role="listitem">
+  <button type="button" class="dnode-btn" id={`${id}-btn`} aria-controls={`${id}-panel`}>
+    {num && <span class="dnode-num" aria-hidden="true">{num}</span>}
+    <span class="dnode-text">
+      <span class="dnode-label">{label}</span>
+      {sub && <span class="dnode-sub">{sub}</span>}
+    </span>
+    <span class="dnode-mark" aria-hidden="true"></span>
+  </button>
+  <div class="dnode-panel" id={`${id}-panel`}>
+    <p class="dnode-panel-title">{label}</p>
+    <dl>
+      <div><dt>What it is</dt><dd>{what}</dd></div>
+      <div><dt>In the work</dt><dd>{work}</dd></div>
+    </dl>
+  </div>
+</div>
+
+<script>
+  // Only one panel per diagram is open. State lives on aria-expanded and an
+  // is-open class; the panels are hidden by CSS under html.js.
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const roots = [...document.querySelectorAll<HTMLElement>('[data-diagram]')];
+  const closers: (() => HTMLButtonElement | null)[] = [];
+
+  for (const root of roots) {
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('.dnode-btn')];
+    let open: HTMLButtonElement | null = null;
+    const panelOf = (btn: HTMLButtonElement) => document.getElementById(btn.getAttribute('aria-controls') ?? '');
+    const set = (btn: HTMLButtonElement, on: boolean) => {
+      btn.setAttribute('aria-expanded', String(on));
+      btn.closest('.dnode')?.classList.toggle('is-open', on);
+    };
+    const close = () => {
+      const was = open;
+      if (open) set(open, false);
+      open = null;
+      return was;
+    };
+    closers.push(close);
+
+    for (const btn of buttons) {
+      btn.setAttribute('aria-expanded', 'false');
+      btn.addEventListener('click', () => {
+        const was = close();
+        if (was === btn) return;
+        set(btn, true);
+        open = btn;
+        // Keep the opened detail on screen, under the node that was tapped.
+        panelOf(btn)?.scrollIntoView({ block: 'nearest', behavior: reduce.matches ? 'auto' : 'smooth' });
+      });
+    }
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    for (const close of closers) close()?.focus({ preventScroll: true });
+  });
+</script>
+
+<style is:global>
+  /* Shared diagram frame. Colors and fonts are theme tokens from global.css. */
+  .dgm { --dgm-gap: 1.25rem; border: 1px solid var(--color-border); border-radius: 0.75rem; background: var(--color-surface); padding: 1rem 0.75rem; }
+  @media (min-width: 768px) { .dgm { padding: 1.75rem 1.5rem; } }
+  .dgm-hint { color: var(--color-ink-muted); font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.04em; margin-bottom: 1rem; }
+  html:not(.js) .dgm-hint { display: none; }
+  .dgm-group-label { color: var(--color-teal); font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .dgm-group-label span { color: var(--color-ink-muted); letter-spacing: 0.02em; text-transform: none; }
+
+  .dnode { position: relative; min-width: 0; }
+  .dnode-btn {
+    position: relative; display: flex; align-items: center; gap: 0.75rem; width: 100%; min-height: 3rem;
+    padding: 0.75rem 0.875rem; text-align: left; cursor: pointer;
+    color: var(--color-ink); background: var(--color-background);
+    border: 1px solid var(--color-border-strong); border-radius: 0.5rem;
+    transition: border-color 0.15s ease-out, box-shadow 0.15s ease-out, background-color 0.15s ease-out;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  .dnode-text { display: grid; gap: 0.125rem; min-width: 0; flex: 1; }
+  .dnode-num { color: var(--color-teal); font-family: var(--font-mono); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+  .dnode-label { font-family: var(--font-mono); font-size: 0.875rem; line-height: 1.35; overflow-wrap: anywhere; }
+  .dnode-sub { color: var(--color-ink-muted); font-family: var(--font-prose); font-size: 0.875rem; line-height: 1.35; }
+  /* Plus that turns into a minus when the node is open. */
+  .dnode-mark { position: relative; flex: none; width: 0.75rem; height: 0.75rem; color: var(--color-teal); }
+  .dnode-mark::before, .dnode-mark::after { content: ''; position: absolute; left: 0; top: calc(50% - 0.75px); width: 100%; border-top: 1.5px solid currentColor; transition: transform 0.15s ease-out; }
+  .dnode-mark::after { transform: rotate(90deg); }
+  .dnode.is-open .dnode-mark::after { transform: rotate(0deg); }
+  html:not(.js) .dnode-mark { display: none; }
+
+  .dnode--accent > .dnode-btn { border-color: var(--color-sand); }
+  .dnode--chip > .dnode-btn { border-color: var(--color-teal); border-radius: 999px; background: var(--color-surface2); padding-inline: 1rem; }
+  .dnode--hub > .dnode-btn { border-color: var(--color-sand); border-width: 1.5px; border-radius: 999px; background: var(--color-surface2); color: var(--color-sand); padding: 0.875rem 1.5rem; }
+  .dnode--item > .dnode-btn { border-color: transparent; background: transparent; padding: 0.5rem 0.625rem; min-height: 2.75rem; }
+  .dnode--item .dnode-label { font-family: var(--font-prose); font-size: 1rem; }
+  .dnode--head > .dnode-btn { border-color: transparent; background: transparent; padding: 0.5rem 0.625rem; min-height: 2.75rem; }
+  .dnode--head .dnode-label { color: var(--color-teal); font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase; }
+
+  /* Highlight: an accent glow on hover (pointer devices only, so a tap does
+     not leave it stuck), on keyboard focus, and while the node is open. */
+  .dnode-btn:focus-visible { outline: 2px solid var(--color-teal); outline-offset: 2px; border-radius: 0.5rem; }
+  .dnode--chip > .dnode-btn:focus-visible, .dnode--hub > .dnode-btn:focus-visible { border-radius: 999px; }
+  .dnode-btn:focus-visible,
+  .dnode.is-open > .dnode-btn {
+    border-color: var(--color-teal);
+    background: var(--color-surface2);
+    box-shadow: 0 0 0 1px var(--color-teal), 0 0 18px color-mix(in srgb, var(--color-teal) 45%, transparent);
+  }
+  @media (hover: hover) {
+    .dnode-btn:hover {
+      border-color: var(--color-teal);
+      background: var(--color-surface2);
+      box-shadow: 0 0 0 1px var(--color-teal), 0 0 18px color-mix(in srgb, var(--color-teal) 45%, transparent);
+    }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .dnode-btn:hover { animation: dnode-glow 1.6s ease-in-out infinite alternate; }
+  }
+  @keyframes dnode-glow {
+    from { box-shadow: 0 0 0 1px var(--color-teal), 0 0 12px color-mix(in srgb, var(--color-teal) 30%, transparent); }
+    to { box-shadow: 0 0 0 1px var(--color-teal), 0 0 24px color-mix(in srgb, var(--color-teal) 60%, transparent); }
+  }
+
+  .dnode-panel { margin-top: 0.5rem; padding: 0.875rem 1rem 1rem; border-left: 2px solid var(--color-teal); border-radius: 0 0.5rem 0.5rem 0; background: var(--color-surface2); min-width: 0; }
+  .dnode-panel-title { color: var(--color-ink); font-family: var(--font-mono); font-size: 0.875rem; margin-bottom: 0.625rem; }
+  .dnode-panel dl { display: grid; gap: 0.75rem; max-width: 44rem; }
+  .dnode-panel dt { color: var(--color-teal); font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.125rem; }
+  .dnode-panel dd { color: var(--color-ink-soft); font-family: var(--font-prose); font-size: 1rem; line-height: 1.6; }
+  html.js .dnode-panel { display: none; }
+  html.js .dnode.is-open > .dnode-panel { display: block; }
+  @media (prefers-reduced-motion: no-preference) {
+    html.js .dnode.is-open > .dnode-panel { animation: dnode-open 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+  }
+  @keyframes dnode-open {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* A row of nodes on a grid: the buttons share one row and the open panel
+     takes the full row under them. On a phone the same nodes stack and each
+     panel opens directly under its own node. */
+  .dgm-row { display: grid; gap: var(--dgm-gap); }
+  @media (min-width: 768px) {
+    .dgm-row { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
+    .dgm-row > .dnode { display: contents; }
+    .dgm-row > .dnode > .dnode-btn { grid-row: 1; }
+    .dgm-row > .dnode > .dnode-panel { grid-column: 1 / -1; margin-top: 0; }
+  }
+</style>

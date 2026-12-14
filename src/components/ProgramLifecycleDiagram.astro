@@ -1,158 +1,129 @@
 ---
 // Program-lifecycle figure for the HealthRise case study (task 19395). Stages
 // and governance are the ones the programs ran on; no client, person, or
-// infrastructure detail. Two drawings of the same content: a wide one for the
-// desktop column and a tall one for phones, so labels render at 12px or above
-// at 390px. Only one is displayed at a time; text is live SVG text.
-const stages: { lines: string[]; sub?: string }[] = [
-  { lines: ['Discovery'], sub: 'template' },
-  { lines: ['Charter', 'and RACI'], sub: 'template' },
-  { lines: ['Detail', 'review'], sub: 'template' },
-  { lines: ['Technical', 'activation'], sub: '45 days to ready' },
-  { lines: ['Go-live'] },
-  { lines: ['Post-project', 'review'], sub: 'ROI evaluation' },
+// infrastructure detail. Built from real buttons (DiagramNode), not a drawing:
+// every stage, governance routine, and escalation path opens its own detail.
+// Detail text is limited to the role's own records and the copy already on
+// the page; nodes with little on record carry one plain line.
+import DiagramNode from './DiagramNode.astro';
+
+type Node = { id: string; label: string; sub?: string; what: string; work: string };
+const stages: Node[] = [
+  {
+    id: 'lc-discovery', label: 'Discovery', sub: 'template',
+    what: 'The opening stage of every program: a structured pass to pin down what the program was for before anything was committed.',
+    work: 'Built the discovery template as part of the program management charter template set, so every program started the same way.',
+  },
+  {
+    id: 'lc-charter', label: 'Charter and RACI', sub: 'template',
+    what: "The charter states a program's goals, scope, and owners. The RACI names who is responsible, accountable, consulted, and informed.",
+    work: 'Wrote the charter template and chartered every program on it. The AI/ML programs added a charter questionnaire and a roadmap.',
+  },
+  {
+    id: 'lc-detail', label: 'Detail review', sub: 'template',
+    what: 'The second review in the template set: a closer pass over the requirements once the charter was in place.',
+    work: 'Built the detail-review template alongside the discovery and charter templates.',
+  },
+  {
+    id: 'lc-activation', label: 'Technical activation', sub: '45 days to ready',
+    what: 'The path from a signed contract to a working delivery environment: access checks, environment setup, user provisioning, then go-live, against a target of 45 days to ready.',
+    work: 'Standardizing technical activation was one of the quarterly Rocks, so each new activation followed the same steps.',
+  },
+  {
+    id: 'lc-golive', label: 'Go-live',
+    what: "The point where a program's workflow went into daily use with the operators.",
+    work: 'Seven go-lives delivered on their committed dates, each chartered and run through executive steering, and paired with training on the new AI tools and workflows.',
+  },
+  {
+    id: 'lc-review', label: 'Post-project review', sub: 'ROI evaluation',
+    what: 'The closing stage: a review of how the program ran and an evaluation of its return on investment.',
+    work: 'Each program closed with a post-project review and an ROI evaluation, both part of the program management role.',
+  },
 ];
-const governance = [
-  { name: 'AI/ML workgroup', sub: 'weekly' },
-  { name: 'Steering committee', sub: 'status, risk, escalations' },
-  { name: 'Rocks', sub: 'quarterly priorities' },
+const governance: (Node & { accent?: boolean })[] = [
+  {
+    id: 'lc-workgroup', label: 'AI/ML workgroup', sub: 'weekly',
+    what: 'A weekly working session on the machine-learning programs for the revenue cycle service lines and Qodex.',
+    work: 'Took each model through business understanding, data understanding, data preparation, and modeling, with operators validating the variables and the model explanations.',
+  },
+  {
+    id: 'lc-steering', label: 'Steering committee', sub: 'status, risk, escalations', accent: true,
+    what: 'The executive committee for the revenue cycle service lines and Qodex. It reviewed status and risk and decided escalations.',
+    work: 'Led the steering committees. Agendas covered status, risk, and the requests for self-service analytics and AI/ML.',
+  },
+  {
+    id: 'lc-rocks', label: 'Rocks', sub: 'quarterly priorities',
+    what: "Rocks are a company's short list of priorities for the quarter.",
+    work: 'Rocks in the role included standardizing technical activation, a roadmap for Qodex, competitive research, and a requests gatekeeper with a governance council, charters, and roadmaps.',
+  },
 ];
-const sides = ['Technical', 'Business', 'Operational'];
+const sides: Node[] = [
+  {
+    id: 'lc-technical', label: 'Technical',
+    what: 'The route for issues raised from the engineering and data side of a program.',
+    work: 'Ran the path into the steering committee, so a technical blocker had one place to be decided.',
+  },
+  {
+    id: 'lc-business', label: 'Business',
+    what: 'The route for issues raised from the business side of a program, such as scope and priorities.',
+    work: 'Ran the path into the steering committee, so a business question had one place to be decided.',
+  },
+  {
+    id: 'lc-operational', label: 'Operational',
+    what: 'The route for issues raised by the operators who used the workflows day to day.',
+    work: 'Ran the path into the steering committee, so an operational issue had one place to be decided.',
+  },
+];
 const title = 'Program lifecycle and governance';
 const desc =
-  'Six stages in order: discovery, charter and RACI, detail review (each on a template), technical activation with a 45 days to ready target, go-live, and a post-project review with an ROI evaluation. Three governance routines run across every stage: a weekly AI/ML workgroup, the steering committee for status, risk, and escalations, and quarterly Rocks. Escalation paths from the technical, business, and operational sides lead into the steering committee.';
-const last = stages.length - 1;
-
-// Wide layout: 720 x 344.
-const W = { box: 112, gap: 9, x0: 2, y: 10, h: 92 };
-const wx = (i: number) => W.x0 + i * (W.box + W.gap);
-const wRailY = 124;
-const wGov = { w: 228, h: 54, y: 146, xs: [6, 246, 486] };
-const wBusY = 250;
-const wChip = { w: 150, h: 40, y: 282, xs: [105, 285, 465] };
-
-// Tall layout: 340 wide.
-const T = { x: 50, w: 280, h: 54, gap: 18, y0: 10 };
-const ty = (i: number) => T.y0 + i * (T.h + T.gap);
-const tGov = { x: 50, w: 280, h: 54, gap: 10, y0: ty(last) + T.h + 48 };
-const gy = (i: number) => tGov.y0 + i * (tGov.h + tGov.gap);
-const tBusY = gy(2) + tGov.h + 46;
-const tChip = { w: 106, h: 40, y: tBusY + 26, xs: [4, 115, 226] };
-const tallH = tChip.y + tChip.h + 10;
+  'Six stages in order: discovery, charter and RACI, detail review (each on a template), technical activation with a 45 days to ready target, go-live, and a post-project review with an ROI evaluation. Three governance routines run across every stage: a weekly AI/ML workgroup, the steering committee for status, risk, and escalations, and quarterly Rocks. Escalation paths from the technical, business, and operational sides lead into the steering committee. Each item is a button that opens its detail.';
 ---
 
-<div class="lifecycle">
-  <svg class="lifecycle-wide" viewBox="0 0 720 344" role="img" aria-labelledby="lc-w-title lc-w-desc">
-    <title id="lc-w-title">{title}</title>
-    <desc id="lc-w-desc">{desc}</desc>
-    <defs>
-      <marker id="lc-w-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M0 0L10 5L0 10z" class="arrowhead" />
-      </marker>
-      <marker id="lc-w-arrow-esc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M0 0L10 5L0 10z" class="arrowhead-esc" />
-      </marker>
-    </defs>
-    {stages.map((s, i) => (
-      <g>
-        <rect x={wx(i)} y={W.y} width={W.box} height={W.h} rx="8" class="stage" />
-        <text x={wx(i) + 10} y={W.y + 19} class="num">{String(i + 1).padStart(2, '0')}</text>
-        {s.lines.map((line, n) => (
-          <text x={wx(i) + W.box / 2} y={W.y + (s.lines.length === 1 ? 48 : 40) + n * 17} text-anchor="middle" class="stage-label">{line}</text>
-        ))}
-        {s.sub && <text x={wx(i) + W.box / 2} y={W.y + 80} text-anchor="middle" class="sub">{s.sub}</text>}
-        {i < last && <line x1={wx(i) + W.box + 1} y1={W.y + W.h / 2} x2={wx(i + 1) - 1} y2={W.y + W.h / 2} class="flow" marker-end="url(#lc-w-arrow)" />}
-        <line x1={wx(i) + W.box / 2} y1={W.y + W.h} x2={wx(i) + W.box / 2} y2={wRailY} class="rail" />
-      </g>
-    ))}
-    <line x1={wx(0) + W.box / 2} y1={wRailY} x2={wx(last) + W.box / 2} y2={wRailY} class="rail" />
-    {governance.map((g, i) => (
-      <g>
-        <line x1={wGov.xs[i] + wGov.w / 2} y1={wRailY} x2={wGov.xs[i] + wGov.w / 2} y2={wGov.y} class="rail" />
-        <rect x={wGov.xs[i]} y={wGov.y} width={wGov.w} height={wGov.h} rx="8" class:list={['stage', i === 1 && 'stage-end']} />
-        <text x={wGov.xs[i] + wGov.w / 2} y={wGov.y + 23} text-anchor="middle" class="stage-label">{g.name}</text>
-        <text x={wGov.xs[i] + wGov.w / 2} y={wGov.y + 42} text-anchor="middle" class="sub">{g.sub}</text>
-      </g>
-    ))}
-    <text x={wGov.xs[0]} y={wBusY - 12} class="group-label">Escalation paths</text>
-    <line x1={wChip.xs[0] + wChip.w / 2} y1={wBusY} x2={wChip.xs[2] + wChip.w / 2} y2={wBusY} class="esc" />
-    <line x1="360" y1={wBusY} x2="360" y2={wGov.y + wGov.h + 3} class="esc" marker-end="url(#lc-w-arrow-esc)" />
-    {sides.map((side, i) => (
-      <g>
-        <line x1={wChip.xs[i] + wChip.w / 2} y1={wChip.y} x2={wChip.xs[i] + wChip.w / 2} y2={wBusY} class="esc" />
-        <rect x={wChip.xs[i]} y={wChip.y} width={wChip.w} height={wChip.h} rx="20" class="chip" />
-        <text x={wChip.xs[i] + wChip.w / 2} y={wChip.y + 25} text-anchor="middle" class="chip-label">{side}</text>
-      </g>
-    ))}
-  </svg>
+<div class="dgm lifecycle" data-diagram role="group" aria-labelledby="lc-title" aria-describedby="lc-desc">
+  <p id="lc-title" class="sr-only">{title}</p>
+  <p id="lc-desc" class="sr-only">{desc}</p>
+  <p class="dgm-hint">Select any item for detail.</p>
 
-  <svg class="lifecycle-tall" viewBox={`0 0 340 ${tallH}`} role="img" aria-labelledby="lc-t-title lc-t-desc">
-    <title id="lc-t-title">{title}</title>
-    <desc id="lc-t-desc">{desc}</desc>
-    <defs>
-      <marker id="lc-t-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M0 0L10 5L0 10z" class="arrowhead" />
-      </marker>
-      <marker id="lc-t-arrow-esc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M0 0L10 5L0 10z" class="arrowhead-esc" />
-      </marker>
-    </defs>
-    <line x1="24" y1={ty(0) + T.h / 2} x2="24" y2={gy(2) + tGov.h / 2} class="rail" />
-    {stages.map((s, i) => (
-      <g>
-        <line x1="24" y1={ty(i) + T.h / 2} x2={T.x} y2={ty(i) + T.h / 2} class="rail" />
-        <rect x={T.x} y={ty(i)} width={T.w} height={T.h} rx="8" class="stage" />
-        <text x={T.x + 14} y={ty(i) + 32} class="num">{String(i + 1).padStart(2, '0')}</text>
-        <text x={T.x + 48} y={ty(i) + (s.sub ? 23 : 32)} class="stage-label">{s.lines.join(' ')}</text>
-        {s.sub && <text x={T.x + 48} y={ty(i) + 42} class="sub">{s.sub}</text>}
-        {i < last && <line x1={T.x + T.w / 2} y1={ty(i) + T.h + 2} x2={T.x + T.w / 2} y2={ty(i + 1) - 2} class="flow" marker-end="url(#lc-t-arrow)" />}
-      </g>
-    ))}
-    <text x={tGov.x} y={tGov.y0 - 14} class="group-label">Governance</text>
-    {governance.map((g, i) => (
-      <g>
-        <line x1="24" y1={gy(i) + tGov.h / 2} x2={tGov.x} y2={gy(i) + tGov.h / 2} class="rail" />
-        <rect x={tGov.x} y={gy(i)} width={tGov.w} height={tGov.h} rx="8" class:list={['stage', i === 1 && 'stage-end']} />
-        <text x={tGov.x + 14} y={gy(i) + 23} class="stage-label">{g.name}</text>
-        <text x={tGov.x + 14} y={gy(i) + 42} class="sub">{g.sub}</text>
-      </g>
-    ))}
-    <text x={tChip.xs[0]} y={tBusY - 12} class="group-label">Escalation paths</text>
-    <line x1={tChip.xs[0] + tChip.w / 2} y1={tBusY} x2={tChip.xs[2] + tChip.w / 2} y2={tBusY} class="esc" />
-    <path d={`M${tChip.xs[2] + tChip.w / 2} ${tBusY}H337V${gy(1) + tGov.h / 2}H${tGov.x + tGov.w + 3}`} class="esc" marker-end="url(#lc-t-arrow-esc)" />
-    {sides.map((side, i) => (
-      <g>
-        <line x1={tChip.xs[i] + tChip.w / 2} y1={tChip.y} x2={tChip.xs[i] + tChip.w / 2} y2={tBusY} class="esc" />
-        <rect x={tChip.xs[i]} y={tChip.y} width={tChip.w} height={tChip.h} rx="20" class="chip" />
-        <text x={tChip.xs[i] + tChip.w / 2} y={tChip.y + 25} text-anchor="middle" class="chip-label">{side}</text>
-      </g>
-    ))}
-  </svg>
+  <p class="dgm-group-label">Lifecycle <span>six stages, in order</span></p>
+  <div class="dgm-row lc-stages" style="--cols: 6" role="list" aria-label="Lifecycle stages">
+    {stages.map((s, i) => <DiagramNode {...s} num={String(i + 1).padStart(2, '0')} variant="stage" />)}
+  </div>
+
+  <div class="lc-rail" aria-hidden="true"></div>
+  <p class="dgm-group-label">Governance <span>across every stage</span></p>
+  <div class="dgm-row" style="--cols: 3" role="list" aria-label="Governance routines">
+    {governance.map((g) => <DiagramNode {...g} variant="stage" />)}
+  </div>
+
+  <div class="lc-esc" aria-hidden="true"></div>
+  <p class="dgm-group-label">Escalation paths <span>into the steering committee</span></p>
+  <div class="dgm-row lc-sides" style="--cols: 3" role="list" aria-label="Escalation paths">
+    {sides.map((s) => <DiagramNode {...s} variant="chip" />)}
+  </div>
 </div>
 
-<style>
-  .lifecycle { border: 1px solid var(--color-border); border-radius: 0.75rem; background: var(--color-surface); padding: 0.75rem; }
-  svg { display: block; width: 100%; height: auto; }
-  .lifecycle-wide { display: none; }
-  .lifecycle-tall { max-width: 340px; margin: 0 auto; }
-  @media (min-width: 768px) {
-    .lifecycle { padding: 1.5rem 1.25rem; }
-    .lifecycle-wide { display: block; }
-    .lifecycle-tall { display: none; }
+<style is:global>
+  .lifecycle .dgm-group-label { margin-bottom: 0.75rem; }
+  /* Bracket under the stages: governance spans all six. */
+  .lc-rail { height: 0.75rem; margin: 1.25rem 0 1rem; border: 1px solid var(--color-border-strong); border-top: 0; border-radius: 0 0 0.5rem 0.5rem; }
+  /* Dashed escalation line with an arrowhead pointing up at governance. */
+  .lc-esc { position: relative; height: 1.5rem; margin: 0.75rem 0 0.5rem; }
+  .lc-esc::before { content: ''; position: absolute; left: 50%; top: 0.375rem; bottom: 0; border-left: 1.5px dashed var(--color-teal); }
+  .lc-esc::after { content: ''; position: absolute; left: calc(50% - 4.25px); top: 0; border: 5px solid transparent; border-top: 0; border-bottom: 7px solid var(--color-teal); }
+
+  /* Flow arrows between stages: down the stack on a phone, across on desktop. */
+  @media (max-width: 767px) {
+    .lc-stages > .dnode:not(:last-child)::after { content: ''; position: absolute; left: calc(50% - 5px); bottom: calc(var(--dgm-gap) * -1 + 4px); border: 5px solid transparent; border-bottom: 0; border-top: 7px solid var(--color-ink-muted); }
+    .lc-stages > .dnode:not(:last-child)::before { content: ''; position: absolute; left: calc(50% - 0.75px); bottom: calc(var(--dgm-gap) * -1 + 8px); height: calc(var(--dgm-gap) - 10px); border-left: 1.5px solid var(--color-ink-muted); }
   }
-  .stage { fill: var(--color-background); stroke: var(--color-border-strong); stroke-width: 1; }
-  .stage-end { stroke: var(--color-sand); stroke-width: 1.5; }
-  .num { fill: var(--color-teal); font-family: var(--font-mono); font-size: 13.5px; }
-  .stage-label { fill: var(--color-ink); font-family: var(--font-mono); font-size: 13.5px; }
-  .lifecycle-tall .stage-label { font-size: 15px; }
-  .sub { fill: var(--color-ink-muted); font-family: var(--font-prose); font-size: 13.5px; }
-  .rail { fill: none; stroke: var(--color-border-strong); stroke-width: 1; }
-  .flow { stroke: var(--color-ink-muted); stroke-width: 1.5; }
-  .arrowhead { fill: var(--color-ink-muted); }
-  .esc { fill: none; stroke: var(--color-teal); stroke-width: 1.5; stroke-dasharray: 4 4; }
-  .arrowhead-esc { fill: var(--color-teal); }
-  .chip { fill: var(--color-surface2); stroke: var(--color-teal); stroke-width: 1; }
-  .chip-label { fill: var(--color-ink); font-family: var(--font-mono); font-size: 14px; }
-  .lifecycle-tall .chip-label { font-size: 13.5px; }
-  .group-label { fill: var(--color-teal); font-family: var(--font-mono); font-size: 13.5px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .lc-sides { gap: 0.625rem; }
+  @media (min-width: 768px) {
+    .lc-sides { gap: var(--dgm-gap); }
+    .lc-sides .dnode-btn { justify-content: center; text-align: center; }
+    .lc-sides .dnode-text { flex: 0 1 auto; }
+    .lc-stages .dnode-btn { flex-direction: column; align-items: flex-start; gap: 0.375rem; min-height: 7.25rem; padding: 0.75rem; }
+    .lc-stages .dnode-mark { position: absolute; right: 0.75rem; top: 0.875rem; }
+    .lc-stages > .dnode:not(:last-child) > .dnode-btn::before { content: ''; position: absolute; left: calc(100% + 3px); top: calc(50% - 0.75px); width: calc(var(--dgm-gap) - 10px); border-top: 1.5px solid var(--color-ink-muted); }
+    .lc-stages > .dnode:not(:last-child) > .dnode-btn::after { content: ''; position: absolute; left: calc(100% + var(--dgm-gap) - 9px); top: calc(50% - 5px); border: 5px solid transparent; border-right: 0; border-left: 7px solid var(--color-ink-muted); }
+  }
 </style>
