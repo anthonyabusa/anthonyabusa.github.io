@@ -11,9 +11,9 @@ export function getStaticPaths() {
 }
 const { project } = Astro.props;
 
-// Case-study structure: results (the metric tiles, up front) -> problem ->
-// objective -> role -> approach -> work in context -> before and after -> next
-// case study. Content lives in
+// Case-study structure: work in context (the figure, first) -> results (the
+// metric tiles) -> problem -> objective -> role -> approach -> before and
+// after -> next case study. Content lives in
 // projects.json -> caseStudy; an entry without one falls back to its
 // challenge / approach / outcomes fields so the route never renders empty.
 const cs = project.caseStudy ?? {};
@@ -30,12 +30,12 @@ const Diagram = cs.work?.diagram ? diagrams[cs.work.diagram as keyof typeof diag
 const areas = focusAreas.filter((area) => (project.focusAreas ?? []).includes(area.slug));
 
 const sections = [
+  { id: 'work', label: 'Work in context' },
   { id: 'results', label: 'Results' },
   { id: 'problem', label: 'Problem' },
   { id: 'objective', label: 'Objective' },
   { id: 'role', label: 'Role' },
   { id: 'approach', label: 'Approach' },
-  { id: 'work', label: 'Work in context' },
   { id: 'before-after', label: 'Before and after' },
 ];
 const num = (id: string) => String(sections.findIndex((s) => s.id === id) + 1).padStart(2, '0');
@@ -69,6 +69,37 @@ const num = (id: string) => String(sections.findIndex((s) => s.id === id) + 1).p
     </nav>
 
     <div class="space-y-14 md:space-y-16">
+      <section id="work" class="reveal case-section">
+        <p class="case-step"><span>{num('work')}</span> Work in context</p>
+        <div class="case-body">
+          <h2>Where the work lived</h2>
+          {cs.work?.intro && <p>{cs.work.intro}</p>}
+          {cs.work?.image && (
+            <figure>
+              <img src={cs.work.image} alt={cs.work.imageAlt ?? `${project.title} screenshot`} class="w-full rounded-xl border border-border" loading="lazy" />
+              {cs.work.caption && <figcaption class="mt-2 text-sm text-ink-muted">{cs.work.caption}</figcaption>}
+            </figure>
+          )}
+          {/* imageSet is a path without extension: an .avif and a .webp sit side by side in public/. */}
+          {cs.work?.imageSet && (
+            <figure>
+              <picture>
+                <source srcset={`${cs.work.imageSet}.avif`} type="image/avif" />
+                <img src={`${cs.work.imageSet}.webp`} alt={cs.work.imageAlt ?? `${project.title} screenshot`} width={cs.work.imageWidth} height={cs.work.imageHeight} class="w-full h-auto rounded-xl border border-border" loading="lazy" decoding="async" />
+              </picture>
+              {cs.work.caption && <figcaption class="mt-2 text-sm text-ink-muted">{cs.work.caption}</figcaption>}
+            </figure>
+          )}
+          {Diagram && (
+            <figure>
+              <Diagram />
+              {cs.work.caption && <figcaption class="mt-2 text-sm text-ink-muted">{cs.work.caption}</figcaption>}
+            </figure>
+          )}
+          {cs.work?.placeholder && <AssumptionNote>{cs.work.placeholder}</AssumptionNote>}
+        </div>
+      </section>
+
       <section id="results" class="reveal">
         <p class="case-step mb-4"><span>{num('results')}</span> Results</p>
         <h2 class="text-3xl md:text-4xl text-ink mb-8">{cs.resultsHeading ?? project.caseHeadings?.[2] ?? 'Results'}</h2>
@@ -138,37 +169,6 @@ const num = (id: string) => String(sections.findIndex((s) => s.id === id) + 1).p
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      <section id="work" class="reveal case-section">
-        <p class="case-step"><span>{num('work')}</span> Work in context</p>
-        <div class="case-body">
-          <h2>Where the work lived</h2>
-          {cs.work?.intro && <p>{cs.work.intro}</p>}
-          {cs.work?.image && (
-            <figure>
-              <img src={cs.work.image} alt={cs.work.imageAlt ?? `${project.title} screenshot`} class="w-full rounded-xl border border-border" loading="lazy" />
-              {cs.work.caption && <figcaption class="mt-2 text-sm text-ink-muted">{cs.work.caption}</figcaption>}
-            </figure>
-          )}
-          {/* imageSet is a path without extension: an .avif and a .webp sit side by side in public/. */}
-          {cs.work?.imageSet && (
-            <figure>
-              <picture>
-                <source srcset={`${cs.work.imageSet}.avif`} type="image/avif" />
-                <img src={`${cs.work.imageSet}.webp`} alt={cs.work.imageAlt ?? `${project.title} screenshot`} width={cs.work.imageWidth} height={cs.work.imageHeight} class="w-full h-auto rounded-xl border border-border" loading="lazy" decoding="async" />
-              </picture>
-              {cs.work.caption && <figcaption class="mt-2 text-sm text-ink-muted">{cs.work.caption}</figcaption>}
-            </figure>
-          )}
-          {Diagram && (
-            <figure>
-              <Diagram />
-              {cs.work.caption && <figcaption class="mt-2 text-sm text-ink-muted">{cs.work.caption}</figcaption>}
-            </figure>
-          )}
-          {cs.work?.placeholder && <AssumptionNote>{cs.work.placeholder}</AssumptionNote>}
         </div>
       </section>
 
