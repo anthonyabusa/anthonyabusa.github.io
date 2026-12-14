@@ -216,7 +216,7 @@
         "imageWidth": 1440,
         "imageHeight": 2586,
         "imageAlt": "The How It Works page of the Navore Market storefront, showing four ordering steps: select a producer, choose a pickup or delivery day, customize the order, and check out. Producer details in the sample screens are replaced with placeholders.",
-        "caption": "How ordering works on the storefront: choose a producer, pick a pickup or delivery day, fill the basket, and check out."
+        "caption": "The storefront's How It Works page, as a new customer sees it. Every order starts from a producer and a pickup or delivery day, so demand arrives already tied to fulfillment."
       },
       "beforeAfter": {
         "before": [
@@ -456,7 +456,7 @@
       "work": {
         "intro": "The work shipped inside a private healthtech stack, so the figure redraws the lifecycle and governance each program ran on.",
         "diagram": "program-lifecycle",
-        "caption": "The program lifecycle: discovery, charter and RACI, and detail review on standard templates, then technical activation against a 45 days to ready target, go-live, and a post-project review. A weekly AI/ML workgroup, the steering committee, and quarterly Rocks ran across every stage, with escalation paths from the technical, business, and operational sides."
+        "caption": "Every program moved through the same six stages on shared templates, under governance that ran the whole way through. That gave technical, business, and operational issues one route to the steering committee, in place of the ad hoc delivery that came before."
       },
       "beforeAfter": {
         "before": [
@@ -623,7 +623,7 @@
       "work": {
         "intro": "The work lived in internal programs, policy, and reporting frameworks, so the figure maps the public organizations the Government Affairs function worked with.",
         "diagram": "government-affairs-ecosystem",
-        "caption": "The Government Affairs ecosystem: trade associations including MECA, AVE, AECC, AESI, and FCHEA; agencies including EPA, CARB, DOE, and the European Commission; the public-affairs agency APCO; grant applications and filings; and the internal businesses and 19 sites, each connected to the North America function."
+        "caption": "Before the function existed, these relationships ran site by site with no North America owner. The figure shows what replaced that: one function linking the company's businesses and sites to the trade associations, agencies, and grant programs it worked with."
       },
       "beforeAfter": {
         "before": [
@@ -632,7 +632,7 @@
           "Slower data and IT systems."
         ],
         "after": [
-          "One Government Affairs function spanning 19 sites, with standing trade-association seats, agency relationships, and grant applications funding sustainability R&D.",
+          "One Government Affairs function spanning 19 research, development, manufacturing, and office sites across North America, with standing trade-association seats, agency relationships, and grant applications funding sustainability R&D.",
           "Corporate policy that standardized processes across 19 sites and 50 product lines.",
           "Processing times cut by more than half."
         ]
@@ -667,7 +667,7 @@
           "value": "0 to 1",
           "kind": "qualitative",
           "headline": "A Government Affairs function that did not exist",
-          "body": "Founded and headed the North America Government Affairs function from scratch, a new corporate department spanning 19 sites and 50 product lines. Once the function existed, North America had one place that ran regulatory initiatives, built industry coalitions, and wrote the grant applications that funded sustainability R&D and its implementation. It worked through trade bodies including MECA, AVE, AECC, AESI, FCHEA, and the Fuels Institute, with EPA, CARB, DOE, and the European Commission directorates for industry, climate, and energy (DG GROW, DG CLIMA, DG ENER), and with APCO as its public-affairs agency. Grant work included a successful DOE grant application and a submission to the EPA Climate Pollution Reduction Grants program."
+          "body": "Founded and headed the North America Government Affairs function from scratch, a new corporate department spanning 19 research, development, manufacturing, and office sites across North America and 50 product lines. Once the function existed, North America had one place that ran regulatory initiatives, built industry coalitions, and wrote the grant applications that funded sustainability R&D and its implementation. It worked through trade bodies including MECA, AVE, AECC, AESI, FCHEA, and the Fuels Institute, with EPA, CARB, DOE, and the European Commission directorates for industry, climate, and energy (DG GROW, DG CLIMA, DG ENER), and with APCO as its public-affairs agency. Grant work included a successful DOE grant application and a submission to the EPA Climate Pollution Reduction Grants program."
         }
       ],
       "numberLinks": [
