@@ -279,11 +279,11 @@
     "outcomes": [
       "A governed agent workforce that compounds across sessions instead of starting fresh.",
       "Real-time control center with task boards, agent sessions, and typed decision queues.",
-      "Published the portable core as an open-source framework others can vendor into their own repos."
+      "Published the portable core as a source-available framework others can vendor into their own repos."
     ],
     "focusNarratives": {
       "operations": "Metis is my private operating layer for running projects with AI agents across four machines. Task governance, leases, health checks, lane routing, and escalation rules keep the automation reliable enough to run unattended overnight.",
-      "product-program-leadership": "Metis behaves like a product even though it is personally operated infrastructure. I scope releases, design the control-center UI, sequence agent capabilities, define done gates, and publish the portable core as an open-source framework.",
+      "product-program-leadership": "Metis behaves like a product even though it is personally operated infrastructure. I scope releases, design the control-center UI, sequence agent capabilities, define done gates, and publish the portable core as a source-available framework.",
       "ai-automation": "Metis combines local-model lanes, persistent memory, governed task lifecycles, and multi-machine orchestration into one operating system. The framework is source-available; the private repo layers identity, projects, and integrations on top.",
       "ai-implementation-enablement": "Metis is my working proof of AI enablement: agents wired into real daily operations with governance, memory, and guardrails so the automation is trusted, not just demoed.",
       "agent-systems-orchestration": "A governed multi-agent workforce across four machines: specialized lanes, persistent memory, task lifecycles, and orchestration that keeps autonomous work accountable.",
