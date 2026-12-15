@@ -240,7 +240,7 @@
       "AI Agents",
       "Python",
       "TypeScript",
-      "Open Source"
+      "Source-available"
     ],
     "focusAreas": [
       "operations",
@@ -264,10 +264,6 @@
       {
         "value": "4",
         "label": "Machines coordinated: an always-on agent host, a heavy-inference desktop, an on-demand laptop, and a CI runner"
-      },
-      {
-        "value": "1,500+",
-        "label": "Governed tasks completed through the forward-only state machine"
       },
       {
         "value": "Local-first",

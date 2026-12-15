@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SocialLinks from '../components/SocialLinks.astro';
+import { Image } from 'astro:assets';
+import headshot from '../assets/anthony-abusa-headshot.jpg';
 import { getCollection } from 'astro:content';
 import projects from '../data/projects.json';
 import { nowSections } from '../data/now';
@@ -54,7 +56,19 @@ const recentPosts = posts
         </div>
       </div>
       <figure class="photo hero-in hero-in--late">
-        <img src="/anthony-abusa-headshot.jpg" alt="Anthony Busa, portrait" width="800" height="800" loading="eager" />
+        {/* The desktop box is as tall as the text column, so the square source is
+            scaled to that height (up to about 640px) and cropped at the sides:
+            sizes follows the height, not the column width. 800 is the full source. */}
+        <Image
+          src={headshot}
+          alt="Anthony Busa, portrait"
+          widths={[240, 480, 800]}
+          sizes="(min-width: 761px) 640px, 220px"
+          width={800}
+          format="webp"
+          loading="eager"
+          fetchpriority="high"
+        />
       </figure>
     </section>
 
@@ -179,7 +193,7 @@ const recentPosts = posts
     grid-template-columns: 7fr 5fr;
     gap: 56px;
     padding: 80px 0 64px;
-    align-items: center;
+    align-items: stretch;
   }
   .hero h1 {
     font-size: clamp(38px, 5.6vw, 72px);
@@ -223,12 +237,24 @@ const recentPosts = posts
     color: var(--color-ink);
   }
 
+  /* The portrait fills the text column's height: the figure stretches with the
+     grid row and the square source is cropped at the sides (cover), never
+     distorted. The face sits on the source's vertical centre line, so a centred
+     crop keeps it whole. The height is capped at 2.1 times the box width so a
+     narrow column never trims past the ears; below that the box centres. */
   .photo {
     position: relative;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    container-type: inline-size;
   }
   .photo img {
     width: 100%;
-    height: auto;
+    height: 100%;
+    max-height: 210cqw;
+    object-fit: cover;
+    object-position: 50% 50%;
     border-radius: 4px;
     filter: contrast(1.03) saturate(0.92);
   }
@@ -436,6 +462,10 @@ const recentPosts = posts
     }
     .photo {
       max-width: 220px;
+    }
+    .photo img {
+      height: auto;
+      aspect-ratio: 1 / 1;
     }
     .before {
       padding-left: 0;

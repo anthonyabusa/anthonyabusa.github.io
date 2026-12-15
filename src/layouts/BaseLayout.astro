@@ -3,6 +3,10 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import RevealScript from '../components/RevealScript.astro';
 import '../styles/global.css';
+// Preloaded so the body mono face is ready at first paint: without it the
+// fallback wraps differently and text reflows when the web font swaps in.
+import monoRegular from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2?url';
+import monoMedium from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -161,6 +165,8 @@ const breadcrumbSchema = crumbSegments.length
         })();
       </script>
     )}
+    <link rel="preload" as="font" type="font/woff2" href={monoRegular} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={monoMedium} crossorigin />
   </head>
   <body>
     <a href="#main-content" class="skip-link">Skip to content</a>
