@@ -55,7 +55,7 @@ const labCards = focusAreas.map((area) => ({
 }));
 ---
 
-<BaseLayout title="ASCII Lab" description="Internal tuning lab for the site's ASCII art surfaces.">
+<BaseLayout title="ASCII Lab" description="Internal tuning lab for the site's ASCII art surfaces." noindex>
   <!-- Seed the tune object BEFORE the hoisted component modules run: lab
        defaults force motion on (Ant reviews from a phone with OS Reduce Motion
        on), then any saved slider values overlay them. -->
@@ -202,6 +202,9 @@ const labCards = focusAreas.map((area) => ({
     const savedBadge = document.querySelector('[data-lab-saved]');
     let saveTimer = 0;
     const pushToStudio = () => {
+      // The capture endpoint only exists on the dev server; the static
+      // production host answers 405, so skip the request there.
+      if (!import.meta.env.DEV) return;
       window.clearTimeout(saveTimer);
       saveTimer = window.setTimeout(async () => {
         try {

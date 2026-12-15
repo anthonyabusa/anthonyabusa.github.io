@@ -53,7 +53,7 @@ export default defineConfig({
     // The old bio-link hub. Social bios still point here, so it forwards to /hi.
     '/links': '/hi',
   },
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/ascii-lab/') })],
   vite: {
     plugins: [tailwindcss(), asciiTuneCapture()],
   },

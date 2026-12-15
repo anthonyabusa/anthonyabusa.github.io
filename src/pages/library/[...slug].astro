@@ -110,7 +110,7 @@ const hasNotes = ((book.body ?? '').trim().length) > 0;
     <div class="reveal mt-12 border-t border-border pt-8">
       <h2 class="font-mono text-xs uppercase tracking-widest text-ink-faint mb-4">Reflections</h2>
       {hasNotes ? (
-        <div class="prose max-w-none"><Content /></div>
+        <div class="prose prose-invert max-w-none prose-p:text-ink-soft prose-li:text-ink-soft prose-headings:text-ink prose-strong:text-ink prose-a:text-teal"><Content /></div>
       ) : (
         <p class="text-ink-muted">No notes on this one yet. I add reflections as I finish or revisit a {paper ? 'paper' : 'book'}.</p>
       )}

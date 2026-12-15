@@ -65,6 +65,10 @@ const { item, asciiKey, showAscii = true } = Astro.props;
     background: var(--color-surface2);
     outline: none;
   }
+  .ascii-focus-card:focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+  }
   /* Hidden at rest (Ant, 2026-07-18: the art only earns its place as motion,
      five frozen frames read as noise). Hover/focus fades it in as the
      animation starts; touch and reduced-motion never reveal it, so those
