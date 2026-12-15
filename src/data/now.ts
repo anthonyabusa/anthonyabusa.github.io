@@ -8,7 +8,7 @@ export const nowSections: { label: string; items: string[] }[] = [
   {
     label: 'Work',
     items: [
-      "Running strategy and operations at Navore Market: delivery, the neighborhood hub network, and the data that tells us what's working.",
+      "As CTO and Head of Strategy at Navore Market: delivery, the distribution hub network, and the data that tells us what's working.",
       'Taking on a small number of consulting engagements in operations and AI implementation.',
     ],
   },
