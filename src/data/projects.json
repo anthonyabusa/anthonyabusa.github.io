@@ -121,7 +121,7 @@
     "role": "CTO & Head of Strategy",
     "status": "Active venture",
     "screenshot": "/screenshots/navore-market.webp",
-    "description": "A USDA-backed San Diego marketplace connecting local producers and consumers through neighborhood hubs, mobile ordering, and practical local-food operations.",
+    "description": "A USDA-backed San Diego marketplace connecting local producers and consumers through distribution hubs, mobile ordering, and practical local-food operations.",
     "url": "https://navoremarket.com",
     "liveUrl": "https://navoremarket.com",
     "tags": [
@@ -151,8 +151,8 @@
         "label": "Producers with a sale on the platform, June 2025 to November 2026"
       },
       {
-        "value": "1 to 2",
-        "label": "Neighborhood hubs, January to December 2026"
+        "value": "4",
+        "label": "Distribution hubs, plus 20+ farmers-market pickup points"
       },
       {
         "value": "USDA-backed",
@@ -161,12 +161,12 @@
       }
     ],
     "outcomes": [
-      "Launched a real local-food marketplace and La Jolla neighborhood hub.",
+      "Launched a real local-food marketplace and a La Jolla pickup hub.",
       "USDA-backed funding supports expansion of the model.",
       "Built operating workflows that connect demand, producers, fulfillment, and growth."
     ],
     "focusNarratives": {
-      "strategy": "Navore Market is a USDA-backed local-food marketplace in San Diego. I helped shape the market model around neighborhood hubs, producer relationships, grant milestones, customer segments, strategic partnerships, platform roadmap, and growth loops that can turn local-food demand into something more durable than a one-off storefront.",
+      "strategy": "Navore Market is a USDA-backed local-food marketplace in San Diego. I helped shape the market model around distribution hubs, producer relationships, grant milestones, customer segments, strategic partnerships, platform roadmap, and growth loops that can turn local-food demand into something more durable than a one-off storefront.",
       "operations": "Navore has to hold up on the ground. Producer workflows, hub logistics, fulfillment routines, customer support, grant execution, analytics, and performance metrics all have to connect cleanly enough for the model to repeat beyond one neighborhood.",
       "product-program-leadership": "Navore is both a marketplace product and an operating system for local food. Customer experience, producer onboarding, mobile ordering, fulfillment, roadmap tradeoffs, and feedback loops have to evolve together so the marketplace improves as a live service, not as disconnected features.",
       "ai-automation": "Navore runs leaner because parts of it run themselves. I led the AI-enabled initiatives and automated the reporting and communication workflows a small team would otherwise do by hand, translating business objectives into technical solutions so operations scale without scaling headcount.",
@@ -178,7 +178,7 @@
     "caseHeadings": [
       "A fragmented local-food system",
       "Shaping the platform and hub operations",
-      "A live marketplace and neighborhood hub"
+      "A live marketplace and distribution hubs"
     ],
     "caseStudy": {
       "organization": "Navore Market, San Diego",
@@ -186,11 +186,11 @@
         "Local food demand is real, but the system around it is fragmented: producer discovery, ordering, trust, fulfillment, and repeat demand usually live in separate places."
       ],
       "objective": [
-        "Make those pieces behave like one marketplace: a San Diego model built on neighborhood hubs, mobile ordering, and producer relationships that can repeat beyond one neighborhood.",
+        "Make those pieces behave like one marketplace: a San Diego model built on distribution hubs, mobile ordering, and producer relationships that can repeat beyond one neighborhood.",
         "The USDA grant work plan called for four neighborhood aggregation hubs. Navore now runs a distribution network of two pickup hubs, two centralized delivery hubs in Ramona and North County, and more than 20 farmers markets that double as pickup points."
       ],
       "role": [
-        "I lead strategy, operations, and technology at Navore, working both with internal direct reports, and external contractors, and vendors. I oversee corporate strategy, product development, company finances & budgeting, the operating architecture, and federal grant reporting & compliance."
+        "I lead strategy, operations, and technology at Navore, working with internal direct reports, external contractors and vendors. I oversee corporate strategy, product development, company finances & budgeting, the operating architecture, and federal grant reporting & compliance."
       ],
       "approach": [
         {
@@ -198,7 +198,7 @@
           "body": "Customer experience, producer onboarding, mobile ordering, and fulfillment evolve as one live service. One without the other does not hold."
         },
         {
-          "title": "Anchor the model in a neighborhood hub",
+          "title": "Anchor the model in distribution hubs",
           "body": "Producer workflows, hub logistics, fulfillment routines, and customer support have to connect cleanly enough for the model to repeat beyond one neighborhood."
         },
         {
@@ -221,12 +221,13 @@
       "beforeAfter": {
         "before": [
           "Producer discovery, ordering, trust, fulfillment, and repeat demand lived in separate places.",
-          "No neighborhood hub."
+          "No distribution hubs."
         ],
         "after": [
           "A live local-food marketplace with mobile ordering.",
-          "A La Jolla neighborhood hub, with first pickups in January 2026.",
-          "A second hub in Mission Valley, launched in July 2026.",
+          "A La Jolla pickup hub, with first pickups in January 2026.",
+          "A second pickup hub in Mission Valley, launched in July 2026.",
+          "Two centralized delivery hubs in Ramona and North County, and more than 20 farmers markets that double as pickup points.",
           "Operating workflows that connect demand, producers, fulfillment, and growth."
         ],
         "figure": {
@@ -249,9 +250,9 @@
         },
         {
           "id": "result-hubs",
-          "value": "1 to 2",
-          "headline": "Neighborhood hubs doubled",
-          "body": "The La Jolla hub was the only pickup hub at the start of 2026. A second hub opened in Mission Valley on July 5, 2026, and both were operating in December 2026.",
+          "value": "4",
+          "headline": "Distribution hubs running",
+          "body": "Navore runs a distribution network of two pickup hubs, two centralized delivery hubs in Ramona and North County, and more than 20 farmers markets that double as pickup points. The La Jolla pickup hub had its first pickups in January 2026, and a second pickup hub opened in Mission Valley on July 5, 2026.",
           "source": "Navore operations records, 2026"
         },
         {
@@ -357,7 +358,7 @@
     "slug": "healthrise-ehr-revenue-operations",
     "role": "Technical Program Manager",
     "status": "Healthtech startup",
-    "description": "A healthtech environment spanning EHR software, revenue cycle management, and consulting delivery. I helped connect ML/AI integration, strategic planning, financial forecasting, product execution, and global delivery routines.",
+    "description": "A healthtech environment spanning EHR software, revenue cycle management, and consulting delivery. I helped connect ML/AI integration, strategic planning, financial forecasting, product execution, and delivery routines across US and offshore teams.",
     "url": "",
     "liveUrl": "",
     "tags": [
@@ -381,7 +382,7 @@
     "endYear": 2024,
     "type": "program",
     "challenge": "Healthcare technology fails when product ambition ignores clinical workflow, reimbursement reality, and delivery capacity. HealthRise needed EHR and revenue-operations initiatives that could move from roadmap to shipped workflow without losing the operators who had to use them.",
-    "approach": "As Technical Program Manager, I drove ML/AI integration across global healthcare teams while supporting strategic planning and financial forecasting. The work cut across requirements translation, Scrum delivery, UX/UI testing, roadmap coordination, release planning, stakeholder feedback, and global delivery execution.",
+    "approach": "As Technical Program Manager, I drove ML/AI integration across US and offshore teams while supporting strategic planning and financial forecasting. The work cut across requirements translation, Scrum delivery, UX/UI testing, roadmap coordination, release planning, stakeholder feedback, and delivery execution.",
     "metrics": [
       {
         "value": "EHR",
@@ -400,15 +401,15 @@
       }
     ],
     "outcomes": [
-      "Drove ML/AI integration across global delivery teams.",
+      "Drove ML/AI integration across US and offshore teams.",
       "Supported strategic planning and financial forecasting across the program portfolio.",
       "Connected clinical workflows, revenue cycle operations, and product delivery."
     ],
     "focusNarratives": {
       "strategy": "HealthRise sat at the intersection of EHR software, revenue cycle operations, consulting delivery, and healthcare workflow improvement. I connected product direction, strategic planning, financial forecasting, delivery priorities, and stakeholder needs into initiatives that made sense commercially and could survive implementation.",
-      "operations": "Healthcare-product ambition only matters if it can survive real implementation. I translated clinical workflows, RCM handoffs, team capacity, global delivery routines, and rollout constraints into plans teams could execute and customers could adopt.",
-      "product-program-leadership": "HealthRise was a SaaS and services environment where product decisions had direct operational consequences. I worked across the product development lifecycle: requirements translation, Scrum delivery, UX/UI testing, roadmap coordination, release planning, stakeholder feedback, and global delivery execution to move EHR and revenue-operations initiatives from idea to shipped workflow.",
-      "ai-automation": "At HealthRise, AI had to fit inside healthcare operations rather than sit beside them. I helped drive ML/AI integration across global delivery teams, focusing on model-assisted workflows that could support EHR and revenue-cycle processes without ignoring usability, implementation risk, or delivery constraints.",
+      "operations": "Healthcare-product ambition only matters if it can survive real implementation. I translated clinical workflows, RCM handoffs, team capacity, US and offshore delivery routines, and rollout constraints into plans teams could execute and customers could adopt.",
+      "product-program-leadership": "HealthRise was a SaaS and services environment where product decisions had direct operational consequences. I worked across the product development lifecycle: requirements translation, Scrum delivery, UX/UI testing, roadmap coordination, release planning, stakeholder feedback, and delivery execution across US and offshore teams to move EHR and revenue-operations initiatives from idea to shipped workflow.",
+      "ai-automation": "At HealthRise, AI had to fit inside healthcare operations rather than sit beside them. I helped drive ML/AI integration across US and offshore teams, focusing on model-assisted workflows that could support EHR and revenue-cycle processes without ignoring usability, implementation risk, or delivery constraints.",
       "ai-implementation-enablement": "Ran ML/AI integration programs inside a live healthtech stack, pairing model-driven revenue-cycle tooling with the training and workflow changes that got clinical and billing teams to actually adopt it.",
       "platform-systems-architecture": "Worked across an EHR software platform and revenue-cycle systems, owning the integrations and data plumbing that connect clinical software to billing operations.",
       "data-analytics-engineering": "HealthRise decisions leaned on forecasting, not gut feel. I built the strategic planning and investment prioritization around predictive analytics, using financial forecasting and model-driven signals to steer resource decisions for executive stakeholders."
@@ -416,7 +417,7 @@
     "caseHeadings": [
       "Where healthtech ambition meets reality",
       "Driving ML integration through Technical Program Management",
-      "ML delivered across global teams"
+      "ML delivered across US and offshore teams"
     ],
     "caseStudy": {
       "organization": "HealthRise, remote",
@@ -424,7 +425,7 @@
       "resultsHeading": "AI integration that reached the workflow",
       "problem": [
         "Healthcare technology fails when product ambition ignores clinical workflow, reimbursement reality, and delivery capacity.",
-        "HealthRise sat at the intersection of EHR software, revenue cycle operations, and consulting delivery, with global delivery teams.",
+        "HealthRise sat at the intersection of EHR software, revenue cycle operations, and consulting delivery, with US and offshore teams.",
         "The programs spanned the revenue cycle service lines and Qodex, the company's technology platform, covering denials, quality audit, and AR management."
       ],
       "objective": [
@@ -433,7 +434,7 @@
         "Some programs carried release dates tied to customer go-lives, some carried compliance and regulatory deadlines, and some carried internal targets."
       ],
       "role": [
-        "Technical Program Manager from 2023 to 2024. I drove ML/AI integration across global healthcare teams while supporting strategic planning and financial forecasting.",
+        "Technical Program Manager from 2023 to 2024. I drove ML/AI integration across US and offshore teams while supporting strategic planning and financial forecasting.",
         "The programs ran through cross-functional teams of more than 12 engineering, product, and clinical staff, with engineering distributed across the US and offshore teams. I ran the executive steering committees and the escalation paths between the technical, business, and operational sides."
       ],
       "approach": [
@@ -443,7 +444,7 @@
         },
         {
           "title": "Run delivery end to end",
-          "body": "Scrum delivery, UX/UI testing, roadmap coordination, release planning, and stakeholder feedback, across global delivery teams. Each program started from a charter template with discovery and detail-review templates and a RACI, and closed with a post-project review and an ROI evaluation."
+          "body": "Scrum delivery, UX/UI testing, roadmap coordination, release planning, and stakeholder feedback, across US and offshore teams. Each program started from a charter template with discovery and detail-review templates and a RACI, and closed with a post-project review and an ROI evaluation."
         },
         {
           "title": "Fit AI inside the operation",
