@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import fs from 'node:fs';
 import path from 'node:path';
+import { flags } from './src/data/flags.ts';
 
 // #439 ascii-lab settings capture. configureServer only exists on the DEV
 // server, so this middleware is dev/preview-only by construction: the static
@@ -55,7 +56,14 @@ export default defineConfig({
     // The trading bot project was removed from the site (2026-12-15).
     '/projects/polymarket-trading-bot': '/projects',
   },
-  integrations: [sitemap({ filter: (page) => !page.includes('/ascii-lab/') })],
+  // Sitemap follows the noindex pages: ascii-lab always, and /work-with-me
+  // while flags.workWithMe is off (the same flag that sets its noindex tag).
+  integrations: [
+    sitemap({
+      filter: (page) =>
+        !page.includes('/ascii-lab/') && (flags.workWithMe || !page.includes('/work-with-me/')),
+    }),
+  ],
   vite: {
     plugins: [tailwindcss(), asciiTuneCapture()],
   },

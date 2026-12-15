@@ -65,16 +65,7 @@ export const apps: AppEntry[] = [
     useUrl: 'https://github.com/Busa-Legacies/metis-framework',
     useLabel: 'View on GitHub',
     sourceUrl: 'https://github.com/Busa-Legacies/metis-framework',
-    tags: ['AI', 'Framework', 'Open source'],
-  },
-  {
-    name: 'Aux',
-    tagline: 'Tell it a vibe, hear a seamless set',
-    description:
-      "Describe a mood, an artist, or a moment and get back a continuous, beat-matched mix instead of a playlist with hard cuts. Aux studies how great DJs build a set, weaving stems and matching key and energy so every transition lands, for the times you want that flow and don't have a DJ on hand.",
-    status: 'soon',
-    icon: '|||',
-    tags: ['Music', 'AI', 'Audio'],
+    tags: ['AI', 'Framework', 'Source-available'],
   },
   // ── Add an app: copy a block above. Set status:'soon' to tease one early. ──
   // {
