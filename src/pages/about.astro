@@ -5,6 +5,8 @@ import AsciiFocusCard from '../components/AsciiFocusCard.astro';
 import AsciiRasterScript from '../components/AsciiRasterScript.astro';
 import { focusAreas } from '../data/focusAreas';
 import { flags } from '../data/flags';
+import { Image } from 'astro:assets';
+import headshot from '../assets/anthony-abusa-headshot.jpg';
 
 const skills = {
   Business: ['Marketplaces', 'GTM Planning', 'Financial Modeling', 'Operations', 'Fundraising'],
@@ -27,7 +29,7 @@ const asciiKeyByFocus = {
 
 <BaseLayout
   title="About"
-  description="Anthony Busa: San Diego strategy and operations leader building Navore Market, Metis (a personal AI operating system), and practical automation."
+  description="Anthony Busa: strategist, builder, and transformation leader. CTO & Head of Strategy at Navore Market. Carnegie Mellon MBA, Villanova chemical engineering."
 >
   <div class="max-w-5xl mx-auto px-6 pt-32 pb-24">
 
@@ -38,9 +40,13 @@ const asciiKeyByFocus = {
           Strategist.<br/>Builder.<br/>Transformation Leader.
         </h1>
       </div>
-      <img
-        src="/anthony-abusa-headshot.jpg"
+      <Image
+        src={headshot}
         alt="Anthony Busa, portrait"
+        widths={[192, 384, 576]}
+        sizes="(min-width: 768px) 192px, 160px"
+        width={384}
+        format="webp"
         class="w-40 h-40 md:w-48 md:h-48 rounded-2xl object-cover border border-border"
         loading="eager"
       />

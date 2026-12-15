@@ -6,6 +6,8 @@ import '../styles/global.css';
 
 interface Props {
   title: string;
+  /* Replaces the default "<title> | Anthony Busa" document title (the home page). */
+  fullTitle?: string;
   description?: string;
   ogImage?: string;
   ogType?: string;
@@ -16,6 +18,7 @@ interface Props {
 
 const {
   title,
+  fullTitle,
   description = 'Anthony Busa: strategy and operations leader building technology-enabled systems across startups, marketplaces, AI workflows, and business strategy.',
   ogImage = '/og-image.png',
   ogType = 'website',
@@ -23,6 +26,7 @@ const {
   bare = false,
 } = Astro.props;
 
+const docTitle = fullTitle ?? `${title} | Anthony Busa`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 // Cloudflare Web Analytics beacon token.
@@ -96,7 +100,7 @@ const breadcrumbSchema = crumbSegments.length
          print always see the full page. Inline + first so it runs before paint. -->
     <script is:inline>document.documentElement.classList.add('js');</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title} | Anthony Busa</title>
+    <title>{docTitle}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
     <link rel="canonical" href={canonicalURL} />
@@ -107,7 +111,7 @@ const breadcrumbSchema = crumbSegments.length
 
     <!-- Open Graph -->
     <meta property="og:type" content={ogType} />
-    <meta property="og:title" content={`${title} | Anthony Busa`} />
+    <meta property="og:title" content={docTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(ogImage, Astro.site)} />
     <meta property="og:image:type" content="image/png" />
@@ -117,7 +121,7 @@ const breadcrumbSchema = crumbSegments.length
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={`${title} | Anthony Busa`} />
+    <meta name="twitter:title" content={docTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={new URL(ogImage, Astro.site)} />
 

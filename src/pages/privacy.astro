@@ -23,22 +23,37 @@ const sections = [
 
 <BaseLayout
   title="Privacy Policy"
-  description="Privacy policy for Metis, a private tool Anthony Busa built to run his own work."
+  description="Privacy policy for Metis, a private tool Anthony Busa built to run his own work, and for how this website counts visits."
 >
   <div class="max-w-2xl mx-auto px-6 pt-32 pb-24">
     <p class="text-accent font-mono text-xs tracking-widest uppercase mb-4">Privacy</p>
     <h1 class="text-4xl md:text-5xl font-bold text-ink mb-4 leading-tight">Privacy Policy</h1>
-    <p class="text-ink-faint text-sm mb-10">Last updated November 10, 2026.</p>
+    <p class="text-ink-faint text-sm mb-10">Last updated December 15, 2026.</p>
 
     <div class="space-y-6 text-ink-muted text-lg leading-relaxed">
       <p>
-        This page covers Metis, a private tool I built to run my own work. It is not a public product, and the only Google account it signs in to is my own.
+        This page covers Metis, a private tool I built to run my own work. It is not a public product, and the only Google account it signs in to is my own. The last section covers this website.
       </p>
       {sections.map((s) => (
         <p><strong class="text-ink font-semibold">{s.heading}</strong> {s.body}</p>
       ))}
       <p>
         <strong class="text-ink font-semibold">Removing access.</strong> You can revoke Metis at any time from your Google Account under Security, Third-party apps and services. To ask for anything to be deleted, reach me through the <a href="/contact" class="text-accent underline underline-offset-4">contact page</a>.
+      </p>
+    </div>
+
+    {/* DRAFT (task 19395): wording awaits Anthony's review. Facts checked against
+        the Cloudflare Web Analytics and GoatCounter public docs on 2026-12-15. */}
+    <h2 id="this-website" class="text-2xl font-bold text-ink mt-14 mb-6">This website</h2>
+    <div class="space-y-6 text-ink-muted text-lg leading-relaxed">
+      <p>
+        <strong class="text-ink font-semibold">What it counts.</strong> I count visits to this site with two tools, Cloudflare Web Analytics and GoatCounter. Neither one sets cookies or stores anything in your browser. They record the page you opened, the site that sent you here, your browser and operating system, your device type or screen width, your language, your country, and how fast the page loaded.
+      </p>
+      <p>
+        <strong class="text-ink font-semibold">What it does not keep.</strong> GoatCounter uses your IP address to work out your country and to tell one visit from the next, then drops it. It does not store IP addresses, the full browser identification string, or any tracking ID. Cloudflare says it does not fingerprint individual visitors for its analytics. I use the counts to see which pages get read.
+      </p>
+      <p>
+        <strong class="text-ink font-semibold">Opting out.</strong> Add <code class="font-mono text-base text-ink-soft">?notrack</code> to the address of any page, or <a href="/privacy/?notrack" class="text-accent underline underline-offset-4">turn counting off here</a>. That saves a single setting in this browser so neither tool loads again. To undo it, add <code class="font-mono text-base text-ink-soft">?track</code>, or <a href="/privacy/?track" class="text-accent underline underline-offset-4">turn counting back on</a>.
       </p>
     </div>
   </div>

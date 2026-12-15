@@ -87,7 +87,7 @@ const genres = [...genreCounts.entries()].sort((a, b) => b[1] - a[1]);
     <div
       class="reveal-group grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5"
     >
-      {sorted.map((book) => (
+      {sorted.map((book, i) => (
         <div
           class="reveal"
           data-book
@@ -102,6 +102,7 @@ const genres = [...genreCounts.entries()].sort((a, b) => b[1] - a[1]);
             rating={book.data.rating}
             cover={book.data.cover}
             href={`/library/${book.id}/`}
+            eager={i < 5}
           />
         </div>
       ))}

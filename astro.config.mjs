@@ -52,6 +52,8 @@ export default defineConfig({
     '/blog/three-days-of-sunlight': '/blog/three-days-of-sun',
     // The old bio-link hub. Social bios still point here, so it forwards to /hi.
     '/links': '/hi',
+    // The trading bot project was removed from the site (2026-12-15).
+    '/projects/polymarket-trading-bot': '/projects',
   },
   integrations: [sitemap({ filter: (page) => !page.includes('/ascii-lab/') })],
   vite: {

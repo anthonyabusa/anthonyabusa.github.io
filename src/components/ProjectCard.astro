@@ -45,7 +45,7 @@ const isExternal = !hrefOverride && !slug && Boolean(url);
       {tags.map((tag) => <span class="tag">{tag}</span>)}
     </div>
     <p class="text-ink-muted text-base leading-relaxed flex-1 mb-6">{description}</p>
-    <span class="mt-auto pt-1 text-xs uppercase tracking-[0.14em] text-ink-faint font-mono">{year}–{endYear}</span>
+    <span class="mt-auto pt-1 text-xs uppercase tracking-[0.14em] text-ink-faint font-mono">{year} to {endYear}</span>
   </a>
 ) : (
   <article class="reveal flex flex-col p-6 rounded-xl border border-border bg-surface">
@@ -61,6 +61,6 @@ const isExternal = !hrefOverride && !slug && Boolean(url);
     {status && <p class="text-xs font-medium uppercase tracking-[0.12em] text-accent-light mb-3">{status}</p>}
     <div class="flex flex-wrap gap-2 mb-4">{tags.map((tag) => <span class="tag">{tag}</span>)}</div>
     <p class="text-ink-muted text-base leading-relaxed flex-1 mb-6">{description}</p>
-    <span class="mt-auto pt-1 text-xs uppercase tracking-[0.14em] text-ink-faint font-mono">{year}–{endYear}</span>
+    <span class="mt-auto pt-1 text-xs uppercase tracking-[0.14em] text-ink-faint font-mono">{year} to {endYear}</span>
   </article>
 )}

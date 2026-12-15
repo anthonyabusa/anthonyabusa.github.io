@@ -62,7 +62,7 @@ export const focusAreas = [
     // ASCII motif: bar chart with a trend line (raw data to decisions).
     svg: `<svg ${s}><path pathLength="1" d="M4 20V4"/><path pathLength="1" d="M4 20h16"/><path pathLength="1" d="M8 20v-5"/><path pathLength="1" d="M12 20v-9"/><path pathLength="1" d="M16 20v-3"/><path pathLength="1" d="M6 11l4-3 4 2 5-5"/></svg>`,
     title: 'Data & Analytics Engineering',
-    description: 'Data pipelines, ML signal systems, dashboards, and analysis that turns raw streams into decisions. From the Polymarket signal pipeline to editorial data viz.',
+    description: 'Data pipelines, ML signal systems, dashboards, and analysis that turns raw streams into decisions, through to editorial data viz.',
   },
   {
     slug: 'platform-systems-architecture',

@@ -2,12 +2,15 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FocusAreaLinks from '../../components/FocusAreaLinks.astro';
 import projects from '../../data/projects.json';
+import { Image } from 'astro:assets';
 import { caseHeadersFor } from '../../data/caseHeaders';
+import { localImage } from '../../lib/localImage';
 
 export function getStaticPaths() {
   return projects.filter((project) => project.slug && project.placement !== 'experience').map((project) => ({ params: { slug: project.slug }, props: { project } }));
 }
 const { project } = Astro.props;
+const shot = localImage(project.screenshot);
 const [contextHeader, approachHeader, outcomeHeader] = caseHeadersFor(project.type);
 // Eyebrow = the neutral category word; h2 = a fuller per-project phrase
 // (project.caseHeadings), falling back to the category word when absent.
@@ -15,7 +18,7 @@ const h = project.caseHeadings ?? [];
 const [contextH2, approachH2, outcomeH2] = [h[0] ?? contextHeader, h[1] ?? approachHeader, h[2] ?? outcomeHeader];
 ---
 
-<BaseLayout title={project.title} description={project.description}>
+<BaseLayout title={project.title} description={project.metaDescription ?? project.description}>
   <article class="max-w-5xl mx-auto px-6 pt-32 pb-24">
     <a href="/projects" class="text-xs text-ink-subtle hover:text-accent-light transition-colors">← All projects</a>
     <header class="reveal max-w-4xl mt-10 mb-16">
@@ -26,7 +29,20 @@ const [contextH2, approachH2, outcomeH2] = [h[0] ?? contextHeader, h[1] ?? appro
     </header>
     {project.screenshot && (
       <div class="reveal mb-16">
-        <img src={project.screenshot} alt={`${project.title} screenshot`} class="w-full rounded-xl border border-border" loading="lazy" />
+        {shot ? (
+          <Image
+            src={shot}
+            alt={`${project.title} screenshot`}
+            widths={[640, 960, 1280, 1952]}
+            sizes="(min-width: 1024px) 976px, calc(100vw - 48px)"
+            width={1952}
+            format="webp"
+            loading="lazy"
+            class="w-full h-auto rounded-xl border border-border"
+          />
+        ) : (
+          <img src={project.screenshot} alt={`${project.title} screenshot`} class="w-full rounded-xl border border-border" loading="lazy" />
+        )}
       </div>
     )}
     <section class="reveal grid sm:grid-cols-3 gap-4 mb-16">
@@ -37,7 +53,7 @@ const [contextH2, approachH2, outcomeH2] = [h[0] ?? contextHeader, h[1] ?? appro
     <div class="grid md:grid-cols-[1fr_2fr] gap-12">
       <aside class="reveal space-y-7">
         <div><p class="case-label">Role</p><p class="text-base text-ink-soft">{project.role}</p></div>
-        <div><p class="case-label">Timeline</p><p class="text-sm text-ink-muted">{project.year}–{project.endYear ?? 'Present'}</p></div>
+        <div><p class="case-label">Timeline</p><p class="text-sm text-ink-muted">{project.year} to {project.endYear ?? 'Present'}</p></div>
         <FocusAreaLinks areaSlugs={project.focusAreas} />
         {project.url && <a href={project.url} target="_blank" rel="noopener noreferrer" class="btn">Open project ↗</a>}
         {project.links?.length > 0 && (

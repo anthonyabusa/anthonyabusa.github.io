@@ -1,6 +1,6 @@
 ---
 title: "The Failures That Shaped It"
-description: "An autonomous system is mostly a set of defenses against itself. Nine classes of failure that shaped a self-governing AI system, and the safeguards that answer each."
+description: "An autonomous system is mostly a set of defenses against itself. Nine classes of failure that shaped a self-governing AI system, and the safeguard for each."
 pubDate: 2026-08-02
 tags: ["AI", "Systems", "Engineering"]
 draft: false

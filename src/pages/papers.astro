@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import { isPaper } from '../lib/library';
+import { localImage } from '../lib/localImage';
 
 // Research papers and foundational readings. Same `library` collection as the
 // bookshelf (one Notion reading log); split out by src/lib/library.ts. Status is
@@ -88,9 +90,13 @@ const statusMeta = {
     </div>
 
     <ul class="reveal-group flex flex-col gap-4">
-      {sorted.map((paper) => {
+      {sorted.map((paper, i) => {
         const { title, authors = [], genres = [], status, cover, synopsis, sourceUrl } = paper.data;
         const meta = statusMeta[status];
+        const coverAsset = localImage(cover);
+        // The first rows are on screen at load; the rest wait for scroll.
+        const loading = i < 4 ? 'eager' : 'lazy';
+        const coverClass = 'h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]';
         return (
           <li
             class="reveal"
@@ -100,14 +106,20 @@ const statusMeta = {
           >
             <article class="card-hover group relative flex gap-4 sm:gap-5 rounded-xl border border-border bg-surface p-3 sm:p-4">
               <div class="relative w-20 sm:w-28 shrink-0 aspect-[17/22] overflow-hidden rounded-lg border border-border bg-surface2">
-                {cover ? (
-                  <img
-                    src={cover}
+                {coverAsset ? (
+                  <Image
+                    src={coverAsset}
                     alt=""
-                    loading="lazy"
+                    widths={[120, 240, 336]}
+                    sizes="(min-width: 640px) 112px, 80px"
+                    width={240}
+                    format="webp"
+                    loading={loading}
                     decoding="async"
-                    class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                    class={coverClass}
                   />
+                ) : cover ? (
+                  <img src={cover} alt="" width="240" height="311" loading={loading} decoding="async" class={coverClass} />
                 ) : (
                   <div class="flex h-full w-full items-center justify-center p-2 text-center">
                     <span class="font-mono text-xs uppercase tracking-widest text-ink-faint">No cover</span>

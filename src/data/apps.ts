@@ -48,13 +48,12 @@ export const apps: AppEntry[] = [
     name: 'Agent Workbench',
     tagline: 'Run a team of AI agents from one desk',
     description:
-      'A control room for AI coding agents. Spawn Claude, Codex, and more as real terminals, watch what each one does, and steer the next move by voice or click, without losing the thread.',
+      'A control room for AI coding agents. Spawn Claude, Codex, Gemini, and more as real terminals in one window, group them by workspace, and steer the next move by voice or by typing. Output stays available for review after an agent exits.',
     status: 'desktop',
     icon: '>_',
     useUrl: '/projects/agent-workbench',
     useLabel: 'See the app',
-    sourceUrl: 'https://github.com/anthonyabusa/agent-workbench',
-    tags: ['AI', 'Desktop app', 'Open source'],
+    tags: ['AI', 'Desktop app'],
   },
   {
     name: 'Metis Framework',

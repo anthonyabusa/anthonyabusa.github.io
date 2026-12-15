@@ -11,7 +11,6 @@ const caseHeadersByType: Record<string, readonly [string, string, string]> = {
   venture: ['Context', 'Approach', 'Outcome'],
   program: ['Context', 'Approach', 'Outcome'],
   infrastructure: ['Context', 'Approach', 'Outcome'],
-  'open-source': ['Context', 'Approach', 'Outcome'],
   site: ['Context', 'Approach', 'Outcome'],
 };
 

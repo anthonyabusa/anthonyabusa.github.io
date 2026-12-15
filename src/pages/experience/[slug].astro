@@ -41,7 +41,7 @@ const sections = [
 const num = (id: string) => String(sections.findIndex((s) => s.id === id) + 1).padStart(2, '0');
 ---
 
-<BaseLayout title={project.title} description={project.description}>
+<BaseLayout title={project.title} description={project.metaDescription ?? project.description}>
   <article class="case max-w-5xl mx-auto px-6 pt-32 pb-24">
     <a href="/experience" class="font-mono text-xs text-ink-muted hover:text-sand transition-colors">← All experience</a>
 

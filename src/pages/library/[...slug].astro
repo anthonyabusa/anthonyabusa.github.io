@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
 import { isPaper } from '../../lib/library';
+import { localImage } from '../../lib/localImage';
 
 export async function getStaticPaths() {
   const books = await getCollection('library');
@@ -11,6 +13,7 @@ export async function getStaticPaths() {
 const { book } = Astro.props;
 const { title, authors = [], genres = [], status, rating, progress, completed, cover, synopsis, takeaways = [], sourceUrl } = book.data;
 const { Content } = await render(book);
+const coverAsset = localImage(cover);
 // Papers keep their /library/<slug>/ URL (stable links) but point back to /papers.
 const paper = isPaper(book);
 const back = paper ? { href: '/papers/', label: 'Back to papers' } : { href: '/library/', label: 'Back to the shelf' };
@@ -23,12 +26,20 @@ const finished = completed
 const pct = typeof progress === 'number' ? Math.round(progress * 100) : null;
 // Reading notes live in the file body (repo-owned, synced to Notion). Show a
 // gentle placeholder when none are written yet rather than an empty page.
+// Meta description, kept to 160 characters: drop the subtitle first, then the
+// closing sentence, for the few papers with very long titles.
+const by = byline ? ` by ${byline.replace(/\.$/, '')}` : '';
+const from = ` From Anthony Busa's ${paper ? 'research reading list' : 'bookshelf'}.`;
+const shortTitle = title.split(/[:?] /)[0];
+const metaDescription =
+  [`${title}${by}.${from}`, `${shortTitle}${by}.${from}`, `${shortTitle}${by}.`].find((d) => d.length <= 160) ??
+  `${shortTitle}.`;
 const hasNotes = ((book.body ?? '').trim().length) > 0;
 ---
 
 <BaseLayout
   title={`${title} · ${paper ? 'Papers' : 'Library'}`}
-  description={`${title}${byline ? ` by ${byline}` : ''}. From Anthony Busa's ${paper ? 'research reading list' : 'bookshelf'}.`}
+  description={metaDescription}
 >
   <div class="max-w-4xl mx-auto px-6 pt-32 pb-24">
     <a
@@ -40,11 +51,24 @@ const hasNotes = ((book.body ?? '').trim().length) > 0;
 
     <div class="reveal grid gap-8 md:grid-cols-[minmax(0,200px)_1fr]">
       <div class="mx-auto w-40 md:mx-0 md:w-full">
-        {cover ? (
+        {coverAsset ? (
+          <Image
+            src={coverAsset}
+            alt={`Cover of ${title}`}
+            widths={[200, 400, 600]}
+            sizes="(min-width: 768px) 200px, 160px"
+            width={400}
+            format="webp"
+            loading="eager"
+            class="w-full h-auto rounded-xl border border-border shadow-lg"
+          />
+        ) : cover ? (
           <img
             src={cover}
             alt={`Cover of ${title}`}
-            class="w-full rounded-xl border border-border shadow-lg"
+            width="400"
+            height="600"
+            class="w-full h-auto rounded-xl border border-border shadow-lg"
           />
         ) : (
           <div class="flex aspect-[2/3] w-full flex-col items-center justify-center gap-2 rounded-xl border border-border bg-surface2 p-4 text-center">

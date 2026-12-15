@@ -3,13 +3,14 @@
     "title": "Agent Workbench",
     "slug": "agent-workbench",
     "role": "Builder & contributor",
-    "status": "Open source",
-    "description": "A desktop control plane for coordinating Claude, Codex, Gemini, shell, and Python sessions from one operator surface. PTY terminals, voice input, persistent session state, and an operator panel make multi-agent work visible enough to steer.",
-    "url": "https://github.com/anthonyabusa/agent-workbench",
+    "status": "Desktop app",
+    "description": "A desktop control plane for running Claude, Codex, Gemini, shell, and Python agents from a single window. Each agent is a real terminal process, steered from a voice-enabled operator panel, with output kept for review after an agent exits.",
+    "metaDescription": "A desktop control plane for running Claude, Codex, Gemini, shell, and Python agents from one window, with real terminals and a voice-enabled operator panel.",
+    "url": "",
     "liveUrl": "",
     "tags": [
       "AI",
-      "Open Source",
+      "Desktop app",
       "Electron",
       "TypeScript"
     ],
@@ -23,95 +24,41 @@
     "featured": true,
     "year": 2026,
     "endYear": "Present",
-    "type": "open-source",
-    "challenge": "Running several AI coding agents at once means juggling separate terminals with no shared view of what each one is doing. Agent Workbench turns that sprawl into one controllable workspace: spawn the agents, watch their output, and direct the next move without losing the thread.",
-    "approach": "Built on Electron and Next.js with a Node PTY sidecar, so every agent is a real terminal child process with full I/O, not a fragile API wrapper. The operator panel handles spawn, kill, and directed tool calls; push-to-talk voice routes instructions from anywhere in the app; local state keeps the system private and inspectable.",
+    "type": "infrastructure",
+    "challenge": "Running several AI coding agents at once means juggling separate terminals with no shared view of what each one is doing. Agent Workbench puts them in one window: spawn the agents, watch their output, and direct the next move without losing the thread.",
+    "approach": "Built on Electron and Next.js with a PTY sidecar, so every agent is a real terminal child process with full terminal I/O. An operator panel chats with a model that can spawn, kill, rename, and send text to agents through tool calls. Hold Space anywhere to dictate to it. Workspace lanes group agents by working directory, a sidebar shows live git status for each workspace, and state and logs stay on the local machine.",
     "metrics": [
       {
-        "value": "5+",
-        "label": "Concurrent agent types (Claude, Codex, Gemini, shell, Python)"
+        "value": "5",
+        "label": "Agent types in one window: Claude, Codex, Gemini, shell, and Python"
       },
       {
         "value": "Local-first",
         "kind": "qualitative",
-        "label": "State and logs persist at ~/.agent-workbench; no cloud"
+        "label": "State and logs persist on the machine at ~/.agent-workbench"
       },
       {
         "value": "Voice",
         "kind": "qualitative",
-        "label": "Push-to-talk operator panel; hold Space anywhere to dictate"
+        "label": "Hold Space anywhere to dictate to the operator panel"
       }
     ],
     "outcomes": [
-      "A shared control plane for multiple AI agents and terminal sessions.",
-      "Voice-to-agent dispatch from any context in the app.",
-      "Persistent sessions that keep exited agents visible for output review."
+      "One window for multiple AI agents and terminal sessions, grouped into workspace lanes by working directory.",
+      "An operator panel that spawns, renames, stops, and messages agents, by typing or by voice.",
+      "Sessions that persist: exited agents stay visible for output review, and state survives restarts."
     ],
     "focusNarratives": {
-      "product-program-leadership": "Agent Workbench turns multi-agent development from terminal sprawl into a product surface. Persistent sessions, clear agent states, voice input, reviewable output, and an operator panel give the workflow enough structure that a human can steer it without slowing it down.",
-      "ai-automation": "Agent Workbench brings several AI runtimes into one local-first workspace. Instructions route to the right agent, session context stays visible, PTY controls keep execution inspectable, and the operator remains in the loop when judgment matters.",
-      "ai-implementation-enablement": "The operator surface that makes AI adoption practical, one control plane where a non-specialist can drive Claude, Codex, and Gemini sessions without living in a terminal.",
-      "agent-systems-orchestration": "The control plane that coordinates Claude, Codex, Gemini, shell, and Python sessions from one surface, with routing, persistence, and voice-driven orchestration of parallel agents.",
-      "platform-systems-architecture": "A desktop control plane architecture: PTY terminals, persistent sessions, and integrations that unify several AI runtimes behind one operator surface."
+      "product-program-leadership": "Agent Workbench turns multi-agent development from terminal sprawl into a product surface. Workspace lanes, persistent sessions, voice input, reviewable output, and an operator panel give the workflow enough structure that a human can steer it.",
+      "ai-automation": "Agent Workbench brings several AI command-line agents into one window. The operator panel sends instructions to a chosen agent, every agent runs as a real terminal so its work stays inspectable, and state and logs stay on the local machine.",
+      "ai-implementation-enablement": "An operator surface for working with AI agents day to day: one window to run Claude, Codex, and Gemini sessions, with sign-in shortcuts, voice input, and output kept for review.",
+      "agent-systems-orchestration": "The control plane that runs Claude, Codex, Gemini, shell, and Python sessions from one window, with an operator panel that spawns and directs agents, session persistence, and voice input.",
+      "platform-systems-architecture": "A desktop control plane architecture: an Electron shell, a Next.js interface, and a PTY sidecar that put several AI command-line agents behind one operator surface."
     },
     "caseHeadings": [
       "Taming a sprawl of parallel agents",
       "A real-terminal control plane",
-      "One cockpit for every agent"
-    ]
-  },
-  {
-    "title": "Polymarket Trading Bot",
-    "slug": "polymarket-trading-bot",
-    "role": "Contributor & integrator",
-    "status": "Open source",
-    "description": "A prediction-market signal pipeline for Polymarket sports markets. It ingests markets, normalizes pricing inputs, scores edge and liquidity, and keeps execution gated until the model earns trust through review.",
-    "url": "https://github.com/anthonyabusa/polymarket-trading-bot",
-    "liveUrl": "",
-    "tags": [
-      "AI",
-      "Open Source",
-      "Python",
-      "Automation"
-    ],
-    "focusAreas": [
-      "ai-automation",
-      "data-analytics-engineering"
-    ],
-    "featured": false,
-    "year": 2026,
-    "endYear": "Present",
-    "type": "open-source",
-    "challenge": "Prediction-market trading demands more than a clever signal. Sportsbook odds, CLOB depth, timing, liquidity, and risk state all have to resolve into an auditable decision before any execution step deserves authority.",
-    "approach": "Structured the pipeline around ingestion, normalization, model scoring, and disabled execution. The decision engine emits sized order intents with signal attribution, while the live-trading path stays off until paper review proves the model is worth trusting.",
-    "metrics": [
-      {
-        "value": "76",
-        "label": "Unit tests passing across contract, ingestion, model, and risk"
-      },
-      {
-        "value": "0",
-        "label": "External dependencies in core model engine (pure stdlib)"
-      },
-      {
-        "value": "Gated",
-        "kind": "qualitative",
-        "label": "Phase 3 execution disabled by default; validate first"
-      }
-    ],
-    "outcomes": [
-      "A full path from market discovery to sized order intent.",
-      "Auditable decision packets with signal attribution.",
-      "A validation-first design that keeps live execution disabled by default."
-    ],
-    "focusNarratives": {
-      "ai-automation": "The Polymarket bot handles the pieces that should be systematic: market ingestion, normalization, edge scoring, liquidity checks, timing signals, and sizing. Execution stays gated, because the point is not to automate risk faster; it is to make the signal auditable before it gets authority.",
-      "data-analytics-engineering": "A full signal pipeline: ingesting prediction markets, normalizing pricing, and scoring edge and liquidity into ranked, decision-ready outputs."
-    },
-    "caseHeadings": [
-      "Turning market noise into signal",
-      "An auditable ingestion-to-intent pipeline",
-      "From market discovery to sized intent"
+      "One window for every agent"
     ]
   },
   {
@@ -286,6 +233,7 @@
     "status": "Active infrastructure",
     "screenshot": "/screenshots/metis-command.webp",
     "description": "A personal AI operating system that runs agents as a governed, multi-session workforce across four machines. Specialized lanes, persistent memory, task governance, and a control-center UI keep the system compounding instead of starting cold every session.",
+    "metaDescription": "A personal AI operating system that runs agents as a governed workforce across four machines, with specialized lanes, persistent memory, and task governance.",
     "url": "https://github.com/Busa-Legacies/metis-framework",
     "liveUrl": "",
     "tags": [
@@ -359,6 +307,7 @@
     "role": "Technical Program Manager",
     "status": "Healthtech startup",
     "description": "A healthtech environment spanning EHR software, revenue cycle management, and consulting delivery. I helped connect ML/AI integration, strategic planning, financial forecasting, product execution, and delivery routines across US and offshore teams.",
+    "metaDescription": "Healthtech across EHR software, revenue cycle management, and consulting. I connected ML/AI integration, planning, and delivery across US and offshore teams.",
     "url": "",
     "liveUrl": "",
     "tags": [
@@ -426,7 +375,7 @@
       "problem": [
         "Healthcare technology fails when product ambition ignores clinical workflow, reimbursement reality, and delivery capacity.",
         "HealthRise sat at the intersection of EHR software, revenue cycle operations, and consulting delivery, with US and offshore teams.",
-        "The programs spanned the revenue cycle service lines and Qodex, the company's technology platform, covering denials, quality audit, and AR management."
+        "The programs spanned the revenue cycle service lines and the company's revenue-cycle platform, covering denials, quality audit, and AR management."
       ],
       "objective": [
         "Move EHR and revenue-operations initiatives from roadmap to shipped workflow without losing the operators who had to use them.",
@@ -518,6 +467,7 @@
     "role": "Corporate Strategy Manager",
     "status": "Enterprise transformation",
     "description": "Enterprise transformation inside a global specialty chemicals company. I led strategic transformation initiatives across North America, drove measurable operating improvement, and built the North America Government Affairs function from zero.",
+    "metaDescription": "Enterprise transformation at a global specialty chemicals company: strategic initiatives across North America and a Government Affairs function built from zero.",
     "url": "",
     "liveUrl": "",
     "tags": [
@@ -744,6 +694,7 @@
     "status": "Live",
     "screenshot": "/screenshots/clairemont-civic-feed.png",
     "description": "A plain-English feed of what the Clairemont Community Planning Group is deciding, built from public City of San Diego agendas and permit data and refreshed every week.",
+    "metaDescription": "A plain-English feed of what the Clairemont Community Planning Group is deciding, built from public City of San Diego agendas and permit data, refreshed weekly.",
     "url": "https://clairemont-civic-feed.github.io",
     "liveUrl": "https://clairemont-civic-feed.github.io",
     "tags": [
@@ -802,6 +753,7 @@
     "status": "In progress",
     "screenshot": "/screenshots/plotted-exoplanets.png",
     "description": "An editorial data-visualization gallery where each piece is a self-standing visual story built on publicly available datasets. D3 interactivity meets authored visual language.",
+    "metaDescription": "An editorial data-visualization gallery where each piece is a self-standing visual story built on public datasets, with D3 interactivity.",
     "url": "",
     "liveUrl": "",
     "tags": [
@@ -883,6 +835,7 @@
     "role": "Photojournalist & creator",
     "status": "Independent creative project",
     "description": "A photojournalism exhibit built from independent fieldwork in rural Tibet and Mongolia, using documentary images to show how globalization reaches remote communities. Exhibited at Villanova University and featured in Main Line Media News.",
+    "metaDescription": "A photojournalism exhibit from independent fieldwork in rural Tibet and Mongolia, showing how globalization reaches remote communities. Exhibited at Villanova.",
     "url": "",
     "liveUrl": "",
     "tags": [
