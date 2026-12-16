@@ -49,6 +49,10 @@ const asciiTuneCapture = () => ({
 
 export default defineConfig({
   site: 'https://anthonyabusa.com',
+  // Astro 7 changed the default to 'jsx', which drops the space between
+  // adjacent inline elements. `true` keeps the Astro 6 whitespace, so the
+  // rendered text is unchanged by the upgrade.
+  compressHTML: true,
   redirects: {
     '/blog/three-days-of-sunlight': '/blog/three-days-of-sun',
     // The old bio-link hub. Social bios still point here, so it forwards to /hi.
@@ -66,5 +70,10 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss(), asciiTuneCapture()],
+    // Vite 8 (Astro 7) minifies CSS for `esnext` when no target is set, which
+    // drops vendor prefixes such as -webkit-backdrop-filter and rewrites media
+    // queries to range syntax. These are the Vite 7 defaults the site shipped
+    // with, so older Safari keeps getting the same CSS.
+    build: { cssTarget: ['chrome107', 'edge107', 'firefox104', 'safari16'] },
   },
 });

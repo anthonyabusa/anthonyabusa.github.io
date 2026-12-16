@@ -247,7 +247,10 @@ def yaml_dump(fm: dict) -> str:
             return "true" if v else "false"
         if isinstance(v, (int, float)):
             return str(v)
-        s = str(v)
+        # A raw line break inside a double-quoted scalar is invalid YAML for
+        # strict parsers (Astro 7 reads frontmatter with `yaml`), so fold it
+        # to the single space lenient parsers already produced.
+        s = re.sub(r"\s*\n\s*", " ", str(v))
         return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
     lines = []
