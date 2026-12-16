@@ -1,8 +1,7 @@
 ---
 title: "A little life"
 authors:
-  - "HANYA
-YANAGIHARA"
+  - "HANYA YANAGIHARA"
 genres:
   - "Novel"
   - "Fiction"
