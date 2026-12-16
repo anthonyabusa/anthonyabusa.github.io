@@ -74,33 +74,38 @@ const recentPosts = posts
       </figure>
     </section>
 
-    <!-- Proof strip: current work. Each cell links to the page that substantiates it. -->
-    <div class="strip" aria-label="Current work, selected proof points">
+    <!-- Proof strip: one big result, two career totals, one scale of the job. Each cell links to the page that substantiates it. -->
+    <div class="strip" aria-label="Selected proof points">
       {/* +150%: producers with at least one sale on Navore, cumulative, test producers excluded. 10 at 2025-06-30, 25 at 2026-11-30. Source: Navore internal production data. */}
       <a href={`${navoreHref}#result-producers`}>
         <b>+150%</b>
-        <span>Navore producers with a sale, June 2025 to November 2026</span>
+        <span>producers with a sale on Navore Market, June 2025 to November 2026</span>
       </a>
-      {/* 4: Navore distribution hubs (2 pickup, 2 centralized delivery in Ramona and North County), plus 20+ farmers-market pickup points. Source: Navore operations records and storefront pickup plans, 2026-12-12. */}
-      <a href={`${navoreHref}#result-hubs`}>
-        <b>4 hubs</b>
-        <span>Navore distribution hubs, plus 20+ farmers-market pickup points</span>
+      {/* 20 = 12 initiatives at Johnson Matthey (JM case, result-programs) + 8 concurrent programs at HealthRise (HealthRise case, result-programs). A sum approved by Anthony 2026-12-15. */}
+      <a href="/experience/">
+        <b>20 programs</b>
+        <span>transformation and technical programs led at Johnson Matthey and HealthRise</span>
       </a>
-      <!-- 4 = machines in the Metis fleet as of 2026-12-11, by role: an always-on
-           agent host, a heavy-inference desktop, an on-demand laptop, and a Linux
-           CI runner. Counted from the fleet roster, not derived from a file. -->
-      <a href={metisHref}>
-        <b>4 machines</b>
-        <span>coordinated as one Metis agent fleet</span>
+      {/* 245+ = 45 employees trained on lean at JM (JM case, result-processing) + 200+ trained at HealthRise (HealthRise case, result-training; Anthony's estimate). A sum approved by Anthony 2026-12-15. */}
+      <a href={`${healthriseHref}#result-training`}>
+        <b>245+ trained</b>
+        <span>people trained on lean methods and AI tools</span>
+      </a>
+      {/* 19 sites and 50 product lines: settled fact 2026-12-12 (JM case, result-government-affairs). */}
+      <a href={`${jmHref}#result-government-affairs`}>
+        <b>19 sites</b>
+        <span>and 50 product lines covered by the Government Affairs function I built at Johnson Matthey</span>
       </a>
     </div>
 
-    <!-- Before: earlier career, secondary to the strip above. -->
-    <p class="before" aria-label="Earlier career">
-      <span class="before-label">Before</span>
-      <a href={`${jmHref}#result-programs`}>Johnson Matthey: 12 initiatives, +45% stakeholder satisfaction</a>
+    <!-- Also: further results, secondary to the strip above. -->
+    <p class="before" aria-label="More results">
+      <span class="before-label">Also</span>
+      <a href={`${jmHref}#result-programs`}>Johnson Matthey: +45% stakeholder satisfaction</a>
       <a href={`${jmHref}#result-efficiency`}>+37% process efficiency on value-stream maps</a>
-      <a href={healthriseHref}>HealthRise: ML/AI integration programs</a>
+      <a href={`${healthriseHref}#result-go-lives`}>HealthRise: 7 go-lives on their committed dates</a>
+      <a href={`${navoreHref}#result-hubs`}>Navore Market: 4 distribution hubs</a>
+      <a href={metisHref}>Metis: 4 machines, one agent fleet</a>
     </p>
 
     <!-- How I work -->
@@ -277,7 +282,7 @@ const recentPosts = posts
   /* Proof strip */
   .strip {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     border-top: 1px solid var(--color-border);
     border-bottom: 1px solid var(--color-border);
     font-family: var(--font-mono);
@@ -291,6 +296,18 @@ const recentPosts = posts
   }
   .strip a:last-child {
     border-right: 0;
+  }
+  /* Four tiles: two by two on tablet widths so each label keeps room. */
+  @media (min-width: 761px) and (max-width: 1100px) {
+    .strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .strip a:nth-child(2n) {
+      border-right: 0;
+    }
+    .strip a:nth-child(-n + 2) {
+      border-bottom: 1px solid var(--color-border);
+    }
   }
   .strip a:hover {
     background: var(--color-surface);
