@@ -244,6 +244,22 @@ kbd,
   text-decoration-color: var(--color-sand);
 }
 
+/* Inline link inside a sentence of body copy (home lede, Now lines): keeps the
+   sentence's own colour and marks the link with the same quiet underline as
+   the home "before:" links. Sand on hover; the global focus ring applies. */
+.inline-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--color-border-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.15s ease-out, text-decoration-color 0.15s ease-out;
+}
+.inline-link:hover {
+  color: var(--color-sand);
+  text-decoration-color: var(--color-sand);
+}
+
 /* Keyboard focus ring: visible teal outline for keyboard/AT users only
    (:focus-visible), so mouse clicks stay clean. WCAG 2.4.7 focus-visible. */
 :focus-visible {

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { nowUpdated as updated, nowSections as sections } from '../data/now';
+import InlineText from '../components/InlineText.astro';
 
 // A /now page (nownownow.com convention): what has my attention this season.
 // The copy lives in src/data/now.ts so the home page Now panel reads the same lines.
@@ -27,7 +28,7 @@ import { nowUpdated as updated, nowSections as sections } from '../data/now';
           <h2 class="label pt-1.5">{s.label}</h2>
           <ul class="flex flex-col gap-3">
             {s.items.map((item) => (
-              <li class="text-ink text-lg leading-relaxed">{item}</li>
+              <li class="text-ink text-lg leading-relaxed"><InlineText text={item} /></li>
             ))}
           </ul>
         </div>

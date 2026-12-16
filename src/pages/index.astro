@@ -6,6 +6,7 @@ import headshot from '../assets/anthony-abusa-headshot.jpg';
 import { getCollection } from 'astro:content';
 import projects from '../data/projects.json';
 import { nowSections } from '../data/now';
+import InlineText from '../components/InlineText.astro';
 
 // Hybrid home (task 19395): headline, portrait, a current-first proof strip
 // (Navore and Metis lead, earlier career sits in a smaller Before row),
@@ -24,6 +25,7 @@ const navoreHref = '/experience/navore-market-aggtech-startup';
 const metisHref = '/projects/personal-ai-operations-system';
 const jmHref = '/experience/johnson-matthey-global-sustainability';
 const healthriseHref = '/experience/healthrise-ehr-revenue-operations';
+const educationHref = '/about/#education';
 
 const posts = await getCollection('blog', ({ data }) => !data.draft);
 const recentPosts = posts
@@ -43,12 +45,12 @@ const recentPosts = posts
         <p class="label">San Diego strategist · transformation leader · systems builder</p>
         <h1>Building the bridge between today and <i>a better future.</i></h1>
         <p class="lede">
-          I'm Anthony Busa, CTO & Head of Strategy at Navore Market and builder of Metis, a personal AI operating system. I work where strategy, product, and automation meet.
+          I'm Anthony Busa, CTO & Head of Strategy at <a class="inline-link" href={navoreHref}>Navore Market</a> and builder of <a class="inline-link" href={metisHref}>Metis</a>, a personal AI operating system. I work where strategy, product, and automation meet.
         </p>
         <p class="meta">
           now: <a href={navoreHref}><b>Navore Market</b></a> · <a href={metisHref}><b>Metis</b></a><br />
           <span class="meta-before">before: <a href={jmHref}>Johnson Matthey</a>, <a href={healthriseHref}>HealthRise</a></span><br />
-          trained: <b>Carnegie Mellon MBA</b> · <b>Villanova Chemical Engineering</b>
+          trained: <a href={educationHref}><b>Carnegie Mellon MBA</b></a> · <a href={educationHref}><b>Villanova Chemical Engineering</b></a>
         </p>
         <div class="flex flex-wrap gap-3 mt-8">
           <a href="/projects" class="btn btn--primary">View Projects <span aria-hidden="true">→</span></a>
@@ -165,7 +167,7 @@ const recentPosts = posts
             {nowSections.map((s) => (
               <li>
                 <span class="now-label">{s.label}</span>
-                {s.items[0]}
+                <InlineText text={s.items[0]} />
               </li>
             ))}
           </ul>

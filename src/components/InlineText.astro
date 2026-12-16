@@ -1,0 +1,18 @@
+---
+// Renders one line of copy that may carry [text](href) links (see
+// parseInline in src/data/now.ts). Text is escaped by Astro; links are real
+// anchors. Internal links open in place; external ones get rel="noopener".
+import { parseInline } from '../data/now';
+
+interface Props {
+  text: string;
+}
+const segments = parseInline(Astro.props.text);
+---
+{segments.map((s) =>
+  s.href ? (
+    <a class="inline-link" href={s.href} rel={s.href.startsWith('/') ? undefined : 'noopener'}>{s.text}</a>
+  ) : (
+    s.text
+  )
+)}
