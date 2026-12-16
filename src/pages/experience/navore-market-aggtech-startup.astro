@@ -1,0 +1,31 @@
+---
+// The Navore case study moved to /experience/navore-market/ (2026-12-15). This is
+// the old address, kept as a redirect because it is linked from outside the site.
+//
+// It is a page rather than an entry in astro.config.mjs `redirects` because that
+// built-in redirect is a bare meta refresh, and a meta refresh drops the hash:
+// /experience/navore-market-aggtech-startup/#result-hubs landed at the top of the
+// new page. The script below forwards the query string and the hash with it. The
+// meta refresh stays as the fallback when scripts are off (hash dropped there).
+// Like the built-in redirects it is noindex, and astro.config.mjs keeps it out of
+// the sitemap.
+const to = '/experience/navore-market/';
+const canonical = new URL(to, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting to: {to}</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={canonical} />
+    <script is:inline define:vars={{ to }}>
+      location.replace(to + location.search + location.hash);
+    </script>
+    <noscript><meta http-equiv="refresh" content={`0;url=${to}`} /></noscript>
+  </head>
+  <body>
+    <a href={to}>Redirecting from <code>/experience/navore-market-aggtech-startup/</code> to <code>{to}</code></a>
+  </body>
+</html>

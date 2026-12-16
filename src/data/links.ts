@@ -81,7 +81,7 @@ export const linkBands: LinkBand[] = [
       {
         label: 'Navore Market',
         sublabel: 'A USDA-backed local food marketplace in San Diego',
-        href: '/experience/navore-market-aggtech-startup',
+        href: '/experience/navore-market',
         icon: 'market',
       },
       {

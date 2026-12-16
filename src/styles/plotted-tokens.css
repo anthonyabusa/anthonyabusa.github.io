@@ -10,15 +10,19 @@
   --paper-3: #e8e2d5;
   --ink: #1b1a17;
   --ink-soft: #55514a;
-  --ink-faint: #8a857c;
-  --rule: #d8d2c6; /* hairlines, axes */
+  --ink-faint: #6b665e; /* muted text: 5.1:1 on paper, 4.7:1 on paper-2 */
+  --axis: #8a857c; /* non-text marks that carry meaning (axis baselines, leaders, reference
+                      lines, control outlines): 3.3:1 on paper, 3.1:1 on paper-2. Never text. */
+  --rule: #d8d2c6; /* decorative hairlines only: gridlines, dividers, card edges */
 
-  /* Curated accents - used sparingly, meaningfully (one story ≈ one hue) */
-  --accent: #c2410c; /* burnt orange - primary */
-  --accent-2: #0f766e; /* teal */
-  --accent-3: #a16207; /* ochre */
-  --accent-4: #7c3aed; /* violet */
-  --accent-warm: #d97706;
+  /* Curated accents - used sparingly, meaningfully (one story ≈ one hue).
+     Every accent holds 4.5:1 as text on paper and on paper-2 (WCAG AA), so a
+     kicker, a chart label and a line can share one token. Ratios on paper / paper-2. */
+  --accent: #b53c0b; /* burnt orange - primary. 5.2 / 4.8 */
+  --accent-2: #0f766e; /* teal. 4.9 / 4.6 */
+  --accent-3: #8f5606; /* ochre. 5.4 / 5.0 */
+  --accent-4: #7c3aed; /* violet. 5.1 / 4.8 */
+  --accent-warm: #9a5204; /* amber. 5.3 / 4.9 */
 
   /* Type */
   --font-display: 'Fraunces', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
@@ -145,6 +149,62 @@ html.js [data-reveal].is-in {
 .bleed > figcaption {
   max-width: var(--measure);
   margin-inline: auto;
+}
+
+/* Skip link: off-screen until focused, then the first thing on the page. */
+.skip-link {
+  position: absolute;
+  left: var(--space-3);
+  top: -4rem;
+  z-index: 10;
+  padding: var(--space-1) var(--space-3);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  border-radius: 3px;
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: var(--space-2);
+}
+
+/* Numbered chart notes. On narrow screens a chart swaps its overlaid callouts for
+   numbered markers on the data, paired with this list under the plot, so nothing
+   has to fit inside a 360px chart. Nodes are created by the chart engines. */
+.chart-notes {
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-1);
+}
+.chart-notes li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--step--1);
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.chart-notes b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.chart-notes .n {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  margin-top: 1px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .rule {

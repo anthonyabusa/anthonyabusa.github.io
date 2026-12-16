@@ -43,7 +43,7 @@ import { countries } from '../data/life-expectancy';
   .le-key i { width: 14px; height: 3px; border-radius: 2px; background: var(--k, var(--accent)); }
   .le-key--world i { background: var(--accent); }
   .le-toggle {
-    border: 1px solid var(--rule);
+    border: 1px solid var(--axis);
     background: transparent;
     border-radius: 999px;
     padding: 3px 10px;
@@ -130,9 +130,9 @@ import { countries } from '../data/life-expectancy';
     // Reference line at 2x the 1800 world level - makes "more than doubled" literal.
     const base2x = world[0].value * 2;
     svg.append('line').attr('x1', M.l).attr('x2', M.l + iw).attr('y1', y(base2x)).attr('y2', y(base2x))
-      .attr('stroke', 'var(--ink-faint)').attr('stroke-width', 1).attr('stroke-dasharray', '5 5').attr('opacity', 0.55);
+      .attr('stroke', 'var(--axis)').attr('stroke-width', 1).attr('stroke-dasharray', '5 5');
     svg.append('text').attr('x', M.l + 4).attr('y', y(base2x) - 6)
-      .attr('font-family', 'var(--font-mono)').attr('font-size', 10).attr('fill', 'var(--ink-faint)')
+      .attr('font-family', 'var(--font-mono)').attr('font-size', 11).attr('fill', 'var(--ink-faint)')
       .text(`double the 1800 level (${base2x.toFixed(0)})`);
 
     const line = d3.line<{ year: number; value: number }>().x((d) => x(d.year)).y((d) => y(d.value)).curve(d3.curveMonotoneX);
@@ -162,9 +162,16 @@ import { countries } from '../data/life-expectancy';
 
     // Animated line reveal on first view
     if (!reduce && !drawnOnce) {
-      const len = (path.node() as SVGPathElement).getTotalLength();
-      path.attr('stroke-dasharray', `${len} ${len}`).attr('stroke-dashoffset', len)
-        .transition().duration(1400).ease(d3.easeCubicInOut).attr('stroke-dashoffset', 0);
+      // A CSS transition, as in the hand-set engines. d3's selection.transition()
+      // is not in the built bundle, so calling it threw and stopped the render
+      // before the callouts and the hover layer were drawn.
+      const node = path.node() as SVGPathElement;
+      const len = node.getTotalLength();
+      node.style.strokeDasharray = `${len} ${len}`;
+      node.style.strokeDashoffset = `${len}`;
+      node.getBoundingClientRect();
+      node.style.transition = 'stroke-dashoffset 1.4s cubic-bezier(0.65, 0, 0.35, 1)';
+      node.style.strokeDashoffset = '0';
     }
 
     // Annotation callouts. Wide screens get elegant leader-line callouts overlaid
@@ -183,13 +190,13 @@ import { countries } from '../data/life-expectancy';
           .attr('x1', x(a.year)).attr('x2', x(a.year))
           .attr('y1', y(a.value) + (a.dir === 'down' ? 4 : -4))
           .attr('y2', a.dir === 'down' ? py : py + NH)
-          .attr('stroke', 'var(--ink-faint)').attr('stroke-width', 1).attr('stroke-dasharray', '2 2');
+          .attr('stroke', 'var(--axis)').attr('stroke-width', 1).attr('stroke-dasharray', '2 2');
         const fo = svg.append('foreignObject').attr('x', px).attr('y', py).attr('width', NW).attr('height', NH);
         fo.append('xhtml:div').attr('class', 'le-note').html(`<b>${a.year}.</b> ${a.label}`);
       } else {
         svg.append('circle').attr('cx', x(a.year)).attr('cy', y(a.value)).attr('r', 8).attr('fill', c);
         svg.append('text').attr('x', x(a.year)).attr('y', y(a.value) + 3.5).attr('text-anchor', 'middle')
-          .attr('font-family', 'var(--font-mono)').attr('font-size', 10).attr('font-weight', 600).attr('fill', 'var(--paper)').text(i + 1);
+          .attr('font-family', 'var(--font-mono)').attr('font-size', 11).attr('font-weight', 600).attr('fill', 'var(--paper)').attr('data-on', a.dir === 'down' ? '--accent' : '--accent-2').text(i + 1);
         if (notes) {
           const li = document.createElement('li');
           li.innerHTML = `<span class="n" style="background:${c}">${i + 1}</span><span><b>${a.year}.</b> ${a.label}</span>`;

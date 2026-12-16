@@ -24,7 +24,7 @@ const chartSpecs: Record<string, any> = {};
 for (const b of data.blocks) if (b.type === 'chart') chartSpecs[b.chartId] = b.chart;
 ---
 
-<Base title={`${piece.title} · Plotted`} description={piece.dek} ogImage={`/plotted/og/${piece.slug}.png`}>
+<Base title={`${piece.title} · Plotted`} description={piece.dek} ogImage={`/plotted/og/${piece.slug}.png`} ogType="article">
   <article class="piece">
     <header class="piece-head" data-reveal>
       <p class="kicker">{data.head.kicker}</p>
@@ -234,23 +234,11 @@ for (const b of data.blocks) if (b.type === 'chart') chartSpecs[b.chartId] = b.c
   // (no legends), one pre-attentive cue per chart, zero-baseline bars: the house
   // data-viz rules. Reads the Plotted design tokens so colour + type stay in system.
   // Chart specs are data (embedded as JSON by the page) so graphics stay editable.
+  import { TOKENS, drawResponsive, tickMargin } from '../../../scripts/plottedTokens';
   const NS = 'http://www.w3.org/2000/svg';
   function el(n, a) { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; }
-  // House tokens resolved from a static map, NOT getComputedStyle. This module script
-  // is deferred and on WebKit/Safari it runs before the tokens.css stylesheet has
-  // applied, so getComputedStyle(documentElement).getPropertyValue('--accent') returned
-  // '' at draw time - empty stroke/fill = invisible lines + black labels on mobile
-  // Safari (never on Chromium, which resolved in the same tick). Mirrors the same fix
-  // in metis-command's lib/plotted-chart.ts. Values are the canonical tokens.css set.
-  const TOKENS = {
-    '--paper': '#f6f3ec', '--paper-2': '#efeae0', '--paper-3': '#e8e2d5',
-    '--ink': '#1b1a17', '--ink-soft': '#55514a', '--ink-faint': '#8a857c', '--rule': '#d8d2c6',
-    '--accent': '#c2410c', '--accent-2': '#0f766e', '--accent-3': '#a16207',
-    '--accent-4': '#7c3aed', '--accent-warm': '#d97706',
-    '--font-display': "'Fraunces','Iowan Old Style',Georgia,'Times New Roman',serif",
-    '--font-sans': "'Inter',system-ui,-apple-system,'Segoe UI',sans-serif",
-    '--font-mono': "ui-monospace,'SF Mono','Cascadia Mono',Menlo,monospace",
-  };
+  // House tokens come from a static map (see plottedTokens.ts for why), and every
+  // chart is drawn through the shared responsive frame.
   function css(v) { return TOKENS[v] || getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -287,24 +275,30 @@ for (const b of data.blocks) if (b.type === 'chart') chartSpecs[b.chartId] = b.c
   function makeChart(id, cfg) {
     const svg = document.getElementById(id);
     if (!svg) return;
-    const W = 680, H = cfg.H || 330, M = { t: 16, r: cfg.mr || 96, b: 30, l: cfg.ml || 30 };
+    drawResponsive(svg, ({ W, fs }, first) => {
+    const animate = !reduce && first;
+    svg.replaceChildren();
+    const ylab = (t) => (cfg.yfmt ? cfg.yfmt(t) : t);
+    const H = cfg.H || 330, M = { t: 16, r: cfg.mr || 96, b: 30, l: tickMargin(cfg.yticks.map(ylab), fs(10), cfg.ml || 30) };
     const iw = W - M.l - M.r, ih = H - M.t - M.b;
     const x = (v) => M.l + (v - cfg.xmin) / (cfg.xmax - cfg.xmin) * iw;
     const y = (v) => M.t + ih - (v - cfg.ymin) / (cfg.ymax - cfg.ymin) * ih;
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     cfg.yticks.forEach((t) => {
       svg.appendChild(el('line', { x1: M.l, x2: M.l + iw, y1: y(t), y2: y(t), stroke: css('--rule'), 'stroke-width': 1 }));
-      const tx = el('text', { x: M.l - 6, y: y(t) + 4, 'text-anchor': 'end', 'font-family': css('--font-mono'), 'font-size': 10, fill: css('--ink-faint') });
-      tx.textContent = cfg.yfmt ? cfg.yfmt(t) : t; svg.appendChild(tx);
+      const tx = el('text', { x: M.l - 6, y: y(t) + 4, 'text-anchor': 'end', 'font-family': css('--font-mono'), 'font-size': fs(10), fill: css('--ink-faint') });
+      tx.textContent = ylab(t); svg.appendChild(tx);
     });
+    // The baseline carries the scale's floor, so it is an --axis mark, not a hairline.
+    svg.appendChild(el('line', { x1: M.l, x2: M.l + iw, y1: y(cfg.ymin), y2: y(cfg.ymin), stroke: css('--axis'), 'stroke-width': 1 }));
     cfg.xticks.forEach((t) => {
-      const tx = el('text', { x: x(t), y: M.t + ih + 18, 'text-anchor': 'middle', 'font-family': css('--font-mono'), 'font-size': 10, fill: css('--ink-faint') });
+      const tx = el('text', { x: x(t), y: M.t + ih + 18, 'text-anchor': 'middle', 'font-family': css('--font-mono'), 'font-size': fs(10), fill: css('--ink-faint') });
       tx.textContent = t; svg.appendChild(tx);
     });
     if (cfg.mark) {
       const mx = x(cfg.mark[0]);
-      svg.appendChild(el('line', { x1: mx, x2: mx, y1: M.t + 2, y2: M.t + ih, stroke: css('--ink-faint'), 'stroke-width': 1, 'stroke-dasharray': '2 3', opacity: 0.7 }));
-      const mt = el('text', { x: mx, y: M.t - 3, 'text-anchor': 'middle', 'font-family': css('--font-mono'), 'font-size': 10.5, 'font-weight': 600, fill: css('--ink-soft') });
+      svg.appendChild(el('line', { x1: mx, x2: mx, y1: M.t + 2, y2: M.t + ih, stroke: css('--axis'), 'stroke-width': 1, 'stroke-dasharray': '2 3' }));
+      const mt = el('text', { x: mx, y: M.t - 3, 'text-anchor': 'middle', 'font-family': css('--font-mono'), 'font-size': fs(10.5), 'font-weight': 600, fill: css('--ink-soft') });
       mt.textContent = cfg.mark[1]; svg.appendChild(mt);
     }
     // Crossover indicator, derived from the data geometry (never a hand-placed year).
@@ -314,8 +308,8 @@ for (const b of data.blocks) if (b.type === 'chart') chartSpecs[b.chartId] = b.c
       cross = seriesIntersection(cfg.series[cfg.crossover.series[0]].pts, cfg.series[cfg.crossover.series[1]].pts);
       if (cross) {
         const cxp = x(cross[0]);
-        svg.appendChild(el('line', { x1: cxp, x2: cxp, y1: M.t + 2, y2: M.t + ih, stroke: css('--ink-faint'), 'stroke-width': 1, 'stroke-dasharray': '2 3', opacity: 0.7 }));
-        const ct = el('text', { x: cxp, y: M.t - 3, 'text-anchor': 'middle', 'font-family': css('--font-mono'), 'font-size': 10.5, 'font-weight': 600, fill: css('--ink-soft') });
+        svg.appendChild(el('line', { x1: cxp, x2: cxp, y1: M.t + 2, y2: M.t + ih, stroke: css('--axis'), 'stroke-width': 1, 'stroke-dasharray': '2 3' }));
+        const ct = el('text', { x: cxp, y: M.t - 3, 'text-anchor': 'middle', 'font-family': css('--font-mono'), 'font-size': fs(10.5), 'font-weight': 600, fill: css('--ink-soft') });
         ct.textContent = cfg.crossover.label; svg.appendChild(ct);
       }
     }
@@ -327,12 +321,12 @@ for (const b of data.blocks) if (b.type === 'chart') chartSpecs[b.chartId] = b.c
       }
       const ln = el('path', { d: d, fill: 'none', stroke: css(s.color), 'stroke-width': s.w || 2.4, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', opacity: s.mute ? 0.85 : 1 });
       svg.appendChild(ln);
-      if (!reduce) { const L = ln.getTotalLength(); ln.style.strokeDasharray = L; ln.style.strokeDashoffset = L; ln.getBoundingClientRect(); ln.style.transition = 'stroke-dashoffset 1.2s cubic-bezier(.22,.61,.36,1)'; ln.style.strokeDashoffset = 0; }
+      if (animate) { const L = ln.getTotalLength(); ln.style.strokeDasharray = L; ln.style.strokeDashoffset = L; ln.getBoundingClientRect(); ln.style.transition = 'stroke-dashoffset 1.2s cubic-bezier(.22,.61,.36,1)'; ln.style.strokeDashoffset = 0; }
       const lp = s.pts[s.pts.length - 1], ly = y(lp[1]) + (s.dy || 0);
       svg.appendChild(el('circle', { cx: x(lp[0]), cy: y(lp[1]), r: 3, fill: css(s.color) }));
-      const nm = el('text', { x: x(lp[0]) + 8, y: ly - 3, 'font-family': css('--font-sans'), 'font-size': 11, 'font-weight': 600, fill: css(s.color) });
+      const nm = el('text', { x: x(lp[0]) + 8, y: ly - 3, 'font-family': css('--font-sans'), 'font-size': fs(11), 'font-weight': 600, fill: css(s.color) });
       nm.textContent = s.label; svg.appendChild(nm);
-      const vl = el('text', { x: x(lp[0]) + 8, y: ly + 9, 'font-family': css('--font-mono'), 'font-size': 10.5, fill: css(s.mute ? '--ink-faint' : s.color) });
+      const vl = el('text', { x: x(lp[0]) + 8, y: ly + 9, 'font-family': css('--font-mono'), 'font-size': fs(10.5), fill: css(s.mute ? '--ink-faint' : s.color) });
       vl.textContent = s.val; svg.appendChild(vl);
     });
     // The crossover dot sits ON the exact intersection, drawn after the lines so it
@@ -342,7 +336,7 @@ for (const b of data.blocks) if (b.type === 'chart') chartSpecs[b.chartId] = b.c
     const guide = el('line', { y1: M.t, y2: M.t + ih, stroke: css('--ink'), 'stroke-width': 1, opacity: 0 }); svg.appendChild(guide);
     const dots = cfg.series.map((s) => { const c = el('circle', { r: 4, fill: css(s.color), stroke: css('--paper'), 'stroke-width': 1.5, opacity: 0 }); svg.appendChild(c); return c; });
     const bg = el('rect', { rx: 3, fill: css('--ink'), opacity: 0 }); svg.appendChild(bg);
-    const lbl = el('text', { 'font-family': css('--font-mono'), 'font-size': 11, fill: css('--paper'), opacity: 0, 'text-anchor': 'middle' }); svg.appendChild(lbl);
+    const lbl = el('text', { 'font-family': css('--font-mono'), 'font-size': fs(11), fill: css('--paper'), opacity: 0, 'text-anchor': 'middle', 'data-on': '--ink' }); svg.appendChild(lbl);
     function interp(pts, xv) { for (let i = 0; i < pts.length - 1; i++) { if (xv >= pts[i][0] && xv <= pts[i + 1][0]) { const t = (xv - pts[i][0]) / (pts[i + 1][0] - pts[i][0]); return pts[i][1] + t * (pts[i + 1][1] - pts[i][1]); } } return xv < pts[0][0] ? pts[0][1] : pts[pts.length - 1][1]; }
     const over = el('rect', { x: M.l, y: M.t, width: iw, height: ih, fill: 'transparent', cursor: 'crosshair' }); svg.appendChild(over);
     function move(ev) {
@@ -352,26 +346,32 @@ for (const b of data.blocks) if (b.type === 'chart') chartSpecs[b.chartId] = b.c
       guide.setAttribute('x1', x(xv)); guide.setAttribute('x2', x(xv)); guide.setAttribute('opacity', 0.16);
       const parts = [xv];
       cfg.series.forEach((s, i) => { const yv = interp(s.pts, xv); dots[i].setAttribute('cx', x(xv)); dots[i].setAttribute('cy', y(yv)); dots[i].setAttribute('opacity', 1); parts.push(cfg.hfmt ? cfg.hfmt(yv) : Math.round(yv)); });
-      const txt = parts.join('  '); lbl.textContent = txt; const w = txt.length * 6.7 + 14;
+      const txt = parts.join('  '); lbl.textContent = txt; const w = txt.length * fs(11) * 0.61 + 14;
       const lx = Math.max(M.l + w / 2, Math.min(M.l + iw - w / 2, x(xv)));
       lbl.setAttribute('x', lx); lbl.setAttribute('y', M.t + 12); lbl.setAttribute('opacity', 1);
       bg.setAttribute('x', lx - w / 2); bg.setAttribute('y', M.t); bg.setAttribute('width', w); bg.setAttribute('height', 17); bg.setAttribute('opacity', 0.92);
     }
     function leave() { guide.setAttribute('opacity', 0); bg.setAttribute('opacity', 0); lbl.setAttribute('opacity', 0); dots.forEach((d) => d.setAttribute('opacity', 0)); }
     over.addEventListener('pointermove', move); over.addEventListener('pointerleave', leave); over.addEventListener('touchmove', (e) => move(e), { passive: true });
+    });
   }
 
   function makeBars(id, cfg) {
     const svg = document.getElementById(id);
     if (!svg) return;
-    const W = 680, H = 340, M = { t: 22, r: 16, b: 56, l: 44 };
+    drawResponsive(svg, ({ W, narrow, fs }, first) => {
+    const animate = !reduce && first;
+    svg.replaceChildren();
+    const ylab = (t) => (t > 0 ? '+' : '') + t;
+    // Narrow charts give the margins back to the bars so the group labels keep clear of each other.
+    const H = 340, M = { t: 22, r: narrow ? 6 : 16, b: 56, l: narrow ? tickMargin(cfg.yticks.map(ylab), fs(10), 30) : 44 };
     const iw = W - M.l - M.r, ih = H - M.t - M.b;
     const y = (v) => M.t + ih - (v - cfg.ymin) / (cfg.ymax - cfg.ymin) * ih;
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     cfg.yticks.forEach((t) => {
-      svg.appendChild(el('line', { x1: M.l, x2: M.l + iw, y1: y(t), y2: y(t), stroke: t === 0 ? css('--ink-faint') : css('--rule'), 'stroke-width': t === 0 ? 1.5 : 1 }));
-      const tx = el('text', { x: M.l - 6, y: y(t) + 4, 'text-anchor': 'end', 'font-family': css('--font-mono'), 'font-size': 10, fill: css('--ink-faint') });
-      tx.textContent = (t > 0 ? '+' : '') + t; svg.appendChild(tx);
+      svg.appendChild(el('line', { x1: M.l, x2: M.l + iw, y1: y(t), y2: y(t), stroke: t === 0 ? css('--axis') : css('--rule'), 'stroke-width': t === 0 ? 1.5 : 1 }));
+      const tx = el('text', { x: M.l - 6, y: y(t) + 4, 'text-anchor': 'end', 'font-family': css('--font-mono'), 'font-size': fs(10), fill: css('--ink-faint') });
+      tx.textContent = ylab(t); svg.appendChild(tx);
     });
     const n = cfg.bars.length, gap = iw / n, bw = gap * 0.52;
     cfg.bars.forEach((b, i) => {
@@ -379,13 +379,14 @@ for (const b of data.blocks) if (b.type === 'chart') chartSpecs[b.chartId] = b.c
       const y0 = y(0), y1 = y(b.r), ry = Math.min(y0, y1), rh = Math.abs(y1 - y0);
       const rect = el('rect', { x: bx, y: ry, width: bw, height: rh, fill: css(col), rx: 2 });
       svg.appendChild(rect);
-      if (!reduce) { rect.setAttribute('y', y0); rect.setAttribute('height', 0); rect.getBoundingClientRect(); rect.style.transition = 'y .8s cubic-bezier(.22,.61,.36,1) ' + (i * 0.08) + 's, height .8s cubic-bezier(.22,.61,.36,1) ' + (i * 0.08) + 's'; rect.setAttribute('y', ry); rect.setAttribute('height', rh); }
+      if (animate) { rect.setAttribute('y', y0); rect.setAttribute('height', 0); rect.getBoundingClientRect(); rect.style.transition = 'y .8s cubic-bezier(.22,.61,.36,1) ' + (i * 0.08) + 's, height .8s cubic-bezier(.22,.61,.36,1) ' + (i * 0.08) + 's'; rect.setAttribute('y', ry); rect.setAttribute('height', rh); }
       const vt = el('text', { x: bx + bw / 2, y: b.r >= 0 ? y1 - 8 : y1 + 16, 'text-anchor': 'middle', 'font-family': css('--font-display'), 'font-size': 15, 'font-weight': 600, fill: css(col) });
       vt.textContent = (b.r > 0 ? '+' : '') + b.r; svg.appendChild(vt);
-      const gt = el('text', { x: bx + bw / 2, y: M.t + ih + 20, 'text-anchor': 'middle', 'font-family': css('--font-sans'), 'font-size': 11, 'font-weight': 600, fill: css('--ink-soft') });
+      const gt = el('text', { x: bx + bw / 2, y: M.t + ih + 20, 'text-anchor': 'middle', 'font-family': css('--font-sans'), 'font-size': fs(11), 'font-weight': 600, fill: css('--ink-soft') });
       gt.textContent = b.k; svg.appendChild(gt);
-      const at = el('text', { x: bx + bw / 2, y: M.t + ih + 34, 'text-anchor': 'middle', 'font-family': css('--font-mono'), 'font-size': 10, fill: css('--ink-faint') });
+      const at = el('text', { x: bx + bw / 2, y: M.t + ih + 35, 'text-anchor': 'middle', 'font-family': css('--font-mono'), 'font-size': fs(10), fill: css('--ink-faint') });
       at.textContent = b.a; svg.appendChild(at);
+    });
     });
   }
 

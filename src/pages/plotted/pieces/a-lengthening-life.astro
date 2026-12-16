@@ -7,7 +7,7 @@ import MotionCut from '../../../components/MotionCut.astro';
 const piece = pieces.find((p) => p.slug === 'a-lengthening-life')!;
 ---
 
-<Base title={`${piece.title} · Plotted`} description={piece.dek} ogImage={`/plotted/og/${piece.slug}.png`}>
+<Base title={`${piece.title} · Plotted`} description={piece.dek} ogImage={`/plotted/og/${piece.slug}.png`} ogType="article">
   <article class="piece">
     <header class="piece-head" data-reveal>
       <p class="kicker">{piece.kicker}</p>

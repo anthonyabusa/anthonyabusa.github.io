@@ -5,11 +5,13 @@ interface Props {
   title?: string;
   description?: string;
   ogImage?: string; // a piece's data signature (public/plotted/og, made by motion-viz signatures/make.mjs)
+  ogType?: string; // 'article' on a piece; the gallery and About are plain pages
 }
 const {
   title = 'Plotted · data visualizations',
   description = 'A gallery of in-house data visualizations. Each piece tells one story, built to stand on its own.',
   ogImage = '/og-image.png',
+  ogType = 'website',
 } = Astro.props;
 const image = new URL(ogImage, Astro.site);
 ---
@@ -24,7 +26,12 @@ const image = new URL(ogImage, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta property="og:type" content="article" />
+    <meta name="robots" content="index, follow" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={image} />
@@ -42,6 +49,7 @@ const image = new URL(ogImage, Astro.site);
     />
   </head>
   <body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
     <header class="site-head">
       <a class="wordmark" href="/plotted">Plotted</a>
       <nav>
@@ -50,7 +58,9 @@ const image = new URL(ogImage, Astro.site);
       </nav>
     </header>
 
-    <slot />
+    <main id="main-content">
+      <slot />
+    </main>
 
     <footer class="site-foot">
       <p>

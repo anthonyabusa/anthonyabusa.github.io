@@ -32,7 +32,7 @@ export function parseInline(line: string): InlineSegment[] {
   return out;
 }
 
-const navore = '/experience/navore-market-aggtech-startup/';
+const navore = '/experience/navore-market/';
 // The consulting page is linked only once its flag is on; until then the
 // line points at the contact page.
 const consulting = flags.workWithMe ? '/work-with-me/' : '/contact/';

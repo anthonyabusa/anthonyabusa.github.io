@@ -60,12 +60,15 @@ export default defineConfig({
     // The trading bot project was removed from the site (2026-12-15).
     '/projects/polymarket-trading-bot': '/projects',
   },
-  // Sitemap follows the noindex pages: ascii-lab always, and /work-with-me
-  // while flags.workWithMe is off (the same flag that sets its noindex tag).
+  // Sitemap follows the noindex pages: ascii-lab always, /work-with-me while
+  // flags.workWithMe is off (the same flag that sets its noindex tag), and the
+  // old Navore address, which is a hash-keeping redirect page (see that file).
   integrations: [
     sitemap({
       filter: (page) =>
-        !page.includes('/ascii-lab/') && (flags.workWithMe || !page.includes('/work-with-me/')),
+        !page.includes('/ascii-lab/') &&
+        !page.includes('/experience/navore-market-aggtech-startup/') &&
+        (flags.workWithMe || !page.includes('/work-with-me/')),
     }),
   ],
   vite: {

@@ -15,13 +15,13 @@ import InlineText from '../components/InlineText.astro';
 // from the private Metis repo and each carries its computation in a comment.
 
 // Work index, current work first: the venture, then Metis, then Agent Workbench.
-const workOrder = ['navore-market-aggtech-startup', 'personal-ai-operations-system', 'agent-workbench'];
+const workOrder = ['navore-market', 'personal-ai-operations-system', 'agent-workbench'];
 const work = workOrder
   .map((slug) => projects.find((p) => p.slug === slug))
   .filter((p) => p !== undefined)
   .map((p) => ({ ...p, href: p.placement === 'experience' ? `/experience/${p.slug}` : `/projects/${p.slug}` }));
 
-const navoreHref = '/experience/navore-market-aggtech-startup';
+const navoreHref = '/experience/navore-market';
 const metisHref = '/projects/personal-ai-operations-system';
 const jmHref = '/experience/johnson-matthey-global-sustainability';
 const healthriseHref = '/experience/healthrise-ehr-revenue-operations';

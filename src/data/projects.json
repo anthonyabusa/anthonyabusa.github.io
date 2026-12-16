@@ -64,7 +64,7 @@
   {
     "title": "Navore Market",
     "placement": "experience",
-    "slug": "navore-market-aggtech-startup",
+    "slug": "navore-market",
     "role": "CTO & Head of Strategy",
     "status": "Active venture",
     "screenshot": "/screenshots/navore-market.webp",
@@ -453,7 +453,7 @@
         }
       ],
       "numberLinks": [],
-      "next": "navore-market-aggtech-startup"
+      "next": "navore-market"
     }
   },
   {
