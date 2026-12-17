@@ -167,6 +167,7 @@ const breadcrumbSchema = crumbSegments.length
     )}
     <link rel="preload" as="font" type="font/woff2" href={monoRegular} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={monoMedium} crossorigin />
+    <slot name="head" />
   </head>
   <body>
     <a href="#main-content" class="skip-link">Skip to content</a>

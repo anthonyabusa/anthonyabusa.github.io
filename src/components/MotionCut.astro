@@ -3,6 +3,12 @@
 // like a GIF: no frame, no controls, same paper as the page. Plays from the top on scrolling
 // into view, pauses on leaving, tap to pause or resume. Reduce Motion keeps the still until tapped.
 //
+// Neither the still nor the film is fetched at page load: both sit in data attributes and are
+// attached as the cut nears the viewport (the still a screen ahead, the film a quarter-screen
+// ahead), so a piece with five cuts no longer pulls five stills and a whole film before the
+// reader has scrolled.
+// Without JavaScript the still is shown as a plain image.
+//
 // With `steps` it becomes a step-through instead (Mayer's segmenting: one idea per beat, the
 // reader sets the pace). With motion on it plays itself to the first step on view; under Reduce
 // Motion it opens on `point`, the takeaway in one line, with a visible "Step through" button
@@ -19,7 +25,8 @@ const { src, poster, label, steps, point } = Astro.props;
 {steps?.length ? (
   <figure class="motion-step" data-steps={JSON.stringify(steps)} data-point={point ?? ''}>
     <div>
-      <video class="motion" muted playsinline preload="metadata" poster={poster} src={src} aria-label={label}></video>
+      <video class="motion" muted playsinline preload="metadata" data-poster={poster} data-src={src} aria-label={label}></video>
+      <noscript><img class="motion" src={poster} alt={label} width="1080" height="1080" loading="lazy" /></noscript>
     </div>
     <figcaption>
       <button type="button" class="step-btn">
@@ -31,7 +38,10 @@ const { src, poster, label, steps, point } = Astro.props;
     </figcaption>
   </figure>
 ) : (
-  <video class="motion" muted loop playsinline preload="none" poster={poster} src={src} aria-label={label}></video>
+  <>
+    <video class="motion" muted loop playsinline preload="none" data-poster={poster} data-src={src} aria-label={label}></video>
+    <noscript><img class="motion" src={poster} alt={label} width="1080" height="1080" loading="lazy" /></noscript>
+  </>
 )}
 
 <script>
@@ -39,6 +49,24 @@ const { src, poster, label, steps, point } = Astro.props;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const seen = new WeakSet<HTMLVideoElement>();
   const stepped = new WeakSet<HTMLVideoElement>();
+
+  // Attach the still a screen before the cut arrives and the film a quarter-screen before.
+  // The film waits longer because a step-through (preload="metadata") starts fetching the
+  // moment it has a src, and some browsers take the whole file. Both observers are created
+  // ahead of the ones below (which fire at 40% visible), so src is set before anything plays.
+  const lazily = (attr: 'poster' | 'src', rootMargin: string) => {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const v = e.target as HTMLVideoElement;
+        io.unobserve(v);
+        v[attr] = v.dataset[attr]!;
+      }
+    }, { rootMargin });
+    for (const v of document.querySelectorAll<HTMLVideoElement>(`video.motion[data-${attr}]`)) io.observe(v);
+  };
+  lazily('poster', '100% 0px');
+  lazily('src', '25% 0px');
 
   // Step-through. at = index of the step on screen (-1 = the opening, steps.length = the end);
   // moving = playing toward step at+1.
@@ -115,6 +143,8 @@ const { src, poster, label, steps, point } = Astro.props;
 
 <style>
   .motion { display: block; width: 100%; height: auto; aspect-ratio: 1; margin: var(--space-3) 0 0; background: var(--paper); cursor: pointer; }
+  /* No JavaScript: the still stands in (the noscript image), the empty video steps aside. */
+  :global(html:not(.js)) video.motion { display: none; }
   .motion-step { margin: 0; }
   .step-btn {
     display: inline-flex; margin: 0 0 var(--space-2, 8px); align-items: center; gap: 10px;
