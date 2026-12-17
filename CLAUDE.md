@@ -22,6 +22,10 @@ tasks.json/lease lifecycle, no `ClaudeCode/memory/` standard). Those load only i
 - `npm run build` — production build (`astro build`).
 - `npm run preview` — preview the built site.
 - `npm run lint:copy` — copy/prose lint (`scripts/copy-lint.mjs`); CI runs this before build, so run it before pushing.
+- `node scripts/fetch-covers.mjs` — downloads new book covers once and writes the WebP files the site serves
+  (`public/library-covers/`, map in `src/data/library-covers.json`). `scripts/sync-library.sh` runs it after each
+  sync and commits the result with the books; a failed fetch only warns and that book hotlinks its cover until
+  the next sync. Run it by hand (and commit) after adding a book any other way. `--check` lists books still hotlinking.
 
 ## Deploy
 - GitHub Pages via `.github/workflows/deploy.yml` — auto-deploys on **push to `main` or `master`**

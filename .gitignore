@@ -29,3 +29,6 @@ scripts/library-sync.log
 
 # ascii-lab runtime settings capture (dev-server only, per preview host)
 .ascii-tune/
+
+# originals downloaded by scripts/fetch-covers.mjs (served files live in public/library-covers/)
+scripts/.covers-cache/
