@@ -32,8 +32,8 @@ export const pieces: Piece[] = [
   },
   {
     slug: 'who-gets-the-growth',
-    title: 'Who Gets the Growth?',
-    dek: 'Aggregate output has grown without interruption for seventy years. Its distribution has not kept pace.',
+    title: 'Growth for Whom',
+    dek: 'Output per person has grown for more than seventy years, through every recession. Its distribution has not kept pace.',
     kicker: 'Inequality · US · 1948–2025',
     accent: 'var(--accent-2)',
     source: {
