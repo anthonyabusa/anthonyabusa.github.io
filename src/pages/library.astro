@@ -47,6 +47,13 @@ const genres = [...genreCounts.entries()].sort((a, b) => b[1] - a[1]);
   title="Library"
   description="Anthony Busa's bookshelf: what I've read, what I'm reading, and what's next. Synced from my reading log."
 >
+  <Fragment slot="head">
+    <!-- Cover hosts. Open Library answers most covers with a redirect through archive.org,
+         so that hop is warmed too (the final ia*.archive.org host varies per cover). -->
+    <link rel="preconnect" href="https://covers.openlibrary.org" />
+    <link rel="preconnect" href="https://archive.org" />
+    <link rel="preconnect" href="https://is1-ssl.mzstatic.com" />
+  </Fragment>
   <div class="max-w-5xl mx-auto px-6 pt-32 pb-24">
     <div class="reveal mb-10">
       <p class="text-accent font-mono text-xs tracking-widest uppercase mb-4">Reading Log</p>
@@ -102,7 +109,8 @@ const genres = [...genreCounts.entries()].sort((a, b) => b[1] - a[1]);
             rating={book.data.rating}
             cover={book.data.cover}
             href={`/library/${book.id}/`}
-            eager={i < 5}
+            eager={i < 6}
+            priority={i === 0}
           />
         </div>
       ))}
