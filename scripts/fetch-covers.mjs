@@ -15,8 +15,10 @@
 // falls back to the hotlinked URL for any book that is not in it, so a newly
 // synced book shows its cover before this script has been run for it.
 //
-// Run it by hand after a library sync adds books, then commit the new files.
-// The site build never fetches anything.
+// scripts/sync-library.sh runs it after every sync and commits the new files
+// with the books, so a new book does not hotlink. It can be run by hand too.
+// Exit code 1 when a cover could not be fetched (the sync treats that as a
+// warning, not a failure). The site build never fetches anything.
 //
 // Polite by design: one request at a time, about one a second, a User-Agent
 // that names the site, retries with backoff. A cover whose served files and map
@@ -173,3 +175,4 @@ if (rebuild) {
 
 console.log(`\n${fetched} built, ${skipped} already local, ${failed.length} failed, ${covers.length} hotlinked covers in the library.`);
 for (const f of failed) console.log(`  falls back to the hotlink: ${f.book}  ${f.url}  (${f.why})`);
+if (failed.length) process.exitCode = 1;
