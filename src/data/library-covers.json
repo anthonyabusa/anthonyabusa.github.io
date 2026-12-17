@@ -1721,6 +1721,11 @@
     {
       "file": "ab-mzi-3b-340.webp",
       "w": 340
+    },
+    {
+      "file": "ab-mzi-3b-400.webp",
+      "w": 400,
+      "page": true
     }
   ],
   "https://is1-ssl.mzstatic.com/image/thumb/Publication/v4/2d/06/e9/2d06e98f-348e-460f-11ae-96d765fb90bd/9780874202779.jpg/600x600bb.jpg": [
@@ -1731,6 +1736,11 @@
     {
       "file": "ab-9780874202779-2d06e98f-340.webp",
       "w": 340
+    },
+    {
+      "file": "ab-9780874202779-2d06e98f-400.webp",
+      "w": 485,
+      "page": true
     }
   ],
   "https://is1-ssl.mzstatic.com/image/thumb/Publication/v4/c5/7d/46/c57d4688-fda7-fc35-b8cc-ee4942ee171f/9780874201949.jpg/600x600bb.jpg": [
@@ -1741,6 +1751,11 @@
     {
       "file": "ab-9780874201949-c57d4688-340.webp",
       "w": 340
+    },
+    {
+      "file": "ab-9780874201949-c57d4688-400.webp",
+      "w": 458,
+      "page": true
     }
   ],
   "https://is1-ssl.mzstatic.com/image/thumb/Publication114/v4/06/0a/fe/060afeb6-d834-489f-a5b8-4889ee86f410/9780429979293.jpg/600x600bb.jpg": [
@@ -1751,6 +1766,11 @@
     {
       "file": "ab-9780429979293-060afeb6-340.webp",
       "w": 340
+    },
+    {
+      "file": "ab-9780429979293-060afeb6-400.webp",
+      "w": 400,
+      "page": true
     }
   ],
   "https://is1-ssl.mzstatic.com/image/thumb/Publication114/v4/71/a3/b4/71a3b443-79ae-9f89-65e0-74eab4a76d50/9780262337373.d.jpg/600x600bb.jpg": [
@@ -1761,6 +1781,11 @@
     {
       "file": "ab-9780262337373-71a3b443-340.webp",
       "w": 340
+    },
+    {
+      "file": "ab-9780262337373-71a3b443-400.webp",
+      "w": 456,
+      "page": true
     }
   ],
   "https://is1-ssl.mzstatic.com/image/thumb/Publication114/v4/8c/45/80/8c45806d-355a-909a-abe5-75bc31133237/9780300252392.jpg/600x600bb.jpg": [
@@ -1771,6 +1796,11 @@
     {
       "file": "ab-9780300252392-8c45806d-340.webp",
       "w": 340
+    },
+    {
+      "file": "ab-9780300252392-8c45806d-400.webp",
+      "w": 400,
+      "page": true
     }
   ],
   "https://is1-ssl.mzstatic.com/image/thumb/Publication116/v4/2e/8f/a4/2e8fa46a-c41d-d44f-7bc8-afdca8b4ad6e/9781538724842.jpg/600x600bb.jpg": [
@@ -1781,6 +1811,11 @@
     {
       "file": "ab-9781538724842-2e8fa46a-340.webp",
       "w": 340
+    },
+    {
+      "file": "ab-9781538724842-2e8fa46a-400.webp",
+      "w": 400,
+      "page": true
     }
   ],
   "https://is1-ssl.mzstatic.com/image/thumb/Publication128/v4/7e/c9/0f/7ec90f06-865b-e1a5-c5c1-98bf3be38529/9781614295273.jpg/600x600bb.jpg": [
@@ -1791,6 +1826,11 @@
     {
       "file": "ab-9781614295273-7ec90f06-340.webp",
       "w": 340
+    },
+    {
+      "file": "ab-9781614295273-7ec90f06-400.webp",
+      "w": 401,
+      "page": true
     }
   ],
   "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/3b/7d/3c/3b7d3c33-d8e2-faae-2905-9a10cb0f925f/9781394381913.jpg/600x600bb.jpg": [
@@ -1801,6 +1841,11 @@
     {
       "file": "ab-9781394381913-3b7d3c33-340.webp",
       "w": 340
+    },
+    {
+      "file": "ab-9781394381913-3b7d3c33-400.webp",
+      "w": 482,
+      "page": true
     }
   ],
   "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/80/26/da/8026da5e-d982-16c2-bc60-2425cdd22680/9781663272621.jpg/600x600bb.jpg": [
@@ -1811,6 +1856,11 @@
     {
       "file": "ab-9781663272621-8026da5e-340.webp",
       "w": 340
+    },
+    {
+      "file": "ab-9781663272621-8026da5e-400.webp",
+      "w": 400,
+      "page": true
     }
   ]
 }

@@ -30,18 +30,29 @@ export function localImage(path?: string): ImageMetadata | undefined {
 // archive.org and took seconds on a bad day.
 import hosted from '../data/library-covers.json';
 
-type HostedFile = { file: string; w: number };
+// `page` marks the larger file written for a book's own page (covers whose
+// original has the pixels for it, today Apple's); the shelf never offers it.
+type HostedFile = { file: string; w: number; page?: boolean };
 const hostedByUrl = hosted as Record<string, HostedFile[]>;
+const at = (f: HostedFile) => `/library-covers/${f.file}`;
 
 export function hostedCover(url?: string): { src: string; srcset?: string } | undefined {
-  const files = url ? hostedByUrl[url] : undefined;
+  const files = (url ? hostedByUrl[url] : undefined)?.filter((f) => !f.page);
   if (!files?.length) return undefined;
-  const at = (f: HostedFile) => `/library-covers/${f.file}`;
   const large = files[files.length - 1];
   return {
     src: at(large),
     srcset: files.length > 1 ? files.map((f) => `${at(f)} ${f.w}w`).join(', ') : undefined,
   };
+}
+
+// The cover for /library/<book>/, shown whole at 200px wide: the page file when
+// there is one (400px for a 2x desktop, what the Apple hotlink used to supply),
+// else the largest shelf file, which for Open Library is the whole original.
+export function hostedPageCover(url?: string): string | undefined {
+  const files = url ? hostedByUrl[url] : undefined;
+  const file = files?.find((f) => f.page) ?? files?.at(-1);
+  return file && at(file);
 }
 
 // A book synced since the last run of that script has no local files yet. It

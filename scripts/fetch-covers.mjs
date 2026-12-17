@@ -7,7 +7,9 @@
 // Reads every `cover:` URL in src/content/library/*.md that points at Open
 // Library or Apple, downloads each one ONCE, and writes two WebP files per
 // cover into public/library-covers/, sized to fill a 2:3 shelf tile 200px and
-// 340px wide (the two steps of the shelf srcset; never upscaled).
+// 340px wide (the two steps of the shelf srcset; never upscaled). A cover whose
+// original is larger than that (Apple's) gets a third file, about 400px wide,
+// for its /library/<book>/ page.
 // src/data/library-covers.json maps the cover URL to those files and the tile
 // width each one fills. BookCard reads that map and
 // falls back to the hotlinked URL for any book that is not in it, so a newly
@@ -32,6 +34,11 @@ const OUT = path.join(ROOT, 'public/library-covers');
 const CACHE = path.join(ROOT, 'scripts/.covers-cache');
 const MAP = path.join(ROOT, 'src/data/library-covers.json');
 const WIDTHS = [200, 340];
+// The book page shows the whole cover 200px wide, so a 2x desktop wants 400px.
+// The hotlink it replaced was Apple's 600x600 box; the page file is never
+// smaller than that box gave, and at least DETAIL_W wide when the original is.
+const DETAIL_W = 400;
+const DETAIL_BOX = 600;
 const QUALITY = 80;
 const UA = 'anthonyabusa.com-cover-fetch/1.0 (+https://anthonyabusa.com/library/; one-time download of book covers for a personal reading list)';
 const PACE_MS = 1100;
@@ -97,6 +104,21 @@ async function build(buf, key) {
     const file = `${key}-${step}.webp`;
     await sharp(buf).resize({ width: w, height: h, fit: 'fill' }).webp({ quality: QUALITY, effort: 6 }).toFile(path.join(OUT, file));
     files.push({ file, w: Math.floor(Math.min(w, h / 1.5)) });
+  }
+  // Book-page file: only when the original holds more pixels than the largest
+  // shelf file (today the Apple covers; an Open Library original is already
+  // served whole). `page: true` keeps it out of the shelf srcset; `w` is its
+  // real pixel width.
+  const scale = Math.min(1, Math.max(DETAIL_W / width, Math.min(DETAIL_BOX / width, DETAIL_BOX / height)));
+  const shelfScale = Math.min(1, Math.max(WIDTHS.at(-1) / width, (WIDTHS.at(-1) * 1.5) / height));
+  if (scale > shelfScale * 1.02) {
+    // Rounded up, width first and the height from it, so the file is never a
+    // pixel under the one Apple cut and the page shows no fewer rows of it.
+    const w = Math.ceil(width * scale);
+    const h = Math.ceil((w * height) / width);
+    const file = `${key}-${DETAIL_W}.webp`;
+    await sharp(buf).resize({ width: w, height: h, fit: 'fill' }).webp({ quality: QUALITY, effort: 6 }).toFile(path.join(OUT, file));
+    files.push({ file, w, page: true });
   }
   return files;
 }
