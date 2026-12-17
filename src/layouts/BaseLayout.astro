@@ -1,4 +1,5 @@
 ---
+import Analytics from '../components/Analytics.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import RevealScript from '../components/RevealScript.astro';
@@ -33,9 +34,6 @@ const {
 const docTitle = fullTitle ?? `${title} | Anthony Busa`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-// Cloudflare Web Analytics beacon token.
-// Get it from: CF dashboard → Analytics & Logs → Web Analytics → Add a site
-// (anthonyabusa.com) → copy the token from the snippet. Leave '' to disable.
 // Browser chrome color: the Harbor ground. A meta tag cannot read a CSS
 // variable, so this is the one color literal outside global.css; keep it in
 // step with --color-background.
@@ -141,30 +139,7 @@ const breadcrumbSchema = crumbSegments.length
     <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
     {breadcrumbSchema && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />}
 
-    {/* Analytics opt-out for the site owner: ?notrack on any page sets
-        localStorage notrack=1 and neither counter (Cloudflare, GoatCounter) is loaded; ?track clears it. */}
-    {CF_BEACON_TOKEN && (
-      <script is:inline define:vars={{ token: CF_BEACON_TOKEN }}>
-        (() => {
-          try {
-            const q = new URLSearchParams(location.search);
-            if (q.has('notrack')) localStorage.setItem('notrack', '1');
-            else if (q.has('track')) localStorage.removeItem('notrack');
-            if (localStorage.getItem('notrack') === '1') return;
-          } catch {}
-          const s = document.createElement('script');
-          s.defer = true;
-          s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
-          s.dataset.cfBeacon = JSON.stringify({ token });
-          document.head.appendChild(s);
-          const g = document.createElement('script');
-          g.async = true;
-          g.src = 'https://gc.zgo.at/count.js';
-          g.dataset.goatcounter = 'https://anthonyabusa.goatcounter.com/count';
-          document.head.appendChild(g);
-        })();
-      </script>
-    )}
+    <Analytics />
     <link rel="preload" as="font" type="font/woff2" href={monoRegular} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={monoMedium} crossorigin />
     <slot name="head" />
