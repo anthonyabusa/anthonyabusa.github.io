@@ -19,16 +19,37 @@ export function localImage(path?: string): ImageMetadata | undefined {
   return path ? byPath.get(path) : undefined;
 }
 
-// Third-party book covers (Open Library, Apple) stay hotlinked: the artwork is
-// not ours to re-host. Both hosts serve more than one size, so the shelf offers
-// the browser a small and a large file and lets it pick by tile width and pixel
-// density (see SHELF_SIZES). A cover is never stretched to save bytes: the small
-// file is taken only where it already covers the tile.
+// Third-party book covers (Open Library, Apple) are served from this site.
+// scripts/fetch-covers.mjs downloads each one once and writes two WebP files
+// (sized to fill a 2:3 tile 200px and 340px wide, never upscaled) into
+// public/library-covers/, listed in src/data/library-covers.json by cover URL
+// with the tile width each file fills. The
+// shelf offers the browser both and lets it pick by tile width and pixel
+// density (see SHELF_SIZES). Decision 2026-12-16: host them, credit the sources
+// on /library. Before that every Open Library cover cost two redirects through
+// archive.org and took seconds on a bad day.
+import hosted from '../data/library-covers.json';
+
+type HostedFile = { file: string; w: number };
+const hostedByUrl = hosted as Record<string, HostedFile[]>;
+
+export function hostedCover(url?: string): { src: string; srcset?: string } | undefined {
+  const files = url ? hostedByUrl[url] : undefined;
+  if (!files?.length) return undefined;
+  const at = (f: HostedFile) => `/library-covers/${f.file}`;
+  const large = files[files.length - 1];
+  return {
+    src: at(large),
+    srcset: files.length > 1 ? files.map((f) => `${at(f)} ${f.w}w`).join(', ') : undefined,
+  };
+}
+
+// A book synced since the last run of that script has no local files yet. It
+// falls back to the hotlinked cover so the shelf never shows a hole. Both hosts
+// serve more than one size; a cover is never stretched to save bytes.
 //   Open Library: -M is 180px wide, -L about 330px (500px tall). The shelf tile
 //     is 196px on a desktop, so -M only fits narrow 1x layouts; -L is the norm.
-//   Apple: any size on request. 200px covers the desktop tile at 1x; 340px is
-//     the size the shelf has always asked for, kept as the large step so no
-//     screen downloads more than it did before.
+//   Apple: any size on request, 200px and 340px to match the local files.
 export function shelfCover(url: string): { src: string; srcset?: string } {
   const ol = /^(https:\/\/covers\.openlibrary\.org\/.+)-L\.jpg$/.exec(url);
   if (ol) return { src: url, srcset: `${ol[1]}-M.jpg 180w, ${url} 330w` };

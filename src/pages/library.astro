@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import BookCard from '../components/BookCard.astro';
 import { getCollection } from 'astro:content';
 import { isPaper } from '../lib/library';
+import { hostedCover } from '../lib/localImage';
 
 // Books only: research papers share the collection but live on /papers.
 const books = await getCollection('library', (entry) => !isPaper(entry));
@@ -41,6 +42,21 @@ for (const b of books) {
   }
 }
 const genres = [...genreCounts.entries()].sort((a, b) => b[1] - a[1]);
+
+// Covers are served from this site (public/library-covers/). A book added since
+// the covers were last fetched still hotlinks its cover; only then does the
+// page warm a connection to that host.
+const hotlinked = books
+  .map((b) => b.data.cover)
+  .filter((c): c is string => !!c && /^https?:/.test(c) && !hostedCover(c));
+const fallbackHosts = [
+  ...new Set(
+    hotlinked.flatMap((c) => {
+      const origin = new URL(c).origin;
+      return origin === 'https://covers.openlibrary.org' ? [origin, 'https://archive.org'] : [origin];
+    }),
+  ),
+];
 ---
 
 <BaseLayout
@@ -48,11 +64,9 @@ const genres = [...genreCounts.entries()].sort((a, b) => b[1] - a[1]);
   description="Anthony Busa's bookshelf: what I've read, what I'm reading, and what's next. Synced from my reading log."
 >
   <Fragment slot="head">
-    <!-- Cover hosts. Open Library answers most covers with a redirect through archive.org,
-         so that hop is warmed too (the final ia*.archive.org host varies per cover). -->
-    <link rel="preconnect" href="https://covers.openlibrary.org" />
-    <link rel="preconnect" href="https://archive.org" />
-    <link rel="preconnect" href="https://is1-ssl.mzstatic.com" />
+    {/* Only for covers still hotlinked (books synced since scripts/fetch-covers.mjs last ran): none when
+        every cover is local. Open Library redirects most covers through archive.org, so that hop is warmed too. */}
+    {fallbackHosts.map((host) => <link rel="preconnect" href={host} />)}
   </Fragment>
   <div class="max-w-5xl mx-auto px-6 pt-32 pb-24">
     <div class="reveal mb-10">
@@ -119,7 +133,7 @@ const genres = [...genreCounts.entries()].sort((a, b) => b[1] - a[1]);
     <p id="empty-state" class="reveal mt-10 text-center text-ink-muted" hidden>No books match that filter.</p>
 
     <p class="reveal mt-14 text-center font-mono text-xs text-ink-faint">
-      Covers via <a href="https://openlibrary.org" class="hover:text-ink-muted underline underline-offset-2">Open Library</a>.
+      Covers via <a href="https://openlibrary.org" class="hover:text-ink-muted underline underline-offset-2">Open Library</a> and <a href="https://books.apple.com" class="hover:text-ink-muted underline underline-offset-2">Apple Books</a>.
     </p>
   </div>
 </BaseLayout>

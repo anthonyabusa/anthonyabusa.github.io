@@ -1,7 +1,8 @@
 ---
-// A single book tile for the /library bookshelf. Cover image when we resolved
-// one from OpenLibrary at sync time; otherwise a typographic spine fallback so
-// the shelf stays even. Links to the book's detail page when `href` is given.
+// A single book tile for the /library bookshelf. Cover image when the sync
+// resolved one (served from this site once scripts/fetch-covers.mjs has run for
+// it, hotlinked until then); otherwise a typographic spine fallback so the
+// shelf stays even. Links to the book's detail page when `href` is given.
 // Purely presentational; data comes from the `library` content collection
 // (synced from Notion by scripts/sync-library.py).
 interface Props {
@@ -19,7 +20,7 @@ interface Props {
 }
 
 import { Image } from 'astro:assets';
-import { localImage, shelfCover, SHELF_SIZES } from '../lib/localImage';
+import { localImage, hostedCover, shelfCover, SHELF_SIZES } from '../lib/localImage';
 
 const { title, authors = [], genres = [], status, rating, cover, href, eager = false, priority = false } = Astro.props;
 
@@ -37,7 +38,8 @@ const coverClass = 'h-full w-full object-cover transition-transform duration-300
 const loading = eager ? 'eager' : 'lazy';
 const fetchpriority = priority ? 'high' : undefined;
 const sizes = SHELF_SIZES;
-const remote = cover && !coverAsset ? shelfCover(cover) : undefined;
+// Our own copy when there is one, else the hotlink. Same markup either way.
+const remote = cover && !coverAsset ? (hostedCover(cover) ?? shelfCover(cover)) : undefined;
 const Tag = href ? 'a' : 'article';
 ---
 
