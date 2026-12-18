@@ -10,7 +10,7 @@ You have probably heard the one about the pot roast; some people tell it with a 
 
 Nobody in the story is a fool: the grandmother solved a real problem with the pan she had, and everyone after her inherited the solution without the problem.
 
-That pattern is what I took from Donella Meadows' [Thinking in Systems](/library/thinking-in-systems/). The book covers stocks, flows, feedback loops and leverage points, but for me systems thinking comes down to root cause analysis, a chain of whys that usually runs like this:
+That pattern is what I took from Donella Meadows' [Thinking in Systems](/library/thinking-in-systems/). The book covers stocks, flows, feedback loops and leverage points, but for me systems thinking comes down to root cause analysis, a chain of whys that often runs like this:
 
 1. C happens because of B.
 2. B happens because of A.
@@ -30,7 +30,7 @@ The tempting fix is to automate it, so that two hours become twenty minutes and 
 
 The largest chain shows up in the news every quarter. In [Growth for Whom](/plotted/pieces/who-gets-the-growth/) I charted the part the headline number leaves out: output per person in the United States has more than quadrupled since 1948, and its distribution has not kept pace.
 
-An economy can have a good year while a household has a hard one, because a good year is defined by gross domestic product, a figure never built to say how a household is doing. That figure keeps the score because, after the Second World War, its predecessor, gross national product, became the standard tool for sizing up an economy. And that tool was the one on hand because two emergencies had built it: in 1932, during the Depression, the Senate asked for national income estimates, and in 1942 the accounts were extended to plan war production.
+An economy can have a good year while a household has a hard one, because a good year is defined by gross domestic product, a figure never built to say how a household is doing. GDP keeps the score because its predecessor, gross national product, became the standard tool for sizing up an economy after the Second World War. And that tool was the one on hand because two emergencies had built it: in 1932, during the Depression, the Senate asked for national income estimates, and in 1942 the accounts were extended to plan war production.
 
 Simon Kuznets, the economist who supervised the first report on those estimates in 1934, was plain about what the count left out. In its opening chapter he wrote that "economic welfare cannot be adequately measured unless the personal distribution of income is known," and concluded that a nation's welfare could scarcely be inferred from the figure.
 
