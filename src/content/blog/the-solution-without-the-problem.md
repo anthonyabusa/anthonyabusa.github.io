@@ -44,7 +44,7 @@ Two of Meadows' ideas explain why that matters. One is the trap she calls seekin
 
 ## Where I push back: the book is hard to act on, and the next why is a choice
 
-My first objection is practical. Meadows is persuasive and abstract: she convinces you that structure drives behavior, but says little about how to find the structure in front of you. The chain of whys is the practical version I use, because it needs no diagram; each answer points to the next question.
+My first objection is that the book is easier to believe than to apply. Meadows convinces you that structure drives behavior, but says little about how to find the structure in front of you. The chain of whys is the practical version I use, because it needs no diagram; each answer points to the next question.
 
 The chain has limits of its own. Reaching the old decision is not the same as overturning it, as the scoreboard shows, and a cook whose pan is still too small should keep trimming the roast. The point of the last why is to check whether the conditions still hold, and sometimes they do.
 
