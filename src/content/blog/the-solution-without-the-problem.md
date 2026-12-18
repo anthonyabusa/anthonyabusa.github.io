@@ -6,9 +6,19 @@ tags: ["Systems", "Books", "Strategy"]
 draft: true
 ---
 
-There is a story people tell about a pot roast. A woman making Sunday dinner cuts both ends off the roast before it goes in the pan, the way she always has. Someone asks her why. She does not know; it is how her mother did it. Her mother does not know either; it is how her own mother did it. So they ask the grandmother, who laughs. Her pan was too small.
+You are a guest in the kitchen on a Sunday afternoon, handed the corkscrew so you have something to do. Claire has a chuck roast on the board, four pounds, tied with string. She takes the long knife and cuts an inch off each end, sets the pieces aside and lowers the rest into a pan that could hold two of it.
 
-It is a folk tale, sometimes told with a ham. Nobody in it did anything foolish. The grandmother solved a real problem with the pan she had, and everyone after her inherited the solution without the problem.
+You ask why she trims it.
+
+"That is how you make a pot roast," she says, and then hears herself. "That is how my mother makes it."
+
+Her mother, Ruth, is at the table with the green beans. "Do not look at me. That is how my mother made it."
+
+The grandmother is in the next room, ninety-one, in the good chair by the window. Claire goes to the doorway with the knife still in her hand and asks. Rose does not turn around.
+
+"My pan was too small."
+
+It is an old story and it gets around, as often with a ham as with a roast. Nobody in it is a fool. Rose solved a real problem with the pan she had, and everyone after her inherited the solution without the problem.
 
 That shape is what I took from Donella Meadows' [Thinking in Systems](/library/thinking-in-systems/). The book has stocks, flows, feedback loops and leverage points, but for me systems thinking comes down to root cause analysis:
 
